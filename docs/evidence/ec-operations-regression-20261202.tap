@@ -1,0 +1,914 @@
+TAP version 13
+# (node:10704) MetadataLookupWarning: received unexpected error = All promises were rejected code = EACCES, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Q01 result lookup never creates a write; lost reply resolves exact original operation
+ok 1 - Q01 result lookup never creates a write; lost reply resolves exact original operation
+  ---
+  duration_ms: 476.8143
+  type: 'test'
+  ...
+# Subtest: B01 all three verified synthetic UIDs can edit through verified Auth tokens
+ok 2 - B01 all three verified synthetic UIDs can edit through verified Auth tokens
+  ---
+  duration_ms: 118.3736
+  type: 'test'
+  ...
+# Subtest: B02 outsider, unverified, missing and malformed token denied without effects
+ok 3 - B02 outsider, unverified, missing and malformed token denied without effects
+  ---
+  duration_ms: 47.8
+  type: 'test'
+  ...
+# Subtest: B03 expired, wrong-project and disabled-user tokens denied
+ok 4 - B03 expired, wrong-project and disabled-user tokens denied
+  ---
+  duration_ms: 30.8975
+  type: 'test'
+  ...
+# [2026-12-02T15:36:30.885Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d700f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:30.904Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7010 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:30.918Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7011 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:30.923Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7012 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:30.933Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7013 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:30.949Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7014 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:30.959Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7015 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:30.964Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7016 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:30.972Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7017 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:30.983Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7018 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:30.997Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7019 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.001Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d701a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.006Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d701b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.013Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d701c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.029Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d701d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.045Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d701e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.060Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d701f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.064Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7020 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.076Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7021 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.091Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7022 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.107Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7023 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.124Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7024 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.138Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7025 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.142Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7026 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.156Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7027 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.171Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7028 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.185Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7029 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.190Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d702a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.200Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d702b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.215Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d702c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.231Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d702d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.247Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d702e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.250Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d702f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.263Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7030 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.277Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7031 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.281Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7032 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.294Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7033 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.310Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7034 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.325Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7035 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.342Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7036 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.362Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7037 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.366Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7038 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.372Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7039 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.389Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d703a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.405Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d703b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.419Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d703c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.424Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d703d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.434Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d703e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.450Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d703f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.467Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7040 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.483Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7041 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.498Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7042 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.502Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7043 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.513Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7044 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.527Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7045 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.544Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7046 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.561Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7047 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.575Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7048 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.579Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7049 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.583Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d704a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.592Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d704b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.609Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d704c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.623Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d704d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.628Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d704e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.632Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d704f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.639Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7050 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.655Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7051 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.670Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7052 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.685Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7053 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.689Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7054 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.701Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7055 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.717Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7056 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.731Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7057 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.748Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7058 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.763Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7059 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.778Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d705a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.782Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d705b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.794Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d705c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.809Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d705d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.813Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d705e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.829Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d705f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.841Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7060 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.846Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7061 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.850Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7062 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.854Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7063 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.872Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7064 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.888Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7065 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.902Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7066 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.918Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7067 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.923Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7068 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.935Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7069 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.949Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d706a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.954Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d706b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.959Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d706c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:31.964Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d706d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:31.976Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d706e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:31.996Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d706f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.002Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7070 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.012Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7071 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.028Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7072 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.032Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7073 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.043Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7074 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.048Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7075 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.052Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7076 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.057Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7077 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.073Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7078 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.089Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7079 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.104Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d707a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.109Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d707b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.120Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d707c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.135Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d707d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.140Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d707e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.151Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d707f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.168Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7080 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.183Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7081 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.199Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7082 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.215Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7083 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.231Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7084 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'update' @ L9
+# [2026-12-02T15:36:32.247Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7085 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:36:32.264Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7086 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# Subtest: B04 client direct create/update/delete denied across canonical and related paths
+ok 5 - B04 client direct create/update/delete denied across canonical and related paths
+  ---
+  duration_ms: 1483.7624
+  type: 'test'
+  ...
+# [2026-12-02T15:36:32.342Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d7088 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.374Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d708a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:32.420Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x566d708c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# Subtest: B05 rules reject outsider, unverified and unauthenticated reads and writes
+ok 6 - B05 rules reject outsider, unverified and unauthenticated reads and writes
+  ---
+  duration_ms: 142.3045
+  type: 'test'
+  ...
+# Subtest: B06 entire map, arbitrary path/patch and extra nested fields rejected
+ok 7 - B06 entire map, arbitrary path/patch and extra nested fields rejected
+  ---
+  duration_ms: 43.2604
+  type: 'test'
+  ...
+# Subtest: B07 malformed quantities, revisions, IDs and operation types rejected
+ok 8 - B07 malformed quantities, revisions, IDs and operation types rejected
+  ---
+  duration_ms: 46.7328
+  type: 'test'
+  ...
+# Subtest: B08 known legacy forged receipt cannot suppress edit
+ok 9 - B08 known legacy forged receipt cannot suppress edit
+  ---
+  duration_ms: 76.5756
+  type: 'test'
+  ...
+# Subtest: B09 replay is once only and different input using same ID is rejected
+ok 10 - B09 replay is once only and different input using same ID is rejected
+  ---
+  duration_ms: 110.1007
+  type: 'test'
+  ...
+# Subtest: B10 same ID concurrent requests commit one effect and one receipt
+ok 11 - B10 same ID concurrent requests commit one effect and one receipt
+  ---
+  duration_ms: 47.3516
+  type: 'test'
+  ...
+# Subtest: B11 same SKU concurrent absolute quantities produce one commit and safe conflict
+ok 12 - B11 same SKU concurrent absolute quantities produce one commit and safe conflict
+  ---
+  duration_ms: 3598.4241
+  type: 'test'
+  ...
+# Subtest: B12 different SKU stale revision safely rejected, no lost unrelated quantity (not C01 both-success)
+ok 13 - B12 different SKU stale revision safely rejected, no lost unrelated quantity (not C01 both-success)
+  ---
+  duration_ms: 6739.9577
+  type: 'test'
+  ...
+# Subtest: B13 lost HTTP reply after real commit then later edit and replay does not roll back
+ok 14 - B13 lost HTTP reply after real commit then later edit and replay does not roll back
+  ---
+  duration_ms: 153.4608
+  type: 'test'
+  ...
+# Subtest: B14 non-target SKU, cell metadata, master and Timestamp preserved
+ok 15 - B14 non-target SKU, cell metadata, master and Timestamp preserved
+  ---
+  duration_ms: 47.0531
+  type: 'test'
+  ...
+# Subtest: B15 accessory updates by stable ID preserving other records and unknown
+ok 16 - B15 accessory updates by stable ID preserving other records and unknown
+  ---
+  duration_ms: 95.9168
+  type: 'test'
+  ...
+# Subtest: B16 null/missing quantity and unregistered SKU refused without converting to zero
+ok 17 - B16 null/missing quantity and unregistered SKU refused without converting to zero
+  ---
+  duration_ms: 106.0381
+  type: 'test'
+  ...
+# Subtest: B17 known zero permitted but negative count rejected; missing revision migrates once
+ok 18 - B17 known zero permitted but negative count rejected; missing revision migrates once
+  ---
+  duration_ms: 62.5952
+  type: 'test'
+  ...
+# Subtest: B18 malformed stored revision and absent canonical reject without receipt
+ok 19 - B18 malformed stored revision and absent canonical reject without receipt
+  ---
+  duration_ms: 187.321
+  type: 'test'
+  ...
+# Subtest: B19 real commit failure leaves neither inventory change nor receipt
+ok 20 - B19 real commit failure leaves neither inventory change nor receipt
+  ---
+  duration_ms: 61.5639
+  type: 'test'
+  ...
+# Subtest: B20 expected quantity mismatch and ABA revision mismatch safely rejected
+ok 21 - B20 expected quantity mismatch and ABA revision mismatch safely rejected
+  ---
+  duration_ms: 141.2235
+  type: 'test'
+  ...
+# Subtest: B21 receipt evidence matches atomic effect and malformed server receipt fails closed
+ok 22 - B21 receipt evidence matches atomic effect and malformed server receipt fails closed
+  ---
+  duration_ms: 76.8147
+  type: 'test'
+  ...
+# Subtest: B22 duplicate accessory IDs refused and SKU keys containing dot are not treated as paths
+ok 23 - B22 duplicate accessory IDs refused and SKU keys containing dot are not treated as paths
+  ---
+  duration_ms: 78.2682
+  type: 'test'
+  ...
+# Subtest: B23 anonymous Auth token and revoked ID token rejected
+ok 24 - B23 anonymous Auth token and revoked ID token rejected
+  ---
+  duration_ms: 30.7791
+  type: 'test'
+  ...
+# Subtest: B24 isolation guards fail closed before production access
+ok 25 - B24 isolation guards fail closed before production access
+  ---
+  duration_ms: 8.6152
+  type: 'test'
+  ...
+# Subtest: B25 final safe revision remains replayable but cannot overflow
+ok 26 - B25 final safe revision remains replayable but cannot overflow
+  ---
+  duration_ms: 101.2938
+  type: 'test'
+  ...
+# Subtest: F01 both stock types enforce EC plus event floor, equality succeeds
+ok 27 - F01 both stock types enforce EC plus event floor, equality succeeds
+  ---
+  duration_ms: 204.0853
+  type: 'test'
+  ...
+# Subtest: F02 missing/incomplete/malformed reservation evidence fails closed
+ok 28 - F02 missing/incomplete/malformed reservation evidence fails closed
+  ---
+  duration_ms: 357.6736
+  type: 'test'
+  ...
+# Subtest: F03 confirmed replaces held identity; duplicates and overflow refused
+ok 29 - F03 confirmed replaces held identity; duplicates and overflow refused
+  ---
+  duration_ms: 110.6049
+  type: 'test'
+  ...
+# Subtest: F04 released holds excluded, other SKU commitments and metadata preserved
+ok 30 - F04 released holds excluded, other SKU commitments and metadata preserved
+  ---
+  duration_ms: 60.5828
+  type: 'test'
+  ...
+# Subtest: F05 caller cannot substitute zero floor or a reservation ledger
+ok 31 - F05 caller cannot substitute zero floor or a reservation ledger
+  ---
+  duration_ms: 30.78
+  type: 'test'
+  ...
+# Subtest: F06 historical receipt replays after later holds and rejects tampered floor proof
+ok 32 - F06 historical receipt replays after later holds and rejects tampered floor proof
+  ---
+  duration_ms: 112.9004
+  type: 'test'
+  ...
+# Subtest: F07 old v1 receipt cannot bypass the new floor contract
+ok 33 - F07 old v1 receipt cannot bypass the new floor contract
+  ---
+  duration_ms: 90.2013
+  type: 'test'
+  ...
+# Subtest: F08 count versus concurrent EC+event reservation has no floor violation
+ok 34 - F08 count versus concurrent EC+event reservation has no floor violation
+  ---
+  duration_ms: 30.5309
+  type: 'test'
+  ...
+# Subtest: F09 reservation-only revision change invalidates stale absolute count (ABA)
+ok 35 - F09 reservation-only revision change invalidates stale absolute count (ABA)
+  ---
+  duration_ms: 110.047
+  type: 'test'
+  ...
+# Subtest: F10 a/b/a concurrent count retains one effect per accepted receipt under holds
+ok 36 - F10 a/b/a concurrent count retains one effect per accepted receipt under holds
+  ---
+  duration_ms: 92.6858
+  type: 'test'
+  ...
+# Subtest: F11 floor rejection and real transaction failure preserve all reservation evidence
+ok 37 - F11 floor rejection and real transaction failure preserve all reservation evidence
+  ---
+  duration_ms: 78.3034
+  type: 'test'
+  ...
+# Subtest: F12 missing or malformed historical reservation proof cannot replay
+ok 38 - F12 missing or malformed historical reservation proof cannot replay
+  ---
+  duration_ms: 129.1331
+  type: 'test'
+  ...
+# (node:31624) MetadataLookupWarning: received unexpected error = All promises were rejected code = EACCES, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: R01 real Session/sales query -> reviewed release -> receipt; replay after later source change does not write
+ok 39 - R01 real Session/sales query -> reviewed release -> receipt; replay after later source change does not write
+  ---
+  duration_ms: 557.4858
+  type: 'test'
+  ...
+# Subtest: R02 closed Session alone cannot release; no receipt or revision side effects
+ok 40 - R02 closed Session alone cannot release; no receipt or revision side effects
+  ---
+  duration_ms: 139.9389
+  type: 'test'
+  ...
+# Subtest: R03 each missing review condition fails closed
+ok 41 - R03 each missing review condition fails closed
+  ---
+  duration_ms: 660.8445
+  type: 'test'
+  ...
+# Subtest: R04 pending Session and missing final inventory count reject even with review
+ok 42 - R04 pending Session and missing final inventory count reject even with review
+  ---
+  duration_ms: 357.8025
+  type: 'test'
+  ...
+# Subtest: R05 late offline insert, cancellation update and deletion invalidate review
+ok 43 - R05 late offline insert, cancellation update and deletion invalidate review
+  ---
+  duration_ms: 311.6199
+  type: 'test'
+  ...
+# Subtest: R06 Session ABA with equal content still invalidates reviewed snapshot
+ok 44 - R06 Session ABA with equal content still invalidates reviewed snapshot
+  ---
+  duration_ms: 172.888
+  type: 'test'
+  ...
+# Subtest: R07 stale stock revision rejects; operator must reread and explicitly review a new intent
+ok 45 - R07 stale stock revision rejects; operator must reread and explicitly review a new intent
+  ---
+  duration_ms: 215.3793
+  type: 'test'
+  ...
+# Subtest: R08 concurrent same operation releases exactly once
+ok 46 - R08 concurrent same operation releases exactly once
+  ---
+  duration_ms: 2762.6312
+  type: 'test'
+  ...
+# Subtest: R09 receipt without historical proof or tampered review cannot replay
+ok 47 - R09 receipt without historical proof or tampered review cannot replay
+  ---
+  duration_ms: 198.8403
+  type: 'test'
+  ...
+# Subtest: R10 transaction rollback preserves hold, checkpoint and source review
+ok 48 - R10 transaction rollback preserves hold, checkpoint and source review
+  ---
+  duration_ms: 177.0807
+  type: 'test'
+  ...
+# [2026-12-02T15:36:52.456Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x3b0197ec error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:36:52.475Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x3b0197ed error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# Subtest: R11 browser and producer clients cannot forge privileged review
+ok 49 - R11 browser and producer clients cannot forge privileged review
+  ---
+  duration_ms: 75.0434
+  type: 'test'
+  ...
+# Subtest: R12 concurrent count versus reviewed release commits only one canonical revision
+ok 50 - R12 concurrent count versus reviewed release commits only one canonical revision
+  ---
+  duration_ms: 98.5159
+  type: 'test'
+  ...
+# (node:30064) MetadataLookupWarning: received unexpected error = All promises were rejected code = EACCES, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: P01 held to confirmed replaces identity and advances revision; release and replay
+ok 51 - P01 held to confirmed replaces identity and advances revision; release and replay
+  ---
+  duration_ms: 455.1755
+  type: 'test'
+  ...
+# Subtest: P02 concurrent same ID has one effect; changed intent rejected
+ok 52 - P02 concurrent same ID has one effect; changed intent rejected
+  ---
+  duration_ms: 3606.741
+  type: 'test'
+  ...
+# Subtest: P03 same and different SKU conflicts use shared canonical revision
+ok 53 - P03 same and different SKU conflicts use shared canonical revision
+  ---
+  duration_ms: 6217.6296
+  type: 'test'
+  ...
+# Subtest: P04 EC plus event floor rejects overbooking and manual below floor
+ok 54 - P04 EC plus event floor rejects overbooking and manual below floor
+  ---
+  duration_ms: 124.3096
+  type: 'test'
+  ...
+# Subtest: P05 zero, unknown and unregistered stock fail safely
+ok 55 - P05 zero, unknown and unregistered stock fail safely
+  ---
+  duration_ms: 133.4224
+  type: 'test'
+  ...
+# Subtest: P06 missing/incomplete/tampered ledger and forged complete flag rejected
+ok 56 - P06 missing/incomplete/tampered ledger and forged complete flag rejected
+  ---
+  duration_ms: 160.3609
+  type: 'test'
+  ...
+# Subtest: P07 authority must cover both sources and exact ledger hash
+ok 57 - P07 authority must cover both sources and exact ledger hash
+  ---
+  duration_ms: 154.7615
+  type: 'test'
+  ...
+# Subtest: P08 service auth rejects browser, other producer, missing/expired and revoked user
+ok 58 - P08 service auth rejects browser, other producer, missing/expired and revoked user
+  ---
+  duration_ms: 21.3221
+  type: 'test'
+  ...
+# [2026-12-02T15:37:04.699Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5253d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.710Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5253e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.720Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5253f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.738Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52540 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.756Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52541 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.760Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52542 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.770Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52543 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.794Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52544 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.801Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52545 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.806Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52546 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.816Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52547 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.831Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52548 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.849Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52549 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.855Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5254a error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.898Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5254b error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.905Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5254c error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.914Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5254d error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.928Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5254e error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.935Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce5254f error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.943Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52550 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.960Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52551 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.966Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52552 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:04.976Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52553 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:04.991Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52554 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:05.008Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52555 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:05.014Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52556 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# [2026-12-02T15:37:05.035Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52557 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:05.052Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x4ce52558 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'delete' @ L9
+# Subtest: P09 old client whole-map/init/queue/authority/receipt writes denied
+ok 59 - P09 old client whole-map/init/queue/authority/receipt writes denied
+  ---
+  duration_ms: 418.9666
+  type: 'test'
+  ...
+# Subtest: P10 lost response and server restart replay original ID
+ok 60 - P10 lost response and server restart replay original ID
+  ---
+  duration_ms: 103.9775
+  type: 'test'
+  ...
+# Subtest: P11 forged historical receipt result and ledger rejected
+ok 61 - P11 forged historical receipt result and ledger rejected
+  ---
+  duration_ms: 190.5061
+  type: 'test'
+  ...
+# Subtest: P12 atomic rollback includes ledger authority physical and receipt
+ok 62 - P12 atomic rollback includes ledger authority physical and receipt
+  ---
+  duration_ms: 126.7945
+  type: 'test'
+  ...
+# Subtest: P13 sale reduces physical and event remainder once, return binds original sale
+ok 63 - P13 sale reduces physical and event remainder once, return binds original sale
+  ---
+  duration_ms: 262.7102
+  type: 'test'
+  ...
+# Subtest: P14 reserve/count/sale contention commits only one and preserves EC floor
+ok 64 - P14 reserve/count/sale contention commits only one and preserves EC floor
+  ---
+  duration_ms: 99.2438
+  type: 'test'
+  ...
+# Subtest: P15 no implicit release by time or session close, no arbitrary caller ledger
+ok 65 - P15 no implicit release by time or session close, no arbitrary caller ledger
+  ---
+  duration_ms: 55.4813
+  type: 'test'
+  ...
+# Subtest: P16 accessory uses same producer and preserves metadata and other SKU
+ok 66 - P16 accessory uses same producer and preserves metadata and other SKU
+  ---
+  duration_ms: 48.165
+  type: 'test'
+  ...
+# Subtest: P17 held confirmed released ABA invalidates old manual revision
+ok 67 - P17 held confirmed released ABA invalidates old manual revision
+  ---
+  duration_ms: 130.0742
+  type: 'test'
+  ...
+# Subtest: P18 refund cannot invent sale or use other identity / quantity
+ok 68 - P18 refund cannot invent sale or use other identity / quantity
+  ---
+  duration_ms: 188.2604
+  type: 'test'
+  ...
+# Subtest: P19 original order/Session line cannot silently rebind to another SKU
+ok 69 - P19 original order/Session line cannot silently rebind to another SKU
+  ---
+  duration_ms: 76.5485
+  type: 'test'
+  ...
+# Subtest: P20 sold-out event hold still requires explicit event reconciliation
+ok 70 - P20 sold-out event hold still requires explicit event reconciliation
+  ---
+  duration_ms: 126.1178
+  type: 'test'
+  ...
+# (node:464) MetadataLookupWarning: received unexpected error = All promises were rejected code = EACCES, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: O01 mixed finished accessory + T-shirt atomically held; physical unchanged; permission always false
+ok 71 - O01 mixed finished accessory + T-shirt atomically held; physical unchanged; permission always false
+  ---
+  duration_ms: 521.0857
+  type: 'test'
+  ...
+# Subtest: O02 duplicate simultaneous delivery and restart replay one receipt
+ok 72 - O02 duplicate simultaneous delivery and restart replay one receipt
+  ---
+  duration_ms: 3388.1825
+  type: 'test'
+  ...
+# Subtest: O03 same SKU multiple rows aggregate against floor and increment once
+ok 73 - O03 same SKU multiple rows aggregate against floor and increment once
+  ---
+  duration_ms: 127.3009
+  type: 'test'
+  ...
+# Subtest: O04 same SKU aggregate shortage leaves no partial hold
+ok 74 - O04 same SKU aggregate shortage leaves no partial hold
+  ---
+  duration_ms: 155.3081
+  type: 'test'
+  ...
+# Subtest: O05 final stock shortage rolls back both canonical docs and authority
+ok 75 - O05 final stock shortage rolls back both canonical docs and authority
+  ---
+  duration_ms: 169.7463
+  type: 'test'
+  ...
+# Subtest: O06 invalid or missing SKU in one row rejects entire order
+ok 76 - O06 invalid or missing SKU in one row rejects entire order
+  ---
+  duration_ms: 109.9829
+  type: 'test'
+  ...
+# Subtest: O07 MTO/unknown/inactive/unselected/duplicate/zero row rejects all
+ok 77 - O07 MTO/unknown/inactive/unselected/duplicate/zero row rejects all
+  ---
+  duration_ms: 530.0011
+  type: 'test'
+  ...
+# Subtest: O08 signed purchase-stop and server missing/stopped gate deny all
+ok 78 - O08 signed purchase-stop and server missing/stopped gate deny all
+  ---
+  duration_ms: 251.1667
+  type: 'test'
+  ...
+# Subtest: O09 authority missing on one canonical document fails closed
+ok 79 - O09 authority missing on one canonical document fails closed
+  ---
+  duration_ms: 156.8273
+  type: 'test'
+  ...
+# Subtest: O10 extra operationId, line selection or quantity cannot override server plan
+ok 80 - O10 extra operationId, line selection or quantity cannot override server plan
+  ---
+  duration_ms: 63.385
+  type: 'test'
+  ...
+# Subtest: O11 source ABA revision change latches review even with identical contents
+ok 81 - O11 source ABA revision change latches review even with identical contents
+  ---
+  duration_ms: 217.8813
+  type: 'test'
+  ...
+# Subtest: O12 postflight change retains both holds and latches review
+ok 82 - O12 postflight change retains both holds and latches review
+  ---
+  duration_ms: 185.4603
+  type: 'test'
+  ...
+# Subtest: O13 postflight unavailable retains hold; lookup has no Woo reads or stock writes
+ok 83 - O13 postflight unavailable retains hold; lookup has no Woo reads or stock writes
+  ---
+  duration_ms: 217.7952
+  type: 'test'
+  ...
+# Subtest: O14 forged signature, stale challenge, TTL, incomplete and paid order rejected
+ok 84 - O14 forged signature, stale challenge, TTL, incomplete and paid order rejected
+  ---
+  duration_ms: 548.3645
+  type: 'test'
+  ...
+# Subtest: O15 wrong actor and disabled token rejected before reads
+ok 85 - O15 wrong actor and disabled token rejected before reads
+  ---
+  duration_ms: 25.5939
+  type: 'test'
+  ...
+# Subtest: O16 historical single-line journal including removed row blocks order mode
+ok 86 - O16 historical single-line journal including removed row blocks order mode
+  ---
+  duration_ms: 80.7207
+  type: 'test'
+  ...
+# Subtest: O17 order fence blocks old single-line bridge
+ok 87 - O17 order fence blocks old single-line bridge
+  ---
+  duration_ms: 172.1402
+  type: 'test'
+  ...
+# Subtest: O18 receipt loss cannot recreate holds; malformed receipt rejected
+ok 88 - O18 receipt loss cannot recreate holds; malformed receipt rejected
+  ---
+  duration_ms: 263.3774
+  type: 'test'
+  ...
+# Subtest: O19 commit response loss recovers exact operation via read-only lookup
+ok 89 - O19 commit response loss recovers exact operation via read-only lookup
+  ---
+  duration_ms: 236.8133
+  type: 'test'
+  ...
+# Subtest: O20 precommit unknown recovers same pending plan; stock conflict does not replan
+ok 90 - O20 precommit unknown recovers same pending plan; stock conflict does not replan
+  ---
+  duration_ms: 264.1884
+  type: 'test'
+  ...
+# Subtest: O21 competing orders on same stocks: one complete winner, no partial loser
+ok 91 - O21 competing orders on same stocks: one complete winner, no partial loser
+  ---
+  duration_ms: 3270.4649
+  type: 'test'
+  ...
+# Subtest: O22 existing manual writer respects batch ledger floor
+ok 92 - O22 existing manual writer respects batch ledger floor
+  ---
+  duration_ms: 161.1185
+  type: 'test'
+  ...
+# Subtest: O23 precommit unknown resumes same plan successfully without new operation
+ok 93 - O23 precommit unknown resumes same plan successfully without new operation
+  ---
+  duration_ms: 213.8821
+  type: 'test'
+  ...
+# Subtest: O24 explicit server stop denies fresh order and cannot turn historical replay into permission
+ok 94 - O24 explicit server stop denies fresh order and cannot turn historical replay into permission
+  ---
+  duration_ms: 141.6867
+  type: 'test'
+  ...
+# Subtest: O25 self-consistent forged receipt result fails historical reconstruction
+ok 95 - O25 self-consistent forged receipt result fails historical reconstruction
+  ---
+  duration_ms: 173.3002
+  type: 'test'
+  ...
+# [2026-12-02T15:37:19.337Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x73c82ba3 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:19.343Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x73c82ba4 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:19.352Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x73c82ba5 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:19.356Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x73c82ba6 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# Subtest: O26 client cannot forge purchase gate, order journal, fence or receipt
+ok 96 - O26 client cannot forge purchase gate, order journal, fence or receipt
+  ---
+  duration_ms: 121.8706
+  type: 'test'
+  ...
+# Subtest: O27 missing/unknown quantity never initializes stock or capacity
+ok 97 - O27 missing/unknown quantity never initializes stock or capacity
+  ---
+  duration_ms: 109.7145
+  type: 'test'
+  ...
+1..97
+# tests 97
+# suites 0
+# pass 97
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50747.4739
