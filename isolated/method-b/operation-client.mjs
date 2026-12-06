@@ -5,13 +5,17 @@ export function createOperationClient({ storage, transport, newId = () => crypto
   const pending = () => JSON.parse(storage.getItem(key) || 'null');
   const canonical = x => Array.isArray(x) ? x.map(canonical) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, canonical(x[k])])) : x;
   async function send(operation, lookupOnly) {
-    const result = await transport(operation, { lookupOnly });
+    // The receipt is checked against the saved intent, never a transport-mutated
+    // argument. A late response must not erase a newer pending operation.
+    const saved = JSON.stringify(canonical(operation));
+    const result = await transport(structuredClone(operation), { lookupOnly });
     if (result?.status === 'unknown' && result.operationId === operation.operationId) return result;
     const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(canonical(operation))))), x => x.toString(16).padStart(2, '0')).join('');
     if (result?.status !== 'committed' || result.operationId !== operation.operationId || typeof result.replayed !== 'boolean'
       || result.intent !== digest || !result.revisions
       || Object.keys(result.revisions).sort().join() !== Object.keys(operation.expected).sort().join()
       || Object.entries(operation.expected).some(([stock, rev]) => result.revisions[stock] !== rev + 1)) throw new Error('result-mismatch');
+    if (JSON.stringify(canonical(pending())) !== saved) throw new Error('pending-operation-changed');
     storage.removeItem(key);
     return result;
   }

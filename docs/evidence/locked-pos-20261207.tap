@@ -1,0 +1,12 @@
+✔ two tabs serialize sale and cancellation; UNKNOWN keeps original ID and performs lookup only (4.0751ms)
+✔ lost response releases browser lock but next tab retains and looks up persisted operation (1.0487ms)
+✔ missing shared lock or storage key fails closed before any transport call (0.3342ms)
+✔ queued submission freezes input before caller mutation (0.3674ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130.761
