@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-07",
+  "base": "8f8428d768d1de772bfa38fcaeb971edb302e0f0",
+  "node": "v24.21.0",
+  "results": {
+    "node": {
+      "pass": 2,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "initialFailures": [],
+  "limits": [
+    "Latest transactionService/runtime/server wiring preserved; no replacement router added",
+    "Storage/transport/auth doubles; identity checked again after asynchronous response body decode",
+    "Prepare identity change prevents commit; commit identity change retains original pending for same-ID lookup",
+    "Existing POS persistence fix already present at base; no duplicate patch or rerun",
+    "Earlier local router candidate passed 5 cases but was superseded by concurrent PR wiring and is NOT included or counted"
+  ],
+  "commands": [
+    "node --test isolated/method-b/pos-response-identity.test.mjs"
+  ],
+  "sourceHashes": [
+    {
+      "path": "js/services/posWriterRuntime.mjs",
+      "sha256": "aa71824fa0a1a95cda8b495a03e45fc7c0052ae7f2e2cef4f15aaf4be95b9bfd",
+      "basis": "UTF-8 LF repository bytes"
+    },
+    {
+      "path": "isolated/method-b/pos-response-identity.test.mjs",
+      "sha256": "ba657a121ad951856b0cabf1431ccb0e637f49eaf40c2e0371ce297a02d640ae",
+      "basis": "UTF-8 LF repository bytes"
+    }
+  ],
+  "externalTaxCalls": 0,
+  "realPayments": 0,
+  "realInventoryWrites": 0,
+  "deployments": 0,
+  "iamChanges": 0,
+  "newResources": 0,
+  "ciDispatches": 0,
+  "merges": 0,
+  "additionalCostJPY": 0
+}

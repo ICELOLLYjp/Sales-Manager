@@ -24,7 +24,11 @@ export function createPosWriterRuntime({ getUser, locks, storage, request, newId
         body: JSON.stringify(body)
       });
       if (getUser() !== user || !response.ok) throw unknown();
-      return response.json();
+      const result = await response.json();
+      // Body decoding can outlive the authenticated session. Do not let a late
+      // receipt clear the previous user's durable pending operation.
+      if (getUser() !== user) throw unknown();
+      return result;
     };
 
     const candidate = createStockWriterTransactionService({
