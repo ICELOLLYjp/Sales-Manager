@@ -24,7 +24,7 @@ export function createLockedPosClient({ locks, storage, transport, key, newId })
     submitPrepared: prepare => run(async () => {
       const previous = client.pending();
       if (previous) {
-        return {status: 'existing-operation', sourceId: previous.sourceId, result: await client.lookup()};
+        return {status: 'existing-operation', sourceId: previous.sourceId, action: previous.action, result: await client.lookup()};
       }
       const intent = await prepare();
       return client.submit(intent);

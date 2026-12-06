@@ -4,12 +4,18 @@ import { ApiError, normalize, hash, revision, target, updatedField, reservationF
 import { assertIsolated, PROJECT } from './runtime.mjs';
 import { commitmentId } from './reservations.mjs';
 import { createPosWriterEndpoint } from './pos-writer-endpoint.mjs';
+import { createPosWriterApi } from './pos-writer-api.mjs';
 
 export function bindPosWriterEndpoint(rt, authorize) {
   return createPosWriterEndpoint({
     authorize,
     execute: (token, operation, options) => executeOperation(rt, token, operation, options)
   });
+}
+
+export function bindPosWriterApi(rt, { authorize, prepare, issueWriterToken, readSale }) {
+  const write = bindPosWriterEndpoint(rt, issueWriterToken);
+  return createPosWriterApi({ auth: rt.auth, authorize, prepare, write, readSale });
 }
 
 export const OPERATIONS_ACTOR = 'fixture-operations-producer';
