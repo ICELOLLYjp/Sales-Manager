@@ -30,6 +30,9 @@ export function createOperationClient({ storage, transport, newId = () => crypto
       if (old) return send(old, true);
       const operation = JSON.parse(JSON.stringify({ ...input, version: 1, operationId: newId() }));
       storage.setItem(key, JSON.stringify(operation));
+      if (JSON.stringify(canonical(pending())) !== JSON.stringify(canonical(operation))) {
+        throw new Error('pending-operation-not-saved');
+      }
       return send(operation, false);
     }),
     lookup: () => run(async () => { const old = pending(); return old ? send(old, true) : { status: 'none' }; }),

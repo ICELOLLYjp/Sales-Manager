@@ -1,4 +1,5 @@
 import { getFirebaseState } from "../firebase.js";
+export { createStockWriterTransactionService } from "./stockWriterTransactionService.mjs";
 
 async function firestoreModule() {
   return await import(

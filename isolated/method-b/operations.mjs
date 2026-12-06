@@ -3,6 +3,14 @@ import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { ApiError, normalize, hash, revision, target, updatedField, reservationFloor, assertReservationAuthority } from './inventory.mjs';
 import { assertIsolated, PROJECT } from './runtime.mjs';
 import { commitmentId } from './reservations.mjs';
+import { createPosWriterEndpoint } from './pos-writer-endpoint.mjs';
+
+export function bindPosWriterEndpoint(rt, authorize) {
+  return createPosWriterEndpoint({
+    authorize,
+    execute: (token, operation, options) => executeOperation(rt, token, operation, options)
+  });
+}
 
 export const OPERATIONS_ACTOR = 'fixture-operations-producer';
 const fail = code => { throw new ApiError(409, code); };
