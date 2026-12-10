@@ -1,3 +1,11 @@
+## 2026-12-11 全4リポジトリ共通の開発管理基準
+
+[EC共通開発管理基準・事業方針引継ぎ再監査](https://github.com/ICELOLLYjp/Website/blob/e5c40fd065e39b4c799414f1c9beaee1ffabe92f/docs/EC_DEVELOPMENT_BASELINE_20261210.md)を最初に参照する。上位方針は追加固定費原則0円、既存環境で12月15〜18日の早期公開、事業性検証の暫定WooCommerce、売上安定後Shopify移行。Firestore/POS/商品・在庫・制作の継続利用を優先する。専用VM等の保留案を必須に戻さず、安全条件は無断変更しない。
+
+方針本文はWebsiteに一元化し、更新時は[Website #34](https://github.com/ICELOLLYjp/Website/pull/34)の実HEADと同名文書を確認する。本リンクは今回保存版。以下の旧工程記録は当時の状態であり、最新の実装/試験/正式接続は当該PRの実HEADと証拠で確認する。今回の変更は入口参照のみ、実装・試験・配備・mergeなし。
+
+---
+
 # EC共通数量writer — 2026-10-27 JST
 
 方式B #123 `6eda78b` の既存手動APIを再利用し、T-shirt/Accessoriesの絶対数量変更にEC＋イベント確保下限とv2 operation receiptを接続。Firestore/Auth Emulator **37 PASS / 0 FAIL / 0 SKIP**。専用Draftの隔離サーバー実装で、実アプリUI・確保producer・POS全writerは未接続。配備・購入解禁不可。実装契約、証拠、次工程は [EC_SHARED_WRITER_20261027.md](docs/EC_SHARED_WRITER_20261027.md)。下記の過去状態よりこの追補と対象PRの最新HEADを優先。
