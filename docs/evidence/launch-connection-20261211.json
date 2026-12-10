@@ -1,0 +1,58 @@
+{
+  "dateJST": "2026-12-11",
+  "environment": {
+    "node": "v24.21.0",
+    "php": "8.3.35",
+    "network": "No Stripe/Firestore/WP/Google service calls; in-process doubles, local RSA only"
+  },
+  "initialFailures": [],
+  "externalTaxCalls": 0,
+  "realPayments": 0,
+  "realInventoryWrites": 0,
+  "deployments": 0,
+  "iamChanges": 0,
+  "newResources": 0,
+  "ciDispatches": 0,
+  "merges": 0,
+  "additionalCostJPY": 0,
+  "base": "d3eb8219d89d5300d2c801960beb0c8dd6ce6b82",
+  "results": {
+    "newComposition": 4,
+    "uniquePass": 4,
+    "fail": 0,
+    "skip": 0
+  },
+  "commands": [
+    {
+      "command": "node --test isolated/method-b/pos-firestore-composition.test.mjs",
+      "pass": 4,
+      "exitCode": 0,
+      "note": "Initial 4 passed; after clone isolation adjustment reran affected 4, counted once; final import relocation only"
+    }
+  ],
+  "capturedFinal": {
+    "chunk_id": "849994",
+    "wall_time_seconds": 1.1820461,
+    "exit_code": 0,
+    "original_token_count": 132,
+    "output": "✔ native POS -> authenticated endpoint -> concrete Firestore receipt reader; sale and cancellation (17.9338ms)\n✔ lost commit ACK recovers by the original operation lookup without another commit (3.6195ms)\n✔ mismatched Firestore lock blocks success and retains pending until same-ID reconciliation (4.0586ms)\n✔ authorization loss during readback cannot clear pending or report a committed sale (4.3561ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 181.7053\n"
+  },
+  "limits": [
+    "Real runtime/API/endpoint/receipt-reader composed; writer, Firebase Auth and Firestore transaction are doubles",
+    "December 9 original five receipt-reader cases preserved and not rerun",
+    "No shared writer cutover, no formal native sale staging, no Rules change",
+    "Reauthorization after asynchronous work denies response but does not roll back an already committed operation; pending retained for authorized same-ID lookup"
+  ],
+  "sourceHashes": [
+    {
+      "path": "isolated/method-b/pos-writer-api.mjs",
+      "sha256": "524995c6a92b628205bff08e84d224734faf7d332a04c0b4de93271e913d61e1",
+      "basis": "UTF-8 LF"
+    },
+    {
+      "path": "isolated/method-b/pos-firestore-composition.test.mjs",
+      "sha256": "cb9aba3916370d4c206cb5ec545f615fb396868969cea14a2fa46996db38345f",
+      "basis": "UTF-8 LF"
+    }
+  ]
+}

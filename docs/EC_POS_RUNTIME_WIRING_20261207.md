@@ -1,5 +1,15 @@
 # POSの既存入口と共通writerの組込み結果
 
+## 2026-12-11 receipt読戻しの具体的composition（未配備）
+
+createPosWriterFirestoreApiで既存API/認可endpointと12/9のcreatePosReceiptSaleReaderを直接接続。既存HTTPのposApiへ明示注入する構成で、新しいサーバー・DB・writerを作らない。commit/読戻し後にもFirebase token失効と操作権限を再確認し、別売上/別操作・ACK消失・権限喪失ではpendingを保持。同ID lookupでのみ回復する。認可喪失後に既にcommitされた効果を取消した扱いにはしない。
+
+新規限定4件合格（同じ4件の入力clone補強後再確認は重複加算なし）。実runtime→API→認可endpoint→receipt/sale/lock/session readerを接続し、Firestore/Auth/共通writerはdouble。12/9の既存5件・在庫191件は再実行0。[証拠](evidence/launch-connection-20261211.json)。正式prepare/価格・SKU・支払証拠・restore/旧writer遮断は残る。legacy設定・一般Checkout停止を維持し、実Firestore/POS受入・配備は未実施。
+
+負在庫警告で販売継続する現POSと、予約下限/不足拒否の共通writerとの差、open限定取消と終了後取消の差は未解決。EC確保を侵食せず照合待ち業務を保全する範囲を管理窓口で判断し、旧機能を無断削除しない。全体責任境界と公開残工程はWebsiteの[標準Gateway接続記録](https://github.com/ICELOLLYjp/Website/blob/codex/ec-emulator-isolated-ci-20261017/docs/EC_STANDARD_GATEWAY_CONNECTION_20261207.md)の12/11節を参照。固定費原則0円・暫定EC/将来Shopify、専用基盤保留を維持。
+
+---
+
 2026年12月7日。Sales Manager #127 `ff42a81b5906b9447566b891e743b3de1f069f96` 基準。
 
 既存のPOS画面、売上履歴の取消、Stripe入金済みの反映、オフラインキューが呼ぶ `transactionService.js` の公開関数にwriter選択を組み込んだ。切替を有効にするには配備物で `posWriterMode` を `shared` とする。現行の `legacy` では既存関数を呼ぶ。shared選択時は障害が起きても直接Firestoreへ切り替えない。

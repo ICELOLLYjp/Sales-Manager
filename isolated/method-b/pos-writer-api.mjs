@@ -1,3 +1,6 @@
+import {createPosWriterEndpoint} from './pos-writer-endpoint.mjs';
+import {createPosReceiptSaleReader} from './pos-receipt-sale-reader.mjs';
+
 const id = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value);
 const reject = status => ({ status, body: { error: "pos-writer-request-denied" } });
 const prefix = "/api/pos/writer/";
@@ -27,13 +30,23 @@ export function createPosWriterApi({ auth, authorize, prepare, write, readSale }
       if (!id(sourceId) || !["pos", "cancel"].includes(data?.action) ||
         (route !== "prepare" && !id(data?.operationId))) return reject(400);
       if (await authorize(principal, route, structuredClone(data)) !== true) return reject(403);
-      if (route === "prepare") return { status: 200, body: await prepare(principal, data) };
-      const result = await write(principal, data, { lookupOnly: route === "lookup" });
+      const stillAuthorized = async () => {
+        const current = await auth.verifyIdToken(token, true);
+        return current?.uid === principal.uid && current.email_verified === true &&
+          await authorize(principal, route, structuredClone(data)) === true;
+      };
+      if (route === "prepare") {
+        const prepared = await prepare(principal, structuredClone(data));
+        return await stillAuthorized() ? {status:200,body:prepared} : reject(403);
+      }
+      const result = await write(principal, structuredClone(data), { lookupOnly: route === "lookup" });
+      if (!await stillAuthorized()) return reject(403);
       if (result?.status === "unknown" && result.operationId === data.operationId) {
         return { status: 200, body: {status: "unknown", operationId: data.operationId} };
       }
       if (result?.status !== "committed" || result.operationId !== data.operationId) return reject(409);
-      const sale = await readSale(principal, data, result);
+      const sale = await readSale(principal, structuredClone(data), structuredClone(result));
+      if (!await stillAuthorized()) return reject(403);
       const expectedStatus = data.action === "pos" ? "completed" : "voided";
       if (sale?.transactionId !== sourceId || sale.status !== expectedStatus) return reject(409);
       return { status: 200, body: {
@@ -44,3 +57,16 @@ export function createPosWriterApi({ auth, authorize, prepare, write, readSale }
     } catch { return reject(409); }
   };
 }
+
+// Explicit composition into the existing HTTP posApi slot. It always uses the
+// concrete receipt/sale/lock/session reader; no request selects a DB or reader.
+// execute is the existing restore-aware shared writer, not a new direct write.
+// prepare/authorizeWriter remain trusted deployment dependencies. No listener,
+// Firebase initialization, staged-sale creation or legacy mode switch occurs.
+export function createPosWriterFirestoreApi({auth,authorize,prepare,authorizeWriter,execute,readback}) {
+  return createPosWriterApi({auth,authorize,prepare,
+    write:createPosWriterEndpoint({authorize:authorizeWriter,execute}),
+    readSale:createPosReceiptSaleReader(readback)});
+}
+
+
