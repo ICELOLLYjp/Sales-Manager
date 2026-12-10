@@ -5,6 +5,7 @@ import { assertIsolated, PROJECT } from './runtime.mjs';
 import { commitmentId } from './reservations.mjs';
 import { createPosWriterEndpoint } from './pos-writer-endpoint.mjs';
 import { createPosWriterApi } from './pos-writer-api.mjs';
+import { createPosReceiptSaleReader } from './pos-receipt-sale-reader.mjs';
 
 export function bindPosWriterEndpoint(rt, authorize) {
   return createPosWriterEndpoint({
@@ -14,8 +15,11 @@ export function bindPosWriterEndpoint(rt, authorize) {
 }
 
 export function bindPosWriterApi(rt, { authorize, prepare, issueWriterToken, readSale }) {
+  assertIsolated();
   const write = bindPosWriterEndpoint(rt, issueWriterToken);
-  return createPosWriterApi({ auth: rt.auth, authorize, prepare, write, readSale });
+  const reader = readSale ?? createPosReceiptSaleReader({db:rt.db, projectId:PROJECT,
+    actorUid:OPERATIONS_ACTOR, hash, isTimestamp:value => value instanceof Timestamp});
+  return createPosWriterApi({ auth: rt.auth, authorize, prepare, write, readSale:reader });
 }
 
 export const OPERATIONS_ACTOR = 'fixture-operations-producer';
