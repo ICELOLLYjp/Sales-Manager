@@ -1,3 +1,13 @@
+## 2026-12-11 中断後の接続差分（現在状態）
+
+`pos-commercial-reader` は既存 `products` の通貨別価格、Tシャツ `productVariants` の正確な4キー、アクセサリー在庫のdesign/種別と既存SKUを同transactionで読む。商品名からの推測・価格0への補完をしない。支払証拠はsource/session/通貨/総額/商業内容hash/evidence IDを照合する。割引と権限の正式readerは必須注入で、未設定を通さない。
+
+`createPosCommercialApi` は既存prepare→endpoint→executeOperation→receipt読戻しへ同readerを接続。endpointは認証済みprincipalを内部optionsで渡す。commit時に再読取し、価格/権限/支払変更を全書込前に拒否。商業hashを既存receipt.businessProofへ保存し、取消は現在価格へ再計算せず元の商業/支払証拠と照合する。旧writer無効・共通writer唯一・restore正常の読戻しがなければ拒否。新しいDB/collection/直接writerは作らない。
+
+**未完**：支払/割引/操作権限の正式adapterと保存元、正式売上stageと既存salesSummary互換、Quick/未特定SKU、負在庫販売・終了後取消の既存業務差分。`executeOperation` のdemo project・emulator・fixture actor・isolated_pending制約は残す。これを本番接続済みとは扱わず、単に制約を削除して配備しない。実Rules/旧Admin writer/オフライン再送の遮断も未実施。現行ブラウザ許可リストとFirestore RulesのsignedIn判定の差は正式サーバー認可で解決が必要で、Rulesは今回変更しない。
+
+[新規5＋影響既存4の証拠](evidence/resume-connection-20261211.json)。既存32全件の反復ではなく、endpoint/読戻しの変更影響4件のみ再確認。実サービス・実在庫0。以下は過去時点の記録。
+
 # POSの既存入口と共通writerの組込み結果
 
 ## 2026-12-11 保存済み売上からのprepare読取（未配備）

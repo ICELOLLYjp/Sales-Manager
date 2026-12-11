@@ -1,3 +1,4 @@
+import {commercialSale} from './pos-commercial-reader.mjs';
 const id = x => typeof x === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(x) &&
   !['__proto__', 'prototype', 'constructor'].includes(x);
 const fail = () => { throw new Error('pos-sale-receipt-unavailable'); };
@@ -6,7 +7,7 @@ const fail = () => { throw new Error('pos-sale-receipt-unavailable'); };
 // writer's receipt/restore checks. This does not grant access or stage a sale.
 // Read receipt, native sale, lock and session in ONE read-only snapshot: a
 // successful transport response alone must never become a native UI receipt.
-export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTimestamp}) {
+export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTimestamp,requireCommercialProof=false}) {
   if (!projectId || db?.projectId !== projectId || !id(actorUid) ||
       ![db?.doc, db?.runTransaction, hash, isTimestamp].every(f => typeof f === 'function')) fail();
   return async (principal, input, response) => {
@@ -22,6 +23,7 @@ export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTim
         db.doc(`transactionLocks/operations-${op.action}-${op.sourceId}`));
       if (![receipt, sale, lock].every(s => s.exists)) fail();
       const r = receipt.data(), row = sale.data(), l = lock.data(), intent = hash(op);
+      if(requireCommercialProof && (r.businessProof?.schema!=='pos-commercial-v1'||r.businessProof.commercialHash!==hash(commercialSale(row))))fail();
       if (r.schema !== 'operations-server-v1' || r.actorUid !== actorUid ||
           !isTimestamp(r.createdAt) || r.intent !== intent || hash(r.operation) !== intent ||
           r.resultHash !== hash(r.result) || hash(r.result) !== hash(committed) ||
@@ -40,3 +42,4 @@ export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTim
     }, {readOnly:true});
   };
 }
+

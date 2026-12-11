@@ -3,6 +3,7 @@ import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { ApiError, normalize, hash, revision, target, updatedField, reservationFloor, assertReservationAuthority } from './inventory.mjs';
 import { assertIsolated, PROJECT } from './runtime.mjs';
 import { commitmentId } from './reservations.mjs';
+import {verifyPosCommit,commercialSale} from './pos-commercial-reader.mjs';
 import { createPosWriterEndpoint } from './pos-writer-endpoint.mjs';
 import { createPosWriterApi } from './pos-writer-api.mjs';
 import { createPosReceiptSaleReader } from './pos-receipt-sale-reader.mjs';
@@ -30,6 +31,18 @@ const ident = x => typeof x === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(x) && 
 const count = x => Number.isSafeInteger(x) && x >= 0 && !Object.is(x, -0);
 const paths = { tshirt: 'tshirtStock/master', accessory: 'accessoryStock/shared' };
 const fields = ['version', 'operationId', 'action', 'sourceId', 'expected', 'lines'];
+
+// Trusted composition only. Keeps assertIsolated and the existing all-line
+// writer unchanged; this does not turn a demo writer into a deployed service.
+export function createCommercialPosOperation(rt,{reader,authorize,readWriterPolicy}) {
+  if(![reader,authorize,readWriterPolicy].every(f=>typeof f==='function'))throw Error('pos-commercial-unconfigured');
+  const runtime={...rt,posCommercial:reader,authorizePos:async(principal,op,tx)=>{
+    const p=await readWriterPolicy(tx);
+    return p?.commonWriterOnly===true&&p.legacyWriterDisabled===true&&p.restoreCurrent===true&&
+      await authorize(principal,op,tx)===true;
+  }};
+  return (token,input,options)=>executeOperation(runtime,token,input,options);
+}
 
 function request(input) {
   if (!exact(input, fields) || input.version !== 1 || !ident(input.operationId) || !ident(input.sourceId)
@@ -77,7 +90,7 @@ function quantityCell(root, keys) {
 
 // Extends the existing writer primitives and co-located authority/ledger/receipt
 // contract. All reads precede all writes, including native business records.
-export async function executeOperation(rt, token, input, { lookupOnly = false } = {}) {
+export async function executeOperation(rt, token, input, { lookupOnly = false, principal } = {}) {
   assertIsolated();
   if (rt.db.projectId !== PROJECT) fail('wrong-project');
   let claims;
@@ -104,6 +117,12 @@ export async function executeOperation(rt, token, input, { lookupOnly = false } 
         || r.result.operationId !== op.operationId || r.result.intent !== intent
         || stocks.some(s => revision(states[s]) < op.expected[s] + 1 || r.result.revisions[s] !== op.expected[s] + 1
           || r.reconciliationIds[s] !== authority[s].reconciliationId)) fail('operation-id-conflict');
+      if(rt.posCommercial && ['pos','cancel'].includes(op.action)) {
+        const sale=await tx.get(db.doc(`salesTransactions/${op.sourceId}`));
+        if(!sale.exists || !ident(principal?.uid) || r.businessProof?.schema!=='pos-commercial-v1' ||
+          r.businessProof.commercialHash!==hash(commercialSale(sale.data())) ||
+          await rt.authorizePos(principal,op,tx)!==true) fail('commercial-replay-denied');
+      }
       return { ...r.result, replayed: true };
     }
     if (lookupOnly) return { status: 'unknown', operationId: op.operationId };
@@ -126,7 +145,7 @@ export async function executeOperation(rt, token, input, { lookupOnly = false } 
       const lockRef = db.doc(`transactionLocks/operations-${op.action}-${op.sourceId}`);
       const [sale, lock] = await tx.getAll(saleRef, lockRef);
       if (lock.exists) fail('source-already-committed');
-      let lines, sessionId;
+      let lines, sessionId, originalProof;
       if (op.action === 'pos') {
         if (!sale.exists || sale.data().status !== 'isolated_pending' || sale.data().inventoryOperationId) fail('pending-sale-required');
         const row = sale.data();
@@ -147,6 +166,7 @@ export async function executeOperation(rt, token, input, { lookupOnly = false } 
           || hash(Object.keys(r.operation.expected).sort()) !== hash(stocks)
           || stocks.some(s => revision(states[s]) < r.operation.expected[s] + 1 || r.result.revisions[s] !== r.operation.expected[s] + 1
             || r.reconciliationIds[s] !== authority[s].reconciliationId)) fail('original-sale-required');
+        originalProof=r.businessProof;
         sessionId = row.sessionId; lines = aggregate(r.operation).map(l => {
           const { cell, field } = target(current(l.stock), l);
           return { ...l, expectedQuantity: cell[field] };
@@ -155,6 +175,10 @@ export async function executeOperation(rt, token, input, { lookupOnly = false } 
       const sessionRef = db.doc(`salesSessions/${sessionId}`), session = await tx.get(sessionRef);
       if (!session.exists || session.data().status !== 'open') fail('open-session-required');
       businessProof = { sessionId };
+      if(rt.posCommercial) {
+        if(!ident(principal?.uid)||typeof rt.authorizePos!=='function'||await rt.authorizePos(principal,op,tx)!==true) fail('commercial-access-denied');
+        businessProof=await verifyPosCommit({reader:rt.posCommercial,hash,tx,principal,op,sale:sale.data(),originalProof});
+      }
       for (const line of lines) {
         const data = current(line.stock), ledger = structuredClone(data.inventoryReservations);
         reservationFloor(ledger, { ...line, version: 1, operationId: op.operationId, expectedRevision: op.expected[line.stock] });

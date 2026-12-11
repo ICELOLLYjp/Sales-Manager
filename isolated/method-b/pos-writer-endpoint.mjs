@@ -13,6 +13,8 @@ export function createPosWriterEndpoint({authorize, execute}) {
     }
     const token = await authorize(credential, structuredClone(operation), {lookupOnly});
     if (typeof token !== 'string' || !token) throw new Error('pos-writer-request-denied');
-    return execute(token, operation, {lookupOnly});
+    // Identity is supplied by the authenticated API, never the request body.
+    return execute(token, operation, {lookupOnly,principal:structuredClone(credential)});
   };
 }
+

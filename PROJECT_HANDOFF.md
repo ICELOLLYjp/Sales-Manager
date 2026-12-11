@@ -1,3 +1,7 @@
+## 2026-12-11 正式価格/SKU reader・commit内照合候補（未配備）
+
+既存products/productVariants/アクセサリー在庫を読む商業証拠reader、同transaction内のcommit検査、元商業証拠での取消、receipt読戻しへのhash照合を追加。新規5＋変更影響既存4 PASS。[現在の残条件](docs/EC_POS_RUNTIME_WIRING_20261207.md)、[証拠](docs/evidence/resume-connection-20261211.json)。支払証拠/割引/権限adapter、正式売上stage・集計互換性、実運用writer接続は未完。emulator制約・legacy設定を維持。M1完了、追加固定費原則0円・早期公開・Shopify方針を継続。
+
 ## 2026-12-11 POS準備読取の接続候補（未配備）
 
 既存APIへ保存済み売上/session/全SKU/在庫authorityのread-only prepareを追加。新規3＋影響既存4 PASS。[実装範囲・未接続事項](docs/EC_POS_RUNTIME_WIRING_20261207.md)を参照。正式商業証拠・権限readerとcommit時照合・実接続は未完。legacyと実在庫を変更せず、M1を再承認待ちに戻さない。配備等は個別承認。
