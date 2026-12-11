@@ -1,3 +1,7 @@
+## 2026-12-11 POS準備読取の接続候補（未配備）
+
+既存APIへ保存済み売上/session/全SKU/在庫authorityのread-only prepareを追加。新規3＋影響既存4 PASS。[実装範囲・未接続事項](docs/EC_POS_RUNTIME_WIRING_20261207.md)を参照。正式商業証拠・権限readerとcommit時照合・実接続は未完。legacyと実在庫を変更せず、M1を再承認待ちに戻さない。配備等は個別承認。
+
 ## 2026-12-11 全4リポジトリ共通の開発管理基準
 
 [EC共通開発管理基準・事業方針引継ぎ再監査](https://github.com/ICELOLLYjp/Website/blob/e5c40fd065e39b4c799414f1c9beaee1ffabe92f/docs/EC_DEVELOPMENT_BASELINE_20261210.md)を最初に参照する。上位方針は追加固定費原則0円、既存環境で12月15〜18日の早期公開、事業性検証の暫定WooCommerce、売上安定後Shopify移行。Firestore/POS/商品・在庫・制作の継続利用を優先する。専用VM等の保留案を必須に戻さず、安全条件は無断変更しない。
@@ -772,4 +776,3 @@ The website shipping schedule separately excludes travel departure through final
 ## 2026-10-27 Codex: reservation producer and T-shirt API connection
 
 Server producer, source/SKU binding, reconciliation checkpoint and read-only result lookup implemented. Final affected suites: manual API 38, producer 20, T-shirt client+A1 23, actual client to HTTP/Auth/Firestore 3 PASS, all 0 FAIL / 0 SKIP. SQLite 158 reused after 50 source hash matches. See [implementation, evidence and remaining gates](docs/EC_RESERVATION_PRODUCER_20261027.md). Disabled/unreleased; real Woo/Session adapters, all old writers, production identities/Rules and Staging acceptance remain incomplete. No deploy, purchase enablement, real stock write or merge.
-

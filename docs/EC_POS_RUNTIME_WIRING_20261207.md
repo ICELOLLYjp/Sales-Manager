@@ -1,5 +1,11 @@
 # POSの既存入口と共通writerの組込み結果
 
+## 2026-12-11 保存済み売上からのprepare読取（未配備）
+
+createPosPreparationReaderを既存createPosWriterFirestoreApiのpreparationオプションへ接続。salesTransactions、salesSessions、tshirtStock/master・accessoryStock/shared、inventoryReservationAuthoritiesを同じread-only transactionで読む。既存inventoryのSKU/数量/revision/authority検査を再利用し、ブラウザnativeの価格・SKU・支払申告は採用しない。session権限と正式商業証拠のreaderが一致しなければ拒否する。正式価格/SKU/支払証拠reader、server側売上stage、commit時の同一証拠照合は未接続で、実データ受入とはしない。既存writerのisolated_pendingとopen限定取消を正式業務へ読み替えない。
+
+新規3＋影響既存composition4の7 PASS（DB/Auth/商業証拠double）。既存12/9読戻し5件と在庫191件は再実行なし。legacy設定・実在庫・実権限は変更なし。[証拠](evidence/pos-prepare-20261211.json)。M1は承認済みで再承認待ちに戻さない。正式接続の不足と切戻しはWebsite #34の[Stagingパケット](https://github.com/ICELOLLYjp/Website/blob/codex/ec-emulator-isolated-ci-20261017/docs/EC_GATEWAY_STAGING_PACKET_20261211.md)を参照。
+
 ## 2026-12-11 receipt読戻しの具体的composition（未配備）
 
 createPosWriterFirestoreApiで既存API/認可endpointと12/9のcreatePosReceiptSaleReaderを直接接続。既存HTTPのposApiへ明示注入する構成で、新しいサーバー・DB・writerを作らない。commit/読戻し後にもFirebase token失効と操作権限を再確認し、別売上/別操作・ACK消失・権限喪失ではpendingを保持。同ID lookupでのみ回復する。認可喪失後に既にcommitされた効果を取消した扱いにはしない。

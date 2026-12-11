@@ -1,5 +1,6 @@
 import {createPosWriterEndpoint} from './pos-writer-endpoint.mjs';
 import {createPosReceiptSaleReader} from './pos-receipt-sale-reader.mjs';
+import {createPosPreparationReader} from './pos-prepare-reader.mjs';
 
 const id = value => typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value);
 const reject = status => ({ status, body: { error: "pos-writer-request-denied" } });
@@ -63,7 +64,8 @@ export function createPosWriterApi({ auth, authorize, prepare, write, readSale }
 // execute is the existing restore-aware shared writer, not a new direct write.
 // prepare/authorizeWriter remain trusted deployment dependencies. No listener,
 // Firebase initialization, staged-sale creation or legacy mode switch occurs.
-export function createPosWriterFirestoreApi({auth,authorize,prepare,authorizeWriter,execute,readback}) {
+export function createPosWriterFirestoreApi({auth,authorize,prepare,preparation,authorizeWriter,execute,readback}) {
+  if(preparation!==undefined){if(prepare!==undefined)throw Error('pos-prepare-ambiguous');prepare=createPosPreparationReader(preparation);}
   return createPosWriterApi({auth,authorize,prepare,
     write:createPosWriterEndpoint({authorize:authorizeWriter,execute}),
     readSale:createPosReceiptSaleReader(readback)});
