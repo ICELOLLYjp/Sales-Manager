@@ -4,6 +4,7 @@ import { ApiError, normalize, hash, revision, target, updatedField, reservationF
 import { assertIsolated, PROJECT } from './runtime.mjs';
 import { commitmentId } from './reservations.mjs';
 import {verifyPosCommit,commercialSale} from './pos-commercial-reader.mjs';
+import {nativePosSessionPatch} from './pos-native-business.mjs';
 import { createPosWriterEndpoint } from './pos-writer-endpoint.mjs';
 import { createPosWriterApi } from './pos-writer-api.mjs';
 import { createPosReceiptSaleReader } from './pos-receipt-sale-reader.mjs';
@@ -93,9 +94,30 @@ function quantityCell(root, keys) {
 export async function executeOperation(rt, token, input, { lookupOnly = false, principal } = {}) {
   assertIsolated();
   if (rt.db.projectId !== PROJECT) fail('wrong-project');
+  return executeCore(rt,token,input,{lookupOnly,principal},OPERATIONS_ACTOR,'isolated_pending');
+}
+
+// Explicit existing-runtime composition. No SDK initialization, deployment,
+// automatic cutover, fixture identity or environment-based production fallback.
+export function createExistingPosOperation(rt,{projectId,actorUid,pendingStatus,reader,authorize,readWriterPolicy}) {
+  if(!ident(projectId)||projectId.startsWith('demo-')||rt.db.projectId!==projectId||!ident(actorUid)||actorUid.startsWith('fixture-')||
+    !ident(pendingStatus)||['isolated_pending','completed','voided','cancelled'].includes(pendingStatus)||
+    ![reader,authorize,readWriterPolicy].every(f=>typeof f==='function'))fail('runtime-unconfigured');
+  const runtime={...rt,posCommercial:reader,nativeSummary:true,authorizePos:async(principal,op,tx)=>{
+    const p=await readWriterPolicy(tx);
+    return p?.projectId===projectId&&p.commonWriterOnly===true&&p.legacyWriterDisabled===true&&p.restoreCurrent===true&&
+      await authorize(principal,op,tx)===true;
+  }};
+  return (token,input,options)=>{
+    if(!['pos','cancel'].includes(input?.action))fail('runtime-action-denied');
+    return executeCore(runtime,token,input,options,actorUid,pendingStatus);
+  };
+}
+
+async function executeCore(rt,token,input,{lookupOnly=false,principal}={},actorUid,pendingStatus) {
   let claims;
   try { claims = await rt.auth.verifyIdToken(token, true); } catch { throw new ApiError(401, 'unauthenticated'); }
-  if (claims.uid !== OPERATIONS_ACTOR || claims.inventoryProducer !== 'operations' || claims.email_verified !== true) throw new ApiError(403, 'forbidden');
+  if (claims.uid !== actorUid || claims.inventoryProducer !== 'operations' || claims.email_verified !== true) throw new ApiError(403, 'forbidden');
   const op = request(input), intent = hash(op), db = rt.db;
   const stocks = Object.keys(op.expected).sort();
   const receipt = db.doc(`inventoryWriteReceipts/${op.operationId}`);
@@ -147,7 +169,7 @@ export async function executeOperation(rt, token, input, { lookupOnly = false, p
       if (lock.exists) fail('source-already-committed');
       let lines, sessionId, originalProof;
       if (op.action === 'pos') {
-        if (!sale.exists || sale.data().status !== 'isolated_pending' || sale.data().inventoryOperationId) fail('pending-sale-required');
+        if (!sale.exists || sale.data().status !== pendingStatus || sale.data().inventoryOperationId) fail('pending-sale-required');
         const row = sale.data();
         // Server-staged complete sale, preserving prices, discounts and other
         // native fields. Client omission/reordering never selects a subset.
@@ -158,7 +180,7 @@ export async function executeOperation(rt, token, input, { lookupOnly = false, p
         const row = sale.data(), original = await tx.get(db.doc(`inventoryWriteReceipts/${row.inventoryOperationId}`));
         if (!original.exists) fail('original-sale-required');
         const r = original.data();
-        if (r.schema !== 'operations-server-v1' || r.actorUid !== OPERATIONS_ACTOR || r.operation?.action !== 'pos'
+        if (r.schema !== 'operations-server-v1' || r.actorUid !== actorUid || r.operation?.action !== 'pos'
           || r.operation.sourceId !== op.sourceId || r.intent !== hash(r.operation) || r.resultHash !== hash(r.result)
           || !(r.createdAt instanceof Timestamp) || hash(row.inventoryLines) !== hash(r.operation.lines)
           || r.operation.operationId !== row.inventoryOperationId || r.result?.operationId !== row.inventoryOperationId
@@ -194,7 +216,8 @@ export async function executeOperation(rt, token, input, { lookupOnly = false, p
       effects.push(['create', lockRef, { operationId: op.operationId, intent }]);
       // No duplicate sales counter. Keep the existing session intact and stamp
       // the operation for reconciliation; native UI totals remain derived.
-      effects.push(['update', sessionRef, { inventoryLastOperationId: op.operationId }]);
+      effects.push(['update', sessionRef, { inventoryLastOperationId: op.operationId,
+        ...(rt.nativeSummary?nativePosSessionPatch(session.data(),sale.data(),op.action):{}) }]);
     } else if (op.action === 'manual' || op.action === 'count') {
       for (const line of aggregate(op)) adjust(line, line.quantity);
     } else if (op.action === 'production') {
@@ -245,6 +268,7 @@ export async function executeOperation(rt, token, input, { lookupOnly = false, p
     // order-production task that correctly adds no finished goods.
     if (stocks.some(s => !changes[s])) fail('unused-stock-scope');
     const result = { operationId: op.operationId, intent, status: 'committed', revisions: Object.fromEntries(stocks.map(s => [s, op.expected[s] + 1])), movements };
+    if(rt.posCommercial&&['pos','cancel'].includes(op.action)&&await rt.authorizePos(principal,op,tx)!==true)fail('commercial-access-denied');
     for (const s of stocks) {
       const ledger = current(s).inventoryReservations;
       tx.update(db.doc(paths[s]), { ...changes[s], inventoryRevision: op.expected[s] + 1, inventoryWriteProtocol: 1, updatedAt: FieldValue.serverTimestamp() });

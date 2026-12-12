@@ -1,7 +1,9 @@
 const fail=()=>{throw Error('pos-commercial-unavailable');};
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(x)&&!['__proto__','prototype','constructor'].includes(x);
 const amount=x=>Number.isFinite(x)&&x>=0;
-export const commercialSale=row=>Object.fromEntries(['sessionId','items','currency','grossSales','netSales','orderDiscount','inventoryLines','paymentMethod','paymentProvider'].map(k=>[k,row[k]??null]));
+export const commercialSale=row=>Object.fromEntries(['sessionId','items','currency','grossSales','netSales','setDiscount','lineDiscount','orderDiscount','discount',
+ 'fxRateToJPY','grossSalesJPY','netSalesJPY','setDiscountJPY','lineDiscountJPY','orderDiscountJPY','discountJPY',
+ 'inventoryLines','paymentMethod','paymentProvider'].map(k=>[k,row[k]??null]));
 
 // Existing price books and exact SKU sources, read in the caller's transaction.
 // Payment and discount/permission policies are mandatory trusted readers. No
@@ -32,10 +34,11 @@ export function createPosCommercialReader({db,hash,authorizeSession,verifyDiscou
    for(let n=0;n<sale.items.length;n++){
     const item=sale.items[n],line=sale.inventoryLines[n];
     if(!id(item.lineId)||seen.has(item.lineId)||!Number.isSafeInteger(item.quantity)||item.quantity<1||line.quantity!==item.quantity)fail();seen.add(item.lineId);
-    let category=item.category,sku;
+    let category=item.category,sku,priceBody;
     if(line.stock==='tshirt'){
      if(category!=='tshirt'||!id(item.variantId))fail();
      const variant=await tx.get(db.doc('productVariants/'+item.variantId));if(!variant.exists)fail();const v=variant.data();
+     priceBody=v.body??v.bodyId;if(!['Vintage','Organic','MIJ'].includes(priceBody))fail();
      if(v.productId!=='tshirt'||v.active!==true||v.saleStatus!=='active'||v.inventorySource!=='tshirt'||v.sku!==item.sku||v.inventoryKey!==item.inventoryKey)fail();
      sku=Object.fromEntries(['bodyId','designId','colorId','sizeId'].map(k=>[k,v[k]]));
      if(Object.entries(sku).some(([k,value])=>typeof value!=='string'||!value||value!==item[k]))fail();
@@ -51,7 +54,7 @@ export function createPosCommercialReader({db,hash,authorizeSession,verifyDiscou
     } else fail();
     if(hash(sku)!==hash(line.sku))fail();
     const product=await tx.get(db.doc('products/'+category));if(!product.exists)fail();const p=product.data();
-    const price=category==='tshirt'?p.bodyPrices?.[sale.currency]?.[sku.bodyId]:p.prices?.[sale.currency];
+    const price=category==='tshirt'?p.bodyPrices?.[sale.currency]?.[priceBody]:p.prices?.[sale.currency];
     if(!amount(price)||price<=0||item.unitPrice!==price)fail();prices.push({category,product:p});
    }
    if(await verifyDiscounts({tx,principal,sourceId,sale,prices})!==true)fail();

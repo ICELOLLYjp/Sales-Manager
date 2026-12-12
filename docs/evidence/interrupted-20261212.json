@@ -1,0 +1,47 @@
+{
+  "source": "Prior local execution transcript, deduplicated by case. No reruns for preservation. Reported 16 = CSV3 + Woo3 + POS5 + affected POS5. Later output also shows ingress3, Classic4, callback2.",
+  "results": {
+    "pos-native-business.test.mjs": 5,
+    "pos-commit-readback.test.cjs": 2,
+    "pos-commercial-reader.test.mjs": 5
+  },
+  "scope": "Local doubles, no deployed services or Rules emulator. PHP extension path corrected before registration success.",
+  "blobs": [
+    {
+      "path": "firestore.rules",
+      "sha": "bb8a43cbae6c8f06f084369d50299c1b29117428"
+    },
+    {
+      "path": "functions/index.js",
+      "sha": "659195202aeaa3a89f0935d079117295bfe8fbe0"
+    },
+    {
+      "path": "functions/pos-commit-readback.cjs",
+      "sha": "006d4e6fc99192d080e7b86606b06bd93a5d40f8"
+    },
+    {
+      "path": "functions/pos-commit-readback.test.cjs",
+      "sha": "18e90d7302e13badcf22d8c4187b18d6a2ba721b"
+    },
+    {
+      "path": "isolated/method-b/operations.mjs",
+      "sha": "5dbe833cbf73271c0ab16646a330b7acd4d30f40"
+    },
+    {
+      "path": "isolated/method-b/pos-commercial-api.mjs",
+      "sha": "c8d30bd53e192569dfea01ede22cf4aaa6e48b63"
+    },
+    {
+      "path": "isolated/method-b/pos-commercial-reader.mjs",
+      "sha": "1c20e41bf010e40101a668617d66e87384f9605d"
+    },
+    {
+      "path": "isolated/method-b/pos-native-business.mjs",
+      "sha": "ee7d3c6062860121101316242cceef1baf4714c2"
+    },
+    {
+      "path": "isolated/method-b/pos-native-business.test.mjs",
+      "sha": "b2e2102d9a6d951ae4c1b100a1806a328434a13b"
+    }
+  ]
+}
