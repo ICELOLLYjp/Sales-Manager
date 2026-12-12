@@ -1,0 +1,29 @@
+{
+  "dateJST": "2026-12-11",
+  "base": "237888df903262076fa6125a74c9aa03df1d4b64",
+  "newPass": 3,
+  "affectedExistingPass": 4,
+  "unresolvedFail": 0,
+  "command": "node --test isolated/method-b/pos-prepare-reader.test.mjs isolated/method-b/pos-firestore-composition.test.mjs",
+  "recheck": "one prepare case after pending-status configuration guard; counted once",
+  "sourceHashes": [
+    {
+      "path": "isolated/method-b/pos-writer-api.mjs",
+      "sha256": "0e84ea9cd160fbdbcbf81037aeafac259e43bb55476f07aa6cd6711e963e7fba",
+      "basis": "UTF-8 LF"
+    },
+    {
+      "path": "isolated/method-b/pos-prepare-reader.mjs",
+      "sha256": "02d3e4566a668164c996b1736fdcc7897389c2ec6ef488e4d5e7b39b017ebde0",
+      "basis": "UTF-8 LF"
+    },
+    {
+      "path": "isolated/method-b/pos-prepare-reader.test.mjs",
+      "sha256": "04d9ad100a82fa55cad79ced35953aff22ee2d893368aacf5e960d1372006bc7",
+      "basis": "UTF-8 LF"
+    }
+  ],
+  "limits": "Firestore/Auth/commercial proof/inventory preparation double. Real writer/receipt reader composition reused. Official commercial reader and commit-time binding not connected.",
+  "realServiceCalls": 0,
+  "costJPY": 0
+}

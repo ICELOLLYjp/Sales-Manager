@@ -1,0 +1,495 @@
+diff --git a/docs/EC_POS_CONNECTION_20261207.md b/docs/EC_POS_CONNECTION_20261207.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..7eabc0d292f5a4c60e3bb13065bc99633601f4f2
+--- /dev/null
++++ b/docs/EC_POS_CONNECTION_20261207.md
+@@ -0,0 +1,11 @@
++# POS正式接続の前段・Draft保存（2026-12-07）
++
++親98f9ace57b5f0a7d833887c5fae9ea29e8e88281、既存Draft #127に保存。12/06のpending保護実装・4 PASS証拠を保持し再実行しない。Website側37 PASSと合わせた既存41件は ec-launch-local-20261206.json を原本コピーで保存する。
++
++新規 locked-pos-client.mjs は既存operation clientとPOS facadeを明示compositionする。navigator.locks互換のrequestと同一origin localStorage、全タブ共通keyを明示注入し、submit/lookup/retry全体をexclusive lockで直列化する。未解決pendingがあれば別操作を保存せず元ID lookup。応答消失・UNKNOWN・409でpendingを保持。待機前に入力cloneし後続mutationを遮断。lockなしで直接writerへfallbackしない。
++
++新規試験4 PASS（タブ競合、応答消失後lookup、lock/key欠落拒否、待機入力変更拒否）。node --test isolated/method-b/locked-pos-client.test.mjs の1回のみ。docs/evidence/locked-pos-20261207.tap に出力保存（Nodeの既定出力形式でありTAPヘッダ形式ではない）。メモリlock/storage/transport doubleで実ブラウザWeb Locksの受入ではない。既存41件と合算して再試験45件とは表示しない。
++
++製品HTML/transactionService/Firebase/URLには未登録。正式接続には全タブ同一key・secure context・共有localStorage・旧writer切替に加え、サーバー認証、trusted staging（正式SKU/価格/割引/lock/movement/session）、共通writerのCAS/receipt/独立restore anchorが必要。異origin、別端末、Web Locksを使わない旧writerはこのlockの対象外。サーバー境界で処理する。storage例外時は送信前失敗、応答後削除失敗時も同ID照合を継続する。
++
++変更ファイル・差分・完全SHA-256は docs/evidence/draft-save-20261207.json と .patch 参照。12/06文書の未commit/未pushは当日時点の歴史記録。今回の保存は[skip ci]・通常fast-forward、既存コードと証拠を維持。CI・配備・実在庫変更・実決済・税通信・IAM変更・リソース作成・mergeなし。追加費用0円。
+diff --git a/docs/EC_POS_PENDING_REGRESSION_20261206.md b/docs/EC_POS_PENDING_REGRESSION_20261206.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..42e76f8867624a08ef39d8095c095287a878c9b2
+--- /dev/null
++++ b/docs/EC_POS_PENDING_REGRESSION_20261206.md
+@@ -0,0 +1,11 @@
++# POS操作pendingの限定補強
++
++2026-12-06（Asia/Shanghai）。基準 `98f9ace57b5f0a7d833887c5fae9ea29e8e88281`。Website指定HEAD `cfab8b065e1ea41ec014a0278442d7b279312a78` の公開優先表が参照する在庫側コミットと一致。開始時作業コピーclean。未commit・未push・未配備。
++
++`isolated/method-b/operation-client.mjs` で、保存済み操作をcloneしてtransportへ渡し、receiptを元intentと照合する。transportによる入力の変更で別売上を受理してpendingを消す問題を防ぐ。また、応答待ちにpendingが別操作へ変わった場合、遅延receiptでその別操作を削除しない。別台帳・実接続先・新しいFirestore writerは追加していない。
++
++`node --test isolated/method-b/operation-client.test.mjs`、Node v24.21.0、Windows。4 PASS、FAIL/SKIP 0（1回実行）。transport mutation、遅延receipt、同client重複submit、既存POS facadeの売上応答消失→再読込→UNKNOWN→409→元ID照会→取消を検証。UNKNOWN/409では保存pendingとIDを維持する。元売上が未解決なら取消要求でも元売上のlookupだけを行う。
++
++storage/transportはメモリdoubleであり、実在庫・Firebase app・Emulatorは起動しない。タブ間の排他や正式サーバーの認証/restore/CASをこれだけで保証しない。実transactionServiceとtrusted staging、SKU/価格/割引/lock/movement/session、旧writer遮断は引き続き未接続。既存191件は再実行・加算していない。
++
++Website側の決済binding・終端・hold限定回帰37件も成功したが、別suiteとして記録。詳細とsource hashは同時作業コピー `website-l5-reviewed-20261205/docs/evidence/ec-launch-local-20261206.json`、判断は `docs/EC_PAYMENT_IMPLEMENTATION_20261206.md` に保存。配備、実在庫変更、実決済、外部税通信、IAM変更、push、mergeなし。追加費用0円。
+diff --git a/docs/evidence/ec-launch-local-20261206.json b/docs/evidence/ec-launch-local-20261206.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..764c32e9910e0070368e92ae8a462dcdeab72495
+--- /dev/null
++++ b/docs/evidence/ec-launch-local-20261206.json
+@@ -0,0 +1,255 @@
++{
++  "schema": "ec-launch-local-regression-v1",
++  "date": "2026-12-06",
++  "timezone": "Asia/Shanghai",
++  "base": "cfab8b065e1ea41ec014a0278442d7b279312a78",
++  "workingHead": "2bc909c3fa2ae8cc446b132ca58e5cdf3aee19f0",
++  "fetchHead": "cfab8b065e1ea41ec014a0278442d7b279312a78",
++  "checkoutPerformed": false,
++  "sourceBasis": "All statically imported JS dependencies listed here match the requested base before edits. Tax PHP differs in working checkout and was read from git show only; not tested or modified.",
++  "runtime": "v24.21.0",
++  "platform": "win32",
++  "dependencies": [
++    {
++      "path": "integration/purchase/h1-service.mjs",
++      "baseBlob": "39a916b7efca952edf3afcbc01d6c384d43753d3",
++      "modifiedThisTask": false,
++      "sha256": "670b59b9cfba6ab74da3a5793e8dcd01f01d82850f5e4958bea2d3dfc1637091"
++    },
++    {
++      "path": "integration/purchase/h1-state.mjs",
++      "baseBlob": "0cb0f682900d057f990f1fb6d0887cb27fd01201",
++      "modifiedThisTask": false,
++      "sha256": "fd303f566a13e98a883e33e4321966bea260b0b43e19965f2151ca55b6578ab8"
++    },
++    {
++      "path": "integration/purchase/h2-sender.mjs",
++      "baseBlob": "5ae05195a36dd85af11c278477adaffe0e2265d3",
++      "modifiedThisTask": false,
++      "sha256": "23d1bc16b3c0eb7e9377efc4477c35263a6ea6ccec97e01f5c3829d2a5008730"
++    },
++    {
++      "path": "integration/purchase/h2-state.mjs",
++      "baseBlob": "5c8c06f7cbaebb18843a65c3e786bb536b335f61",
++      "modifiedThisTask": true,
++      "sha256": "a95d0cebd7393a72938af28c56d7f1ff79f06111b1bca7dfa0d90056590cca2a"
++    },
++    {
++      "path": "integration/purchase/h3-prepare.mjs",
++      "baseBlob": "43e2970edfbd3d599deabaa1d3c0674d8dd75456",
++      "modifiedThisTask": false,
++      "sha256": "dd82375ee3a1019ef9d99e349104c39e9e6a35ca409920e71ed0c408ba0eed3a"
++    },
++    {
++      "path": "integration/purchase/purchase-terminal.mjs",
++      "baseBlob": "325aea635ad0f15dec154e9a471034ae728643dd",
++      "modifiedThisTask": false,
++      "sha256": "fffc8827f90e2f68885c2d8f96c472ff8f4a070f5b8a58a2f415a3991c50b89a"
++    },
++    {
++      "path": "integration/purchase/sql-freeze.mjs",
++      "baseBlob": "4d53571248e65668ddfb6b5c21a2473aecfedf5e",
++      "modifiedThisTask": false,
++      "sha256": "685afcee3ae986b01a124820ce4eb0e0d7bc797fa04aeb087b37355b0ad46ec9"
++    },
++    {
++      "path": "integration/purchase/state-boundary.mjs",
++      "baseBlob": "19bf2257b34bce61a7bccf44f7cb28cf82ba804a",
++      "modifiedThisTask": false,
++      "sha256": "bb19a2c8f7e7525ddb0fb42a9a21906153954d00b4290e5abf0fb4a5e40b3fe0"
++    },
++    {
++      "path": "integration/purchase/stock-hold.mjs",
++      "baseBlob": "912f29313675ce7060c9aa28b6915b87e7469752",
++      "modifiedThisTask": false,
++      "sha256": "1942c2d5873f6852a27e64625bc0378d4cce8440e5038102e0f2483734b1dd46"
++    },
++    {
++      "path": "integration/purchase/stock-pin.mjs",
++      "baseBlob": "ee32710f45f0d21688e42aa991fc51cbe882e219",
++      "modifiedThisTask": false,
++      "sha256": "eaf99858393114c249358a8e8943c6d12ae76617361160e408d461a6e8ce937d"
++    },
++    {
++      "path": "integration/purchase/stripe-webhook-hint.mjs",
++      "baseBlob": "c92d66d7616dec6fc9b2f5d3c856f09a9c8c82fd",
++      "modifiedThisTask": false,
++      "sha256": "f88b8c0b095dd1604ad0413ed9a8f283a5709e9b16aaee84e1f1026adeae58c0"
++    },
++    {
++      "path": "integration/purchase/synthetic-order.mjs",
++      "baseBlob": "5adc0c5ea2be3c0d9a9718953a7e647288b1c7f4",
++      "modifiedThisTask": false,
++      "sha256": "b327fe5caf5d6c9babef547c16fe15008daaef6cb2a69252331e166918f5c9b3"
++    },
++    {
++      "path": "integration/purchase/synthetic-prepare.mjs",
++      "baseBlob": "7989d56bdaf2c138ae0292a65aabe6cd1cbf128f",
++      "modifiedThisTask": false,
++      "sha256": "1439a7538b7931b52e62509671570bb03f0ee0bedb9ea109b6fa913f1f6ae3f7"
++    },
++    {
++      "path": "integration/purchase/woo-terminal-reader.mjs",
++      "baseBlob": "ace0e941068bf8e2c44b6f109b092c7165bb6a30",
++      "modifiedThisTask": false,
++      "sha256": "814029631b5e388780db8ad865092bdbee3647f114dcb0a194fe232db739678e"
++    },
++    {
++      "path": "isolated/ec-purchase/h1-auth.fixture.mjs",
++      "baseBlob": "8b112a85db6352d1f4b23766a85b61ce9d59343c",
++      "modifiedThisTask": false,
++      "sha256": "8e94a6b9059d765fc9f51343b181f28484b68da692666dfe8c38b3a9d3498bc9"
++    },
++    {
++      "path": "isolated/ec-purchase/h1-auth.mjs",
++      "baseBlob": "9248ca4ed74565708f1aeced56518d9cacd54ede",
++      "modifiedThisTask": false,
++      "sha256": "c84d4f0ff8acfb034a712fd92e406c297578918fb566042dbd7f5be90ee2a7c6"
++    },
++    {
++      "path": "isolated/ec-purchase/h1-journal.mjs",
++      "baseBlob": "5241b7586bbede42e9ae87afb266a05bc364583e",
++      "modifiedThisTask": false,
++      "sha256": "eb6ce7f2502e627a4c95237d5e33420f25341b0239729114eb4cf18da6a890d9"
++    },
++    {
++      "path": "isolated/ec-purchase/woo-lifecycle.mjs",
++      "baseBlob": "f8ec2bd3feeae65a78ea477b9a4278e399838890",
++      "modifiedThisTask": false,
++      "sha256": "7d7218639891c767169f6e8c6b1ca4e603ff32d6bde8d21f41c1876cf22494a3"
++    },
++    {
++      "path": "tests/helpers/purchase-h1-fixture.mjs",
++      "baseBlob": "7725a6321ace3f4192bb7f44bd42ffd025f7fc8e",
++      "modifiedThisTask": false,
++      "sha256": "cd4aec724b3e080008b0e5b0a43ad3245d59fe58dc76c11b7ab9104ac3553c54"
++    },
++    {
++      "path": "tests/helpers/purchase-runtime-fixture.mjs",
++      "baseBlob": "3226cac05274dd9f627b06823ae61299473f7992",
++      "modifiedThisTask": false,
++      "sha256": "f2ed8b277a25e4187b7c5d7eab3042342df2bfe8c2fec3292d33308d2161ee51"
++    },
++    {
++      "path": "tests/helpers/purchase-sql-double.mjs",
++      "baseBlob": "b97f8f5989463007b74d746b891121b50eea5638",
++      "modifiedThisTask": false,
++      "sha256": "d42afde9f343ba400de5a390ec1b6433a88b91a498549c09d2c73d39f8d01247"
++    },
++    {
++      "path": "tests/helpers/purchase-state-double.mjs",
++      "baseBlob": "bc986528e260cb55cd3a23e4978c9c93d0666fe2",
++      "modifiedThisTask": false,
++      "sha256": "fd03f0fb6db3727ddf6e117b99a4aa2f7199a0777a96d4a9588f1c155b7a5870"
++    },
++    {
++      "path": "tests/purchase-h2-h3-state.test.mjs",
++      "baseBlob": "2839fa6a765b8869aa8758fe7b68ab7c4ba44fdc",
++      "modifiedThisTask": true,
++      "sha256": "9967d284423cb8511ae2eefed8636ddf66d9b38e0bb108f3ac0fdf6f16657060"
++    },
++    {
++      "path": "tests/purchase-sender.test.mjs",
++      "baseBlob": "676454a28031a0c7def603dc7930941b68e7c651",
++      "modifiedThisTask": false,
++      "sha256": "d3eab608258ed4104f4f36aff039b34dff321e983f396de423f6fca4ae20f072"
++    },
++    {
++      "path": "tests/purchase-stock-hold.test.mjs",
++      "baseBlob": "6ac35624fc73c1845da58cd2730fa54d7bf43254",
++      "modifiedThisTask": false,
++      "sha256": "973b76198d9c0528e6b96e7748ef93968408047cf68dac4372c7a800224dedc0"
++    },
++    {
++      "path": "tests/purchase-terminal.test.mjs",
++      "baseBlob": "ad82b2201e482c0630b3cf7620cfb50e0527ce8a",
++      "modifiedThisTask": false,
++      "sha256": "71011f9a3639cab6ca21149a378fa14f160f6c85b10b8eec57d92afbfce33d35"
++    },
++    {
++      "path": "tests/purchase-webhook-hint.test.mjs",
++      "baseBlob": "38ebc86be5c05cae547929e863e46adbcc2e5454",
++      "modifiedThisTask": false,
++      "sha256": "88437bbb31c51e9ac10e02914c1e47f8f22c7650dc0bb59de454fc074796d5cd"
++    }
++  ],
++  "website": {
++    "command": "WOO_SALES_ROOT=<Sales-Manager>/isolated/method-b node --test tests/purchase-h2-h3-state.test.mjs tests/purchase-sender.test.mjs tests/purchase-terminal.test.mjs tests/purchase-webhook-hint.test.mjs tests/purchase-stock-hold.test.mjs",
++    "result": {
++      "tests": 37,
++      "pass": 37,
++      "fail": 0,
++      "skip": 0
++    },
++    "suites": [
++      {
++        "path": "tests/purchase-h2-h3-state.test.mjs",
++        "pass": 11
++      },
++      {
++        "path": "tests/purchase-sender.test.mjs",
++        "pass": 7
++      },
++      {
++        "path": "tests/purchase-terminal.test.mjs",
++        "pass": 7
++      },
++      {
++        "path": "tests/purchase-webhook-hint.test.mjs",
++        "pass": 3
++      },
++      {
++        "path": "tests/purchase-stock-hold.test.mjs",
++        "pass": 9
++      }
++    ],
++    "outputSource": "exec chunk ee26a6 (single completed run, exit 0)"
++  },
++  "sales": {
++    "base": "98f9ace57b5f0a7d833887c5fae9ea29e8e88281",
++    "command": "node --test isolated/method-b/operation-client.test.mjs",
++    "result": {
++      "tests": 4,
++      "pass": 4,
++      "fail": 0,
++      "skip": 0
++    },
++    "outputSource": "exec chunk 660a44 (single completed run, exit 0)",
++    "files": [
++      {
++        "path": "isolated/method-b/operation-client.mjs",
++        "sha256": "3ba88ac06c8c0cc2c83b7c7a0984b03773b6e473e1b144aa21090725a7103098"
++      },
++      {
++        "path": "isolated/method-b/operation-client.test.mjs",
++        "sha256": "1195195fda51172cb8f26e2cb545b95277ddd43069c25aa5eace8965ca238c6a"
++      },
++      {
++        "path": "isolated/method-b/pos-adapter.mjs",
++        "sha256": "545bac6313a80b07b4d38093c221e7ce0caf17f5b375da300113debf25b34e25"
++      },
++      {
++        "path": "isolated/method-b/inventory.mjs",
++        "sha256": "55eb2e2e8c50f7d4fc168ac7a882171d75131ac9e4dc9a43f7a09aa20ff66251"
++      }
++    ]
++  },
++  "uniquePass": 41,
++  "newCases": 6,
++  "reusedCases": 35,
++  "limitations": [
++    "DB/auth/provider doubles; real inventory arithmetic",
++    "No live Gateway, POS UI, GCP, Linux or tax acceptance",
++    "Prior L5, 191 inventory and admin evidence not rerun or added to total",
++    "Cross-tab locking and live restore anchor integration still required"
++  ],
++  "externalTaxCalls": 0,
++  "realPayments": 0,
++  "realInventoryWrites": 0,
++  "deployments": 0,
++  "iamChanges": 0,
++  "newResources": 0,
++  "additionalCostJPY": 0,
++  "pushes": 0,
++  "merges": 0
++}
+diff --git a/docs/evidence/locked-pos-20261207.tap b/docs/evidence/locked-pos-20261207.tap
+new file mode 100644
+index 0000000000000000000000000000000000000000..93126bec0bad12378361de3027e6f6282be47213
+--- /dev/null
++++ b/docs/evidence/locked-pos-20261207.tap
+@@ -0,0 +1,12 @@
++✔ two tabs serialize sale and cancellation; UNKNOWN keeps original ID and performs lookup only (4.0751ms)
++✔ lost response releases browser lock but next tab retains and looks up persisted operation (1.0487ms)
++✔ missing shared lock or storage key fails closed before any transport call (0.3342ms)
++✔ queued submission freezes input before caller mutation (0.3674ms)
++ℹ tests 4
++ℹ suites 0
++ℹ pass 4
++ℹ fail 0
++ℹ cancelled 0
++ℹ skipped 0
++ℹ todo 0
++ℹ duration_ms 130.761
+diff --git a/isolated/method-b/locked-pos-client.mjs b/isolated/method-b/locked-pos-client.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3bad551d0f120f1aa75d6d59361c7acc7c0d0ed5
+--- /dev/null
++++ b/isolated/method-b/locked-pos-client.mjs
+@@ -0,0 +1,20 @@
++import { createOperationClient } from './operation-client.mjs';
++import { createPosOperations } from './pos-adapter.mjs';
++
++// Explicit composition only: no URL, Firebase, writer or browser registration.
++// Supply navigator.locks and localStorage from the same secure origin. Every
++// participating tab must use the same key. This is not a server authority fence.
++export function createLockedPosClient({ locks, storage, transport, key, newId }) {
++  if (!locks || typeof locks.request !== 'function' || typeof key !== 'string' || !key.trim()) {
++    throw new Error('shared-pos-lock-required');
++  }
++  const client = createOperationClient({ storage, transport, key, newId });
++  const run = action => locks.request(`icelolly-pos:${key}`, { mode: 'exclusive' }, action);
++  return createPosOperations(Object.freeze({
++    pending: client.pending,
++    // Clone at invocation: queued caller mutation must not change the sale.
++    submit: input => { const saved = structuredClone(input); return run(() => client.submit(saved)); },
++    lookup: () => run(() => client.lookup()),
++    retry: () => run(() => client.retry())
++  }));
++}
+diff --git a/isolated/method-b/locked-pos-client.test.mjs b/isolated/method-b/locked-pos-client.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..77d33a492b4a43c9e1a9e0be6c1adf93339b70a8
+--- /dev/null
++++ b/isolated/method-b/locked-pos-client.test.mjs
+@@ -0,0 +1,55 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createLockedPosClient } from './locked-pos-client.mjs';
++
++function setup(transport) {
++  const data = new Map(), queues = new Map(); let ids = 0;
++  const storage = { getItem: k => data.get(k), setItem: (k,v) => data.set(k,v), removeItem: k => data.delete(k) };
++  const locks = { request(name, options, action) {
++    assert.equal(options.mode, 'exclusive');
++    const next = (queues.get(name) || Promise.resolve()).then(action);
++    queues.set(name, next.catch(() => {})); return next;
++  } };
++  return { make: () => createLockedPosClient({locks, storage, transport, key:'shared-sale', newId:()=>`op-${++ids}`}), ids:()=>ids };
++}
++
++test('two tabs serialize sale and cancellation; UNKNOWN keeps original ID and performs lookup only', async () => {
++  let release, started; const ready = new Promise(r=>{started=r;}); const calls=[];
++  const f=setup(async(op,options)=>{ calls.push({op,options});
++    if(calls.length===1) { started(); await new Promise(r=>{release=r;}); }
++    return {status:'unknown',operationId:op.operationId};
++  });
++  const a=f.make(), b=f.make();
++  const first=a.commitQuickSale('sale',{stock:2},[{quantity:1}]); await ready;
++  const second=b.voidSaleTransaction('sale',{stock:3});
++  await Promise.resolve(); assert.equal(calls.length,1); release();
++  await Promise.all([first,second]); assert.equal(f.ids(),1);
++  assert.deepEqual(calls[1],{op:calls[0].op,options:{lookupOnly:true}});
++  assert.deepEqual(a.pending(),b.pending());
++});
++
++test('lost response releases browser lock but next tab retains and looks up persisted operation', async () => {
++  const calls=[]; const f=setup(async(op,options)=>{
++    calls.push({op,options}); if(calls.length===1) throw Error('lost-response');
++    return {status:'unknown',operationId:op.operationId};
++  });
++  await assert.rejects(f.make().commitQuickSale('sale',{stock:0},[]),/lost-response/);
++  await f.make().voidSaleTransaction('different-sale',{stock:1});
++  assert.equal(f.ids(),1); assert.deepEqual(calls[1],{op:calls[0].op,options:{lookupOnly:true}});
++});
++
++test('missing shared lock or storage key fails closed before any transport call', () => {
++  let calls=0; const transport=()=>{calls++;};
++  assert.throws(()=>createLockedPosClient({transport,key:'shared'}),/shared-pos-lock-required/);
++  assert.throws(()=>createLockedPosClient({transport,locks:{request(){}},key:''}),/shared-pos-lock-required/);
++  assert.equal(calls,0);
++});
++
++test('queued submission freezes input before caller mutation', async () => {
++  let captured;
++  const f=setup(async op=>{captured=op; return {status:'unknown',operationId:op.operationId};});
++  const lines=[{quantity:1}], expected={stock:0};
++  const promise=f.make().commitQuickSale('sale',expected,lines);
++  lines[0].quantity=999; expected.stock=999;
++  await promise; assert.equal(captured.lines[0].quantity,1); assert.equal(captured.expected.stock,0);
++});
+diff --git a/isolated/method-b/operation-client.mjs b/isolated/method-b/operation-client.mjs
+index 575a7e60febb3be845e47ae695783ee8ff9b9b15..edf586a77c994829046d3e41d90c687da686321f 100644
+--- a/isolated/method-b/operation-client.mjs
++++ b/isolated/method-b/operation-client.mjs
+@@ -5,13 +5,17 @@ export function createOperationClient({ storage, transport, newId = () => crypto
+   const pending = () => JSON.parse(storage.getItem(key) || 'null');
+   const canonical = x => Array.isArray(x) ? x.map(canonical) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map(k => [k, canonical(x[k])])) : x;
+   async function send(operation, lookupOnly) {
+-    const result = await transport(operation, { lookupOnly });
++    // The receipt is checked against the saved intent, never a transport-mutated
++    // argument. A late response must not erase a newer pending operation.
++    const saved = JSON.stringify(canonical(operation));
++    const result = await transport(structuredClone(operation), { lookupOnly });
+     if (result?.status === 'unknown' && result.operationId === operation.operationId) return result;
+     const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(canonical(operation))))), x => x.toString(16).padStart(2, '0')).join('');
+     if (result?.status !== 'committed' || result.operationId !== operation.operationId || typeof result.replayed !== 'boolean'
+       || result.intent !== digest || !result.revisions
+       || Object.keys(result.revisions).sort().join() !== Object.keys(operation.expected).sort().join()
+       || Object.entries(operation.expected).some(([stock, rev]) => result.revisions[stock] !== rev + 1)) throw new Error('result-mismatch');
++    if (JSON.stringify(canonical(pending())) !== saved) throw new Error('pending-operation-changed');
+     storage.removeItem(key);
+     return result;
+   }
+diff --git a/isolated/method-b/operation-client.test.mjs b/isolated/method-b/operation-client.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1f890f3721ea57bb95f27088e206b35cc8ee6b55
+--- /dev/null
++++ b/isolated/method-b/operation-client.test.mjs
+@@ -0,0 +1,66 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { createOperationClient } from './operation-client.mjs';
++import { createPosOperations } from './pos-adapter.mjs';
++
++const canonical = x => Array.isArray(x) ? x.map(canonical) : x && typeof x === 'object'
++  ? Object.fromEntries(Object.keys(x).sort().map(k => [k, canonical(x[k])])) : x;
++const receipt = op => ({ status: 'committed', operationId: op.operationId, replayed: true,
++  intent: createHash('sha256').update(JSON.stringify(canonical(op))).digest('hex'),
++  revisions: Object.fromEntries(Object.entries(op.expected).map(([s, r]) => [s, r + 1])) });
++const key = 'isolated-inventory-operation-v1';
++function setup(transport) {
++  const values = new Map();
++  const storage = { getItem: k => values.get(k), setItem: (k, v) => values.set(k, v), removeItem: k => values.delete(k) };
++  let ids = 0;
++  const make = () => createOperationClient({ storage, transport, newId: () => `op-${++ids}` });
++  return { storage, make, ids: () => ids };
++}
++const input = { action: 'pos', sourceId: 'sale', expected: { tshirt: 2 }, lines: [{ quantity: 1 }] };
++
++test('transport mutation cannot substitute another intent and erase the saved POS operation', async () => {
++  const f = setup(async op => { op.sourceId = 'other-sale'; return receipt(op); });
++  const c = f.make();
++  await assert.rejects(c.submit(input), /result-mismatch/);
++  assert.equal(c.pending().sourceId, 'sale');
++});
++
++test('late matching receipt cannot erase a different pending operation', async () => {
++  const f = setup(async op => {
++    f.storage.setItem(key, JSON.stringify({ ...op, operationId: 'newer-operation' }));
++    return receipt(op);
++  });
++  const c = f.make();
++  await assert.rejects(c.submit(input), /pending-operation-changed/);
++  assert.equal(c.pending().operationId, 'newer-operation');
++});
++
++test('POS reload keeps UNKNOWN and 409, recovers original ID before accepting cancellation', async () => {
++  const calls = []; let mode = 'lost';
++  const f = setup(async (op, options) => {
++    calls.push({ op, options });
++    if (mode === 'lost') throw Error('lost-response');
++    if (mode === 'unknown') return { status: 'unknown', operationId: op.operationId };
++    if (mode === 'conflict') throw Error('409');
++    return receipt(op);
++  });
++  const pos = createPosOperations(f.make());
++  await assert.rejects(pos.commitQuickSale('sale', input.expected, input.lines), /lost/);
++  const original = pos.pending();
++  const reloaded = createPosOperations(f.make()); mode = 'unknown';
++  assert.equal((await reloaded.voidSaleTransaction('sale', { tshirt: 3 })).status, 'unknown');
++  assert.deepEqual(calls.at(-1), { op: original, options: { lookupOnly: true } });
++  mode = 'conflict'; await assert.rejects(reloaded.retry(), /409/);
++  assert.deepEqual(reloaded.pending(), original); assert.equal(f.ids(), 1);
++  mode = 'committed'; await reloaded.lookup(); assert.equal(reloaded.pending(), null);
++  await reloaded.voidSaleTransaction('sale', { tshirt: 3 });
++  assert.equal(calls.at(-1).op.action, 'cancel'); assert.equal(f.ids(), 2);
++});
++
++test('same client overlapping submit stays busy and produces one operation', async () => {
++  let resolve; const f = setup(op => new Promise(r => { resolve = () => r(receipt(op)); }));
++  const c = f.make(), first = c.submit(input);
++  assert.deepEqual(await c.submit(input), { status: 'busy' });
++  resolve(); await first; assert.equal(f.ids(), 1); assert.equal(c.pending(), null);
++});

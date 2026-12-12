@@ -1,0 +1,226 @@
+TAP version 13
+# (node:16400) MetadataLookupWarning: received unexpected error = All promises were rejected code = EACCES, ENOTFOUND
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: N01 mixed POS commits all lines, event holds, native sale and one receipt
+ok 1 - N01 mixed POS commits all lines, event holds, native sale and one receipt
+  ---
+  duration_ms: 431.9407
+  type: 'test'
+  ...
+# Subtest: N02 duplicate SKU lines aggregate once without overwriting earlier decrements
+ok 2 - N02 duplicate SKU lines aggregate once without overwriting earlier decrements
+  ---
+  duration_ms: 118.5884
+  type: 'test'
+  ...
+# Subtest: N03 last line shortage rolls back all stocks, business records and receipts
+ok 3 - N03 last line shortage rolls back all stocks, business records and receipts
+  ---
+  duration_ms: 143.0474
+  type: 'test'
+  ...
+# Subtest: N04 incomplete sale list is rejected before any effect
+ok 4 - N04 incomplete sale list is rejected before any effect
+  ---
+  duration_ms: 107.4766
+  type: 'test'
+  ...
+# Subtest: N05 parallel POS sales commit only one stale revision; no oversell
+ok 5 - N05 parallel POS sales commit only one stale revision; no oversell
+  ---
+  duration_ms: 2913.2928
+  type: 'test'
+  ...
+# Subtest: N06 lost reply, restart and duplicate delivery replay one result
+ok 6 - N06 lost reply, restart and duplicate delivery replay one result
+  ---
+  duration_ms: 131.0857
+  type: 'test'
+  ...
+# Subtest: N07 cancellation restores original quantities and holds exactly once
+ok 7 - N07 cancellation restores original quantities and holds exactly once
+  ---
+  duration_ms: 264.0032
+  type: 'test'
+  ...
+# Subtest: N08 manual count respects outstanding EC and event floors
+ok 8 - N08 manual count respects outstanding EC and event floors
+  ---
+  duration_ms: 109.306
+  type: 'test'
+  ...
+# Subtest: N09 production atomically consumes blank/main/sub sheets, removes task and adds finished
+ok 9 - N09 production atomically consumes blank/main/sub sheets, removes task and adds finished
+  ---
+  duration_ms: 80.1955
+  type: 'test'
+  ...
+# Subtest: N10 customer-order production never adds finished inventory
+ok 10 - N10 customer-order production never adds finished inventory
+  ---
+  duration_ms: 79.8537
+  type: 'test'
+  ...
+# Subtest: N11 insufficient or unknown material preserves task and all inventory
+ok 11 - N11 insufficient or unknown material preserves task and all inventory
+  ---
+  duration_ms: 262.4146
+  type: 'test'
+  ...
+# Subtest: N12 receipt consumes only selected order and adds blank stock once
+ok 12 - N12 receipt consumes only selected order and adds blank stock once
+  ---
+  duration_ms: 92.7105
+  type: 'test'
+  ...
+# Subtest: N13 UNKNOWN and missing SKU remain unknown; never coerce to zero
+ok 13 - N13 UNKNOWN and missing SKU remain unknown; never coerce to zero
+  ---
+  duration_ms: 141.3239
+  type: 'test'
+  ...
+# [2026-12-02T15:37:25.769Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x8d91f420 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:25.775Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x8d91f421 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:25.785Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x8d91f422 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:25.800Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x8d91f423 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# [2026-12-02T15:37:25.816Z]  @firebase/firestore: Firestore (11.0.2): GrpcConnection RPC 'Write' stream 0x8d91f424 error. Code: 7 Message: 7 PERMISSION_DENIED: 
+# false for 'create' @ L9, false for 'update' @ L9
+# Subtest: N14 old browser writers denied by existing isolated Rules for all paths
+ok 14 - N14 old browser writers denied by existing isolated Rules for all paths
+  ---
+  duration_ms: 171.855
+  type: 'test'
+  ...
+# Subtest: N15 auth rejects wrong producer and malformed token without writes
+ok 15 - N15 auth rejects wrong producer and malformed token without writes
+  ---
+  duration_ms: 75.8204
+  type: 'test'
+  ...
+# Subtest: N16 missing authority blocks fresh writes and receipt lookup
+ok 16 - N16 missing authority blocks fresh writes and receipt lookup
+  ---
+  duration_ms: 95.8954
+  type: 'test'
+  ...
+# Subtest: N17 commit failure rolls back sale, holds, materials and receipt together
+ok 17 - N17 commit failure rolls back sale, holds, materials and receipt together
+  ---
+  duration_ms: 123.4817
+  type: 'test'
+  ...
+# Subtest: N18 EC producer and POS share revision and cannot silently overwrite holds
+ok 18 - N18 EC producer and POS share revision and cannot silently overwrite holds
+  ---
+  duration_ms: 3305.0585
+  type: 'test'
+  ...
+# Subtest: N19 existing manual writer competes on same canonical revision
+ok 19 - N19 existing manual writer competes on same canonical revision
+  ---
+  duration_ms: 30.6087
+  type: 'test'
+  ...
+# Subtest: N20 actual cross-app adapters use shared writer and keep unrelated UNKNOWN
+ok 20 - N20 actual cross-app adapters use shared writer and keep unrelated UNKNOWN
+  ---
+  duration_ms: 135.2537
+  type: 'test'
+  ...
+# Subtest: N21 pending intent survives UNKNOWN, retry conflict and reload
+ok 21 - N21 pending intent survives UNKNOWN, retry conflict and reload
+  ---
+  duration_ms: 76.7046
+  type: 'test'
+  ...
+# Subtest: N22 client recovers committed lost reply using original operation ID
+ok 22 - N22 client recovers committed lost reply using original operation ID
+  ---
+  duration_ms: 125.6512
+  type: 'test'
+  ...
+# Subtest: N23 production and receipt cross-app facades reach the same transaction writer
+ok 23 - N23 production and receipt cross-app facades reach the same transaction writer
+  ---
+  duration_ms: 108.2487
+  type: 'test'
+  ...
+# Subtest: N24 POS facade and cancellation retain complete sale and native fields
+ok 24 - N24 POS facade and cancellation retain complete sale and native fields
+  ---
+  duration_ms: 155.8368
+  type: 'test'
+  ...
+# Subtest: N25 same-SKU aggregate shortage rejects the entire sale
+ok 25 - N25 same-SKU aggregate shortage rejects the entire sale
+  ---
+  duration_ms: 108.0769
+  type: 'test'
+  ...
+# Subtest: N26 final count failure never commits earlier lines or clears UNKNOWN
+ok 26 - N26 final count failure never commits earlier lines or clears UNKNOWN
+  ---
+  duration_ms: 110.2834
+  type: 'test'
+  ...
+# Subtest: N27 changed reconciliation generation blocks replay without releasing holds
+ok 27 - N27 changed reconciliation generation blocks replay without releasing holds
+  ---
+  duration_ms: 113.0689
+  type: 'test'
+  ...
+# Subtest: N28 forged result cannot clear a pending client operation
+ok 28 - N28 forged result cannot clear a pending client operation
+  ---
+  duration_ms: 61.0195
+  type: 'test'
+  ...
+# Subtest: N29 stale receipt and duplicate receipt lines cannot add material
+ok 29 - N29 stale receipt and duplicate receipt lines cannot add material
+  ---
+  duration_ms: 120.8415
+  type: 'test'
+  ...
+# Subtest: N30 native silkscreen policy consumes blanks without consuming sheets
+ok 30 - N30 native silkscreen policy consumes blanks without consuming sheets
+  ---
+  duration_ms: 77.511
+  type: 'test'
+  ...
+# Subtest: N31 unknown native production method fails closed without guessing sheet
+ok 31 - N31 unknown native production method fails closed without guessing sheet
+  ---
+  duration_ms: 123.9723
+  type: 'test'
+  ...
+# Subtest: N32 cancellation cannot rebind original sale to a different session
+ok 32 - N32 cancellation cannot rebind original sale to a different session
+  ---
+  duration_ms: 140.0235
+  type: 'test'
+  ...
+# Subtest: N33 storage failure prevents submission to shared writer
+ok 33 - N33 storage failure prevents submission to shared writer
+  ---
+  duration_ms: 78.0763
+  type: 'test'
+  ...
+# Subtest: N34 live project and non-loopback host cannot enter adapter
+ok 34 - N34 live project and non-loopback host cannot enter adapter
+  ---
+  duration_ms: 78.2444
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11505.1521

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-10",
+  "historicalTestDate": "2026-12-09",
+  "basis": "Recovered commandExecution output; not rerun",
+  "threadId": "01a24da8-a159-7303-b227-0b7a7ce997cd",
+  "turnId": "01a25867-7ee0-7e43-a455-22aad6d48444",
+  "command": "node --test isolated/method-b/pos-receipt-sale-reader.test.mjs",
+  "exitCode": 0,
+  "output": "✔ sale and cancellation read the native result through the authenticated API, with no private fields (5.2035ms)\n✔ lost ACK replay accepts the original receipt even after later session activity (0.5265ms)\n✔ wrong operation, lock, session, missing sale, or later cancellation cannot return success (2.9022ms)\n✔ forged or mismatched writer response and durable receipt are rejected (1.9152ms)\n✔ invalid caller and path IDs fail before any database read (0.5546ms)\nℹ tests 5\nℹ suites 0\nℹ pass 5\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 127.9779\n",
+  "results": {
+    "pass": 5,
+    "fail": 0,
+    "skip": 0
+  },
+  "sourceFiles": [
+    {
+      "path": "isolated/method-b/operations.mjs",
+      "rawSha256AtRecovery": "0f4882df6e6f3bad2499c255386fd7d463582d8174b0660eb359f4703b35c269"
+    },
+    {
+      "path": "isolated/method-b/pos-receipt-sale-reader.mjs",
+      "rawSha256AtRecovery": "81afa0063485b10dd3519fd5fc3a0e6452db8788f79772659b7f88eeadf3156f"
+    },
+    {
+      "path": "isolated/method-b/pos-receipt-sale-reader.test.mjs",
+      "rawSha256AtRecovery": "e65e2aa4725c6207035eb6e5723898ff0ea5cae126c88ddba78863d9a4b1e50b"
+    }
+  ],
+  "limits": [
+    "Memory DB/auth/writer doubles",
+    "No real Firestore or production acceptance",
+    "Hashes measured at recovery, not recorded at historical test execution"
+  ],
+  "currentReruns": 0
+}
