@@ -8,7 +8,7 @@ const prefix = "/api/pos/writer/";
 
 // Transport-neutral handler for the server. Trusted adapters verify the
 // effective cutover, stage a full native sale, and read its durable result.
-export function createPosWriterApi({ auth, authorize, prepare, write, readSale }) {
+export function createPosWriterApi({ auth, authorize, prepare, write, readSale, confirmReceipt }) {
   if (typeof auth?.verifyIdToken !== "function" || ![authorize, prepare, write, readSale].every(f => typeof f === "function")) {
     throw new Error("pos-writer-api-unconfigured");
   }
@@ -37,6 +37,13 @@ export function createPosWriterApi({ auth, authorize, prepare, write, readSale }
           await authorize(principal, route, structuredClone(data)) === true;
       };
       if (route === "prepare") {
+        if(data.action==='pos'&&confirmReceipt&&data.receiptReview===true){
+          const receipt=await confirmReceipt(principal,data);
+          return await stillAuthorized()?{status:200,body:receipt}:reject(403);
+        }
+        if(data.action==='pos'&&confirmReceipt&&data.native?.paymentMethod==='stripe'){
+          await confirmReceipt(principal,{...data,stripeStage:true});
+        }
         const prepared = await prepare(principal, structuredClone(data));
         return await stillAuthorized() ? {status:200,body:prepared} : reject(403);
       }
@@ -64,9 +71,9 @@ export function createPosWriterApi({ auth, authorize, prepare, write, readSale }
 // execute is the existing restore-aware shared writer, not a new direct write.
 // prepare/authorizeWriter remain trusted deployment dependencies. No listener,
 // Firebase initialization, staged-sale creation or legacy mode switch occurs.
-export function createPosWriterFirestoreApi({auth,authorize,prepare,preparation,authorizeWriter,execute,readback}) {
+export function createPosWriterFirestoreApi({auth,authorize,prepare,preparation,authorizeWriter,execute,readback,confirmReceipt}) {
   if(preparation!==undefined){if(prepare!==undefined)throw Error('pos-prepare-ambiguous');prepare=createPosPreparationReader(preparation);}
-  return createPosWriterApi({auth,authorize,prepare,
+  return createPosWriterApi({auth,authorize,prepare,confirmReceipt,
     write:createPosWriterEndpoint({authorize:authorizeWriter,execute}),
     readSale:createPosReceiptSaleReader(readback)});
 }

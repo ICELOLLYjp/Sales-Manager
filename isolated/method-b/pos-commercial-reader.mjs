@@ -8,8 +8,8 @@ export const commercialSale=row=>Object.fromEntries(['sessionId','items','curren
 // Existing price books and exact SKU sources, read in the caller's transaction.
 // Payment and discount/permission policies are mandatory trusted readers. No
 // guessed cash/terminal evidence, default price or new product collection.
-export function createPosCommercialReader({db,hash,authorizeSession,verifyDiscounts,readPaymentEvidence}) {
- if(![db?.doc,hash,authorizeSession,verifyDiscounts,readPaymentEvidence].every(f=>typeof f==='function'))fail();
+export function createPosPricingReader({db,hash,authorizeSession,verifyDiscounts}) {
+ if(![db?.doc,hash,authorizeSession,verifyDiscounts].every(f=>typeof f==='function'))fail();
  return async({tx,principal,sourceId,sale,action,originalProof=null})=>{
   if(!id(principal?.uid)||!id(sourceId)||!id(sale?.sessionId)||!['pos','cancel'].includes(action)||
    !Array.isArray(sale.items)||!sale.items.length||sale.items.length>50||!Array.isArray(sale.inventoryLines)||
@@ -60,6 +60,16 @@ export function createPosCommercialReader({db,hash,authorizeSession,verifyDiscou
    if(await verifyDiscounts({tx,principal,sourceId,sale,prices})!==true)fail();
    pricesHash=hash(prices);
   }
+  return {commercialHash,pricesHash,originalProof};
+ };
+}
+
+export function createPosCommercialReader({readPaymentEvidence,...config}) {
+ if(typeof readPaymentEvidence!=='function')fail();
+ const check=createPosPricingReader(config),{hash}=config;
+ return async context=>{
+  const {tx,principal,sourceId,sale,action}=context;
+  const {commercialHash,pricesHash,originalProof}=await check(context);
   const payment=await readPaymentEvidence({tx,principal,sourceId,sale,action,commercialHash});
   if(payment?.sourceId!==sourceId||payment.sessionId!==sale.sessionId||payment.currency!==sale.currency||
    payment.netSales!==sale.netSales||payment.commercialHash!==commercialHash||payment.verified!==true||!id(payment.evidenceId))fail();

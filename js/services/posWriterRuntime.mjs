@@ -33,10 +33,18 @@ export function createPosWriterRuntime({ getUser, locks, storage, request, newId
 
     const candidate = createStockWriterTransactionService({
       locks, storage, newId, key: `pos-writer-v1:${user.uid}`,
-      resolve: projection => {
+      resolve: async projection => {
         // Treat the cart, manual discounts and payment references as requested
         // input. The server must reprice and corroborate paid Stripe references.
         const { createdByEmail, voidedByEmail, ...native } = captured;
+        if(action==='pos'&&native.items&&['manual','cash','external_terminal'].includes(native.paymentMethod??'manual')){
+          const review={...projection,native,receiptReview:true};
+          const r=await post('prepare',review);
+          if(r.status!=='confirm-receipt'||r.sourceId!==transactionId||r.sessionId!==captured.sessionId||
+            r.method!==(native.paymentMethod??'manual')||!Number.isFinite(r.netSales)||!r.binding||
+            !globalThis.confirm(`会計 ${transactionId}（${r.method}）\n${r.netSales} ${r.currency} の受領を確認しましたか？`))throw unknown();
+          if((await post('prepare',{...review,received:r.binding})).status!=='received')throw unknown();
+        }
         return post("prepare", { ...projection, native });
       },
       transport: async (operation, { lookupOnly }) => {

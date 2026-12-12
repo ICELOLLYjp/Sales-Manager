@@ -1,5 +1,8 @@
 import {createPosWriterFirestoreApi} from './pos-writer-api.mjs';
-import {createPosCommercialReader} from './pos-commercial-reader.mjs';
+import {createReceivedPayment} from './pos-received.mjs';
+import {FieldValue} from 'firebase-admin/firestore';
+import {createPosCommercialReader,createPosPricingReader} from './pos-commercial-reader.mjs';
+import {createNativeStage} from './pos-native-stage.mjs';
 import {createCommercialPosOperation,createExistingPosOperation,OPERATIONS_ACTOR} from './operations.mjs';
 import {createPosStaffAuthorizer,createPosDiscountVerifier,createPosStripeEvidenceReader} from './pos-native-business.mjs';
 
@@ -23,11 +26,15 @@ export function createExistingPosApi({runtime,inventory,projectId,actorUid,pendi
  const db=runtime.db,hash=inventory.hash;
  const staff=createPosStaffAuthorizer({auth:runtime.auth,readAllowedEmails});
  const authorizeSession=async(p,id,s)=>s.status==='open'&&await staff(p);
- const reader=createPosCommercialReader({db,hash,authorizeSession,
-  verifyDiscounts:createPosDiscountVerifier({authorizeStaff:staff}),
-  readPaymentEvidence:createPosStripeEvidenceReader({db,stripe,accountId,livemode,hash})});
+ const verifyDiscounts=createPosDiscountVerifier({authorizeStaff:staff});
+ const pricing=createPosPricingReader({db,hash,authorizeSession,verifyDiscounts});
+ const payment=createReceivedPayment({db,hash,staff,policy:readWriterPolicy,pendingStatus,projectId,
+  stage:createNativeStage({db,inventory,pricing,pendingStatus,hash}),
+  serverTimestamp:()=>FieldValue.serverTimestamp(),stripeReader:createPosStripeEvidenceReader({db,stripe,accountId,livemode,hash})});
+ const reader=createPosCommercialReader({db,hash,authorizeSession,verifyDiscounts,
+  readPaymentEvidence:payment.read});
  const execute=createExistingPosOperation(runtime,{projectId,actorUid,pendingStatus,reader,authorize:staff,readWriterPolicy});
- return createPosWriterFirestoreApi({auth:runtime.auth,authorize:staff,authorizeWriter,execute,
+ return createPosWriterFirestoreApi({auth:runtime.auth,authorize:staff,authorizeWriter,execute,confirmReceipt:payment.confirm,
   preparation:{db,projectId,inventory,pendingStatus,authorizeSession,readCommercialProof:reader},
   readback:{db,projectId,actorUid,hash,isTimestamp,requireCommercialProof:true}});
 }
