@@ -7,7 +7,8 @@ const fail = () => { throw new Error('pos-sale-receipt-unavailable'); };
 // writer's receipt/restore checks. This does not grant access or stage a sale.
 // Read receipt, native sale, lock and session in ONE read-only snapshot: a
 // successful transport response alone must never become a native UI receipt.
-export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTimestamp,requireCommercialProof=false}) {
+export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTimestamp,requireCommercialProof=false,requireNativePayment=false}) {
+  if(requireNativePayment&&!requireCommercialProof)fail();
   if (!projectId || db?.projectId !== projectId || !id(actorUid) ||
       ![db?.doc, db?.runTransaction, hash, isTimestamp].every(f => typeof f === 'function')) fail();
   return async (principal, input, response) => {
@@ -24,6 +25,25 @@ export function createPosReceiptSaleReader({db, projectId, actorUid, hash, isTim
       if (![receipt, sale, lock].every(s => s.exists)) fail();
       const r = receipt.data(), row = sale.data(), l = lock.data(), intent = hash(op);
       if(requireCommercialProof && (r.businessProof?.schema!=='pos-commercial-v1'||r.businessProof.commercialHash!==hash(commercialSale(row))))fail();
+      if(requireNativePayment){
+        // The original receiving staff member may differ from the cancellation
+        // operator. Rebuild the committed evidence, not a new confirmation.
+        const common={sourceId:op.sourceId,sessionId:row.sessionId,currency:row.currency,
+          netSales:row.netSales,commercialHash:r.businessProof.commercialHash};
+        let evidenceId;
+        if(row.paymentMethod==='stripe'){
+          evidenceId=row.providerPaymentIntentId;
+          if(row.posReceived!==undefined||row.providerPaymentStatus!=='paid'||
+             typeof evidenceId!=='string'||!/^pi_[A-Za-z0-9]+$/.test(evidenceId))fail();
+        }else{
+          const {receivedAt,...receipt}=row.posReceived??{};
+          if(row.paymentProvider||row.providerPaymentIntentId||row.providerCheckoutSessionId||
+             !['cash','external_terminal','manual'].includes(row.paymentMethod)||!isTimestamp(receivedAt)||
+             !id(receipt.uid)||hash(receipt)!==hash({...common,uid:receipt.uid,method:row.paymentMethod}))fail();
+          evidenceId=hash(receipt);
+        }
+        if(hash({...common,verified:true,evidenceId})!==r.businessProof.paymentEvidenceHash)fail();
+      }
       if (r.schema !== 'operations-server-v1' || r.actorUid !== actorUid ||
           !isTimestamp(r.createdAt) || r.intent !== intent || hash(r.operation) !== intent ||
           r.resultHash !== hash(r.result) || hash(r.result) !== hash(committed) ||

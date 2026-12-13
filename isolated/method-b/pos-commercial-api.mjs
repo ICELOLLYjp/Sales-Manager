@@ -36,5 +36,5 @@ export function createExistingPosApi({runtime,inventory,projectId,actorUid,pendi
  const execute=createExistingPosOperation(runtime,{projectId,actorUid,pendingStatus,reader,authorize:staff,readWriterPolicy});
  return createPosWriterFirestoreApi({auth:runtime.auth,authorize:staff,authorizeWriter,execute,confirmReceipt:payment.confirm,
   preparation:{db,projectId,inventory,pendingStatus,authorizeSession,readCommercialProof:reader},
-  readback:{db,projectId,actorUid,hash,isTimestamp,requireCommercialProof:true}});
+  readback:{db,projectId,actorUid,hash,isTimestamp,requireCommercialProof:true,requireNativePayment:true}});
 }
