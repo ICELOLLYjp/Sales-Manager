@@ -1,0 +1,80 @@
+{
+  "schema": "draft-save-review-v1",
+  "date": "2026-12-07",
+  "parent": "98f9ace57b5f0a7d833887c5fae9ea29e8e88281",
+  "files": [
+    {
+      "path": "docs/EC_POS_CONNECTION_20261207.md",
+      "beforeBlob": null,
+      "workingBytesSha256": "dde2054d59fb597de880207a85403b7d426c035fc18f9b287f1c02ba2683f607",
+      "gitBytesSha256": "dde2054d59fb597de880207a85403b7d426c035fc18f9b287f1c02ba2683f607"
+    },
+    {
+      "path": "docs/EC_POS_PENDING_REGRESSION_20261206.md",
+      "beforeBlob": null,
+      "workingBytesSha256": "be5241e70d4018819701b9b23a519c131025e8b4deb08c3dfbcacd62578a1841",
+      "gitBytesSha256": "be5241e70d4018819701b9b23a519c131025e8b4deb08c3dfbcacd62578a1841"
+    },
+    {
+      "path": "docs/evidence/ec-launch-local-20261206.json",
+      "beforeBlob": null,
+      "workingBytesSha256": "8f79c71017fb44b5fc7d3589ffff143d19839b9902ce4fab3d99d47e0a8a30ae",
+      "gitBytesSha256": "8f79c71017fb44b5fc7d3589ffff143d19839b9902ce4fab3d99d47e0a8a30ae"
+    },
+    {
+      "path": "docs/evidence/locked-pos-20261207.tap",
+      "beforeBlob": null,
+      "workingBytesSha256": "53d8997352c4ede64c18717e3b302b44ddfee0e0d79805a989794b0b751cd462",
+      "gitBytesSha256": "53d8997352c4ede64c18717e3b302b44ddfee0e0d79805a989794b0b751cd462"
+    },
+    {
+      "path": "isolated/method-b/locked-pos-client.mjs",
+      "beforeBlob": null,
+      "workingBytesSha256": "8ed28ebc0010cf98a6bd75f1181020c2a627a6ff939c5c58bb986c13a1a26388",
+      "gitBytesSha256": "8ed28ebc0010cf98a6bd75f1181020c2a627a6ff939c5c58bb986c13a1a26388"
+    },
+    {
+      "path": "isolated/method-b/locked-pos-client.test.mjs",
+      "beforeBlob": null,
+      "workingBytesSha256": "2abb1a372ad970c968329027cd6d58477a8f3be94fe44ba48316cd1ddae2f730",
+      "gitBytesSha256": "2abb1a372ad970c968329027cd6d58477a8f3be94fe44ba48316cd1ddae2f730"
+    },
+    {
+      "path": "isolated/method-b/operation-client.mjs",
+      "beforeBlob": "575a7e60febb3be845e47ae695783ee8ff9b9b15",
+      "workingBytesSha256": "3ba88ac06c8c0cc2c83b7c7a0984b03773b6e473e1b144aa21090725a7103098",
+      "gitBytesSha256": "3ba88ac06c8c0cc2c83b7c7a0984b03773b6e473e1b144aa21090725a7103098"
+    },
+    {
+      "path": "isolated/method-b/operation-client.test.mjs",
+      "beforeBlob": null,
+      "workingBytesSha256": "1195195fda51172cb8f26e2cb545b95277ddd43069c25aa5eace8965ca238c6a",
+      "gitBytesSha256": "1195195fda51172cb8f26e2cb545b95277ddd43069c25aa5eace8965ca238c6a"
+    }
+  ],
+  "patch": {
+    "path": "docs/evidence/draft-save-20261207.patch",
+    "sha256": "f113baf5d9fd72777802d0bd0ac57f44f10bb191142f6b1ae94a38d19881f9de"
+  },
+  "manifestSelfHashExcluded": true,
+  "existingRegression": {
+    "pass": 41,
+    "fail": 0,
+    "skip": 0,
+    "rerun": 0,
+    "originalHashChecks": 31
+  },
+  "newPosLockTests": {
+    "pass": 4,
+    "fail": 0,
+    "skip": 0,
+    "scope": "injected doubles, no external network"
+  },
+  "limitations": [
+    "Original 41 raw logs not present; original exec chunk references preserved",
+    "Git line ending normalization recorded separately",
+    "No live acceptance"
+  ],
+  "ciPolicy": "[skip ci]; no workflow changes; no dispatch",
+  "additionalCostJPY": 0
+}

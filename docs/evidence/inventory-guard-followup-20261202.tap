@@ -1,0 +1,383 @@
+TAP version 13
+# Subtest: 1 different SKUs: both edits survive a real optimistic retry
+ok 1 - 1 different SKUs: both edits survive a real optimistic retry
+  ---
+  duration_ms: 14.2113
+  type: 'test'
+  ...
+# Subtest: 2 same SKU: two deltas accumulate; stale absolute edit is rejected
+ok 2 - 2 same SKU: two deltas accumulate; stale absolute edit is rejected
+  ---
+  duration_ms: 3.7077
+  type: 'test'
+  ...
+# Subtest: 3 stale full save preserves untouched remote SKU and metadata
+ok 3 - 3 stale full save preserves untouched remote SKU and metadata
+  ---
+  duration_ms: 2.0244
+  type: 'test'
+  ...
+# Subtest: 4 POS then inventory screen: same SKU cannot restore sold stock
+ok 4 - 4 POS then inventory screen: same SKU cannot restore sold stock
+  ---
+  duration_ms: 1.3283
+  type: 'test'
+  ...
+# Subtest: 5 cancellation vs adjustment: no lost cancellation
+ok 5 - 5 cancellation vs adjustment: no lost cancellation
+  ---
+  duration_ms: 1.711
+  type: 'test'
+  ...
+# Subtest: 6 production is atomic with resources/task; conflict changes none
+ok 6 - 6 production is atomic with resources/task; conflict changes none
+  ---
+  duration_ms: 2.5045
+  type: 'test'
+  ...
+# Subtest: 7 explicit zero, absent cell, null and unknown remain distinct
+ok 7 - 7 explicit zero, absent cell, null and unknown remain distinct
+  ---
+  duration_ms: 0.506
+  type: 'test'
+  ...
+# Subtest: 8 failure before commit then retry applies once
+ok 8 - 8 failure before commit then retry applies once
+  ---
+  duration_ms: 1.8142
+  type: 'test'
+  ...
+# Subtest: 9 lost reply + intervening sale + duplicate retry never restores stock
+ok 9 - 9 lost reply + intervening sale + duplicate retry never restores stock
+  ---
+  duration_ms: 1.9757
+  type: 'test'
+  ...
+# Subtest: accessory IDs merge independently, delete conflicts, unknown preserved
+ok 10 - accessory IDs merge independently, delete conflicts, unknown preserved
+  ---
+  duration_ms: 3.7261
+  type: 'test'
+  ...
+# Subtest: legacy whole-document update denied by modeled gate; adapter refuses blind write
+ok 11 - legacy whole-document update denied by modeled gate; adapter refuses blind write
+  ---
+  duration_ms: 1.3393
+  type: 'test'
+  ...
+# Subtest: pending accessory edit rebases without reapplying stale remote fields
+ok 12 - pending accessory edit rebases without reapplying stale remote fields
+  ---
+  duration_ms: 0.2618
+  type: 'test'
+  ...
+# Subtest: actual flushDesigns preserves POS changes and blocks stale same-SKU edit
+ok 13 - actual flushDesigns preserves POS changes and blocks stale same-SKU edit
+  ---
+  duration_ms: 5.4281
+  type: 'test'
+  ...
+# Subtest: reservation-managed stock rejects legacy edits, including old receipt replay
+ok 14 - reservation-managed stock rejects legacy edits, including old receipt replay
+  ---
+  duration_ms: 4.5118
+  type: 'test'
+  ...
+# Subtest: legacy POS update/set rolls back all effects for either protected canonical stock
+ok 15 - legacy POS update/set rolls back all effects for either protected canonical stock
+  ---
+  duration_ms: 0.9798
+  type: 'test'
+  ...
+# Subtest: 1 different SKUs: both edits survive a real optimistic retry
+ok 16 - 1 different SKUs: both edits survive a real optimistic retry
+  ---
+  duration_ms: 19.6963
+  type: 'test'
+  ...
+# Subtest: 2 same SKU: two deltas accumulate; stale absolute edit is rejected
+ok 17 - 2 same SKU: two deltas accumulate; stale absolute edit is rejected
+  ---
+  duration_ms: 4.2981
+  type: 'test'
+  ...
+# Subtest: 3 stale full save preserves untouched remote SKU and metadata
+ok 18 - 3 stale full save preserves untouched remote SKU and metadata
+  ---
+  duration_ms: 2.2342
+  type: 'test'
+  ...
+# Subtest: 4 POS then inventory screen: same SKU cannot restore sold stock
+ok 19 - 4 POS then inventory screen: same SKU cannot restore sold stock
+  ---
+  duration_ms: 1.7217
+  type: 'test'
+  ...
+# Subtest: 5 cancellation vs adjustment: no lost cancellation
+ok 20 - 5 cancellation vs adjustment: no lost cancellation
+  ---
+  duration_ms: 2.1144
+  type: 'test'
+  ...
+# Subtest: 6 production is atomic with resources/task; conflict changes none
+ok 21 - 6 production is atomic with resources/task; conflict changes none
+  ---
+  duration_ms: 2.3055
+  type: 'test'
+  ...
+# Subtest: 7 explicit zero, absent cell, null and unknown remain distinct
+ok 22 - 7 explicit zero, absent cell, null and unknown remain distinct
+  ---
+  duration_ms: 0.558
+  type: 'test'
+  ...
+# Subtest: 8 failure before commit then retry applies once
+ok 23 - 8 failure before commit then retry applies once
+  ---
+  duration_ms: 2.3724
+  type: 'test'
+  ...
+# Subtest: 9 lost reply + intervening sale + duplicate retry never restores stock
+ok 24 - 9 lost reply + intervening sale + duplicate retry never restores stock
+  ---
+  duration_ms: 2.7677
+  type: 'test'
+  ...
+# Subtest: accessory IDs merge independently, delete conflicts, unknown preserved
+ok 25 - accessory IDs merge independently, delete conflicts, unknown preserved
+  ---
+  duration_ms: 3.6579
+  type: 'test'
+  ...
+# Subtest: legacy whole-document update denied by modeled gate; adapter refuses blind write
+ok 26 - legacy whole-document update denied by modeled gate; adapter refuses blind write
+  ---
+  duration_ms: 1.4251
+  type: 'test'
+  ...
+# Subtest: pending accessory edit rebases without reapplying stale remote fields
+ok 27 - pending accessory edit rebases without reapplying stale remote fields
+  ---
+  duration_ms: 0.2202
+  type: 'test'
+  ...
+# Subtest: actual POS commit/void functions preserve locks, history and stock
+ok 28 - actual POS commit/void functions preserve locks, history and stock
+  ---
+  duration_ms: 17.1273
+  type: 'test'
+  ...
+# Subtest: actual physical stock function rejects stale count and replays one receipt
+ok 29 - actual physical stock function rejects stale count and replays one receipt
+  ---
+  duration_ms: 6.8376
+  type: 'test'
+  ...
+# Subtest: all canonical service writers import the revision adapter; rules exclude broad grants
+ok 30 - all canonical service writers import the revision adapter; rules exclude broad grants
+  ---
+  duration_ms: 5.7707
+  type: 'test'
+  ...
+# Subtest: reservation-managed stock rejects legacy edits, including old receipt replay
+ok 31 - reservation-managed stock rejects legacy edits, including old receipt replay
+  ---
+  duration_ms: 3.921
+  type: 'test'
+  ...
+# Subtest: legacy POS update/set rolls back all effects for either protected canonical stock
+ok 32 - legacy POS update/set rolls back all effects for either protected canonical stock
+  ---
+  duration_ms: 0.9327
+  type: 'test'
+  ...
+# Subtest: 1 different SKUs: both edits survive a real optimistic retry
+ok 33 - 1 different SKUs: both edits survive a real optimistic retry
+  ---
+  duration_ms: 18.5777
+  type: 'test'
+  ...
+# Subtest: 2 same SKU: two deltas accumulate; stale absolute edit is rejected
+ok 34 - 2 same SKU: two deltas accumulate; stale absolute edit is rejected
+  ---
+  duration_ms: 3.5287
+  type: 'test'
+  ...
+# Subtest: 3 stale full save preserves untouched remote SKU and metadata
+ok 35 - 3 stale full save preserves untouched remote SKU and metadata
+  ---
+  duration_ms: 2.0599
+  type: 'test'
+  ...
+# Subtest: 4 POS then inventory screen: same SKU cannot restore sold stock
+ok 36 - 4 POS then inventory screen: same SKU cannot restore sold stock
+  ---
+  duration_ms: 1.424
+  type: 'test'
+  ...
+# Subtest: 5 cancellation vs adjustment: no lost cancellation
+ok 37 - 5 cancellation vs adjustment: no lost cancellation
+  ---
+  duration_ms: 1.7016
+  type: 'test'
+  ...
+# Subtest: 6 production is atomic with resources/task; conflict changes none
+ok 38 - 6 production is atomic with resources/task; conflict changes none
+  ---
+  duration_ms: 2.3084
+  type: 'test'
+  ...
+# Subtest: 7 explicit zero, absent cell, null and unknown remain distinct
+ok 39 - 7 explicit zero, absent cell, null and unknown remain distinct
+  ---
+  duration_ms: 0.4126
+  type: 'test'
+  ...
+# Subtest: 8 failure before commit then retry applies once
+ok 40 - 8 failure before commit then retry applies once
+  ---
+  duration_ms: 1.8225
+  type: 'test'
+  ...
+# Subtest: 9 lost reply + intervening sale + duplicate retry never restores stock
+ok 41 - 9 lost reply + intervening sale + duplicate retry never restores stock
+  ---
+  duration_ms: 1.7932
+  type: 'test'
+  ...
+# Subtest: accessory IDs merge independently, delete conflicts, unknown preserved
+ok 42 - accessory IDs merge independently, delete conflicts, unknown preserved
+  ---
+  duration_ms: 3.5272
+  type: 'test'
+  ...
+# Subtest: legacy whole-document update denied by modeled gate; adapter refuses blind write
+ok 43 - legacy whole-document update denied by modeled gate; adapter refuses blind write
+  ---
+  duration_ms: 1.4525
+  type: 'test'
+  ...
+# Subtest: pending accessory edit rebases without reapplying stale remote fields
+ok 44 - pending accessory edit rebases without reapplying stale remote fields
+  ---
+  duration_ms: 0.3354
+  type: 'test'
+  ...
+# master data save failed Error: 在庫が他の操作で変更されました。再読込して入力を確認してください。 inventory_v2/b/d/c/s
+#     at conflict (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:19:17)
+#     at mergeEdit (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:55:36)
+#     at mergeEdit (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:50:21)
+#     at mergeEdit (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:50:21)
+#     at mergeEdit (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:50:21)
+#     at mergeEdit (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:50:21)
+#     at preparePatch (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:63:54)
+#     at file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/inventory-concurrency.mjs:82:42
+#     at async Object.runTransaction (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/tests/inventory-concurrency.test.mjs:40:24)
+#     at async saveMasterData (eval at appFunction (file:///C:/Users/hirop/OneDrive/%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88/ChatGPT/ICELOLLY%20_%20%E3%82%A2%E3%83%97%E3%83%AA%E3%83%BBEC%E9%96%8B%E7%99%BA%E7%AE%A1%E7%90%86/inventory-work-20261202/T-shirts-Stock/tests/inventory-concurrency.test.mjs:156:10), <anonymous>:18:22) {
+#   code: 'inventory-conflict'
+# }
+# Subtest: actual saveMasterData uses independent baseline, not optimistic local data
+ok 45 - actual saveMasterData uses independent baseline, not optimistic local data
+  ---
+  duration_ms: 7.1071
+  type: 'test'
+  ...
+# Subtest: actual production completion consumes materials and removes task once
+ok 46 - actual production completion consumes materials and removes task once
+  ---
+  duration_ms: 4.6932
+  type: 'test'
+  ...
+# Subtest: actual finished cell setter retains explicit zero
+ok 47 - actual finished cell setter retains explicit zero
+  ---
+  duration_ms: 3.2439
+  type: 'test'
+  ...
+# Subtest: reservation-managed stock rejects legacy edits, including old receipt replay
+ok 48 - reservation-managed stock rejects legacy edits, including old receipt replay
+  ---
+  duration_ms: 4.3036
+  type: 'test'
+  ...
+# Subtest: legacy POS update/set rolls back all effects for either protected canonical stock
+ok 49 - legacy POS update/set rolls back all effects for either protected canonical stock
+  ---
+  duration_ms: 0.9594
+  type: 'test'
+  ...
+# Subtest: U01 lost reply and reload lookup same operation, never silently sends new intent
+ok 50 - U01 lost reply and reload lookup same operation, never silently sends new intent
+  ---
+  duration_ms: 5.6942
+  type: 'test'
+  ...
+# Subtest: U02 unknown result retains ID; explicit retry uses identical payload
+ok 51 - U02 unknown result retains ID; explicit retry uses identical payload
+  ---
+  duration_ms: 0.9793
+  type: 'test'
+  ...
+# Subtest: U03 conflict clears rejected intent, no automatic retry
+ok 52 - U03 conflict clears rejected intent, no automatic retry
+  ---
+  duration_ms: 0.7687
+  type: 'test'
+  ...
+# Subtest: U04 forged receipt conflict and invalid success keep pending
+ok 53 - U04 forged receipt conflict and invalid success keep pending
+  ---
+  duration_ms: 1.0408
+  type: 'test'
+  ...
+# Subtest: U05 storage failure prevents request
+ok 54 - U05 storage failure prevents request
+  ---
+  duration_ms: 0.533
+  type: 'test'
+  ...
+# Subtest: U06 actual quantity UI entry selects API and never calls full-map fallback
+ok 55 - U06 actual quantity UI entry selects API and never calls full-map fallback
+  ---
+  duration_ms: 11.8132
+  type: 'test'
+  ...
+# Subtest: U07 actual legacy save entry refuses in method B mode before direct transaction
+ok 56 - U07 actual legacy save entry refuses in method B mode before direct transaction
+  ---
+  duration_ms: 3.8603
+  type: 'test'
+  ...
+# Subtest: U08 shipped configuration is disabled
+ok 57 - U08 shipped configuration is disabled
+  ---
+  duration_ms: 1.8523
+  type: 'test'
+  ...
+# Subtest: U09 lookup conflicts after a lost reply preserve the original intent across reload
+ok 58 - U09 lookup conflicts after a lost reply preserve the original intent across reload
+  ---
+  duration_ms: 1.6263
+  type: 'test'
+  ...
+# Subtest: U10 retry conflict cannot discard an uncertain write after a restore
+ok 59 - U10 retry conflict cannot discard an uncertain write after a restore
+  ---
+  duration_ms: 1.1803
+  type: 'test'
+  ...
+# Subtest: U11 actual startup never initializes absent shared stock from local data
+ok 60 - U11 actual startup never initializes absent shared stock from local data
+  ---
+  duration_ms: 5.5886
+  type: 'test'
+  ...
+1..60
+# tests 60
+# suites 0
+# pass 60
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.2641

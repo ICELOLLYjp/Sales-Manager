@@ -1,0 +1,42 @@
+{
+  "projectId": "demo-icelolly-method-b",
+  "firestore": "127.0.0.1:8087",
+  "productionConnected": false,
+  "auth": "127.0.0.1:9098",
+  "counts": {
+    "total": 191,
+    "protection": 60,
+    "fail": 0,
+    "skip": 0,
+    "existingEmulator": 97,
+    "newEmulator": 34
+  },
+  "schema": "isolated-operations-validation-v1",
+  "node": "v24.21.0",
+  "protectionSha256": {
+    "Accessories/inventory-concurrency.mjs": "91e0de7e35fe1a312773ac915614eaed73e73b620795bacfff5218e792e64d70",
+    "T-shirts-Stock/inventory-concurrency.mjs": "91e0de7e35fe1a312773ac915614eaed73e73b620795bacfff5218e792e64d70",
+    "Sales-Manager/js/inventory-concurrency.mjs": "91e0de7e35fe1a312773ac915614eaed73e73b620795bacfff5218e792e64d70"
+  },
+  "unavailable": {
+    "suite": "woo-bridge.test.mjs",
+    "count": 20,
+    "reason": "missing PHP fixture woo-envelope.json; excluded from successful totals"
+  },
+  "rulesFilesChanged": false,
+  "sourceSha256": {
+    "T-shirts-Stock/isolated/README.md": "f06eae1a2679493845960c40b6844f89201219ae3d6510c3ad6b9111f45348eb",
+    "Sales-Manager/isolated/method-b/operation-client.mjs": "934331436f88653a0ee187a9ee82c56a4474dc2b139e5473d366d40db55d52c5",
+    "Accessories/isolated/operations-adapter.mjs": "b4de2ba4355645e4dd6e72bd22cb53de38267aaed41adc01cb9bf690994b7481",
+    "Accessories/isolated/README.md": "d4b5ed35629911a0a2b6ebea0199f5ff8a418b18e329f7d18e06a5b347d0b957",
+    "Sales-Manager/docs/evidence/ec-operations-20261202.tap": "4c52d664a8996421ceb6d14689689a6af48229d1f219fa6d34daed43bfe8891b",
+    "Sales-Manager/docs/evidence/inventory-guard-followup-20261202.tap": "35e62eca4f6e54a25e0cad2803b52858a15d6fed30e2a96760cd5462e71a23b8",
+    "Sales-Manager/isolated/method-b/operations.test.mjs": "a209001b9b4c77bdc6f7b5fb79834b4e230536be1866e9acc9aac99396080ca1",
+    "Sales-Manager/docs/EC_OPERATIONS_ISOLATED_20261202.md": "93d617cec3924d9d03b1356ed805ef18f5b752eeb92a13bff86c990230cfc483",
+    "T-shirts-Stock/isolated/operations-adapter.mjs": "ad0f9ec4329c9974773ac5bd8958c4f5f94b89877d45604a6a6390ce2bd43c93",
+    "Sales-Manager/docs/evidence/ec-operations-regression-20261202.tap": "08ad449dd64c1a2b5128292720073bf8cf20699eef14d3af63559c7c3852b5a4",
+    "Sales-Manager/isolated/method-b/pos-adapter.mjs": "545bac6313a80b07b4d38093c221e7ce0caf17f5b375da300113debf25b34e25",
+    "Sales-Manager/isolated/method-b/operations.mjs": "f00b7e507abc85f9f48033919df239a2e452e8c88798ff68e69a500139754730"
+  },
+  "restoreAnchorVerified": false
+}

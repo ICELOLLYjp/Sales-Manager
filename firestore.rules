@@ -19,6 +19,15 @@ service cloud.firestore {
         && request.resource.data.inventoryRevision is int
         && request.resource.data.inventoryRevision == before + 1;
     }
+    // Same marker rule as assertLegacyInventory in all three clients. Stale
+    // tabs and offline replay cannot bypass the server writer with protocol A1.
+    function legacyStock(data) {
+      return !data.keys().hasAny(['inventoryReservations', 'inventoryReservationAuthority']);
+    }
+    function legacyPos() {
+      return legacyStock(get(/databases/$(database)/documents/tshirtStock/master).data)
+        && legacyStock(get(/databases/$(database)/documents/accessoryStock/shared).data);
+    }
     function receiptMatchesStockWrite() {
       let after = request.resource.data.path == 'tshirtStock/master'
         ? getAfter(/databases/$(database)/documents/tshirtStock/master).data
@@ -35,15 +44,15 @@ service cloud.firestore {
     // No overlapping wildcard may grant writes to these documents.
     match /tshirtStock/master {
       allow read: if allowedUser();
-      allow update: if allowedUser() && inventoryStep();
+      allow update: if allowedUser() && legacyStock(resource.data) && legacyStock(request.resource.data) && inventoryStep();
     }
     match /accessoryStock/shared {
       allow read: if allowedUser();
-      allow update: if allowedUser() && inventoryStep();
+      allow update: if allowedUser() && legacyStock(resource.data) && legacyStock(request.resource.data) && inventoryStep();
     }
     match /inventoryWriteReceipts/{operationId} {
       allow read: if allowedUser();
-      allow create: if allowedUser()
+      allow create: if allowedUser() && legacyPos()
         && request.resource.data.keys().hasOnly(['path', 'intent', 'revision', 'createdAt'])
         && request.resource.data.path in ['tshirtStock/master', 'accessoryStock/shared']
         && request.resource.data.intent is string
@@ -55,6 +64,10 @@ service cloud.firestore {
       allow read: if allowedUser();
       allow write: if allowedUser()
         && collection != 'inventoryWriteReceipts'
+        && collection != 'inventoryReservationAuthorities'
+        && (!(collection in ['salesTransactions','transactionLocks','stripePayments']) || legacyPos())
+        && (collection != 'salesSessions' || legacyPos() ||
+          (resource != null && request.resource != null && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['salesSummary','inventoryCount'])))
         && !(collection == 'tshirtStock' && document == 'master')
         && !(collection == 'accessoryStock' && document == 'shared');
       match /{subcollection}/{rest=**} {

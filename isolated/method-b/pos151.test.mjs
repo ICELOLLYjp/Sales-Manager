@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {run151} from './pos151.mjs';
+import {normalizeReservation} from './reservations.mjs';
+import {reservationFloor} from './inventory.mjs';
+const run=()=>run151({readVerified:async()=>({}),until:1797492300});
+delete process.env.FIRESTORE_EMULATOR_HOST;
+await assert.rejects(run(),/loopback/);
+process.env.FIRESTORE_EMULATOR_HOST='127.0.0.1:8087';
+process.env.FIREBASE_AUTH_EMULATOR_HOST='127.0.0.1:9098';
+await assert.rejects(run(),/isolated-151-stop-readback-only/);
+const sku={bodyId:'TEST',designId:'SQUIDS',colorId:'NATURAL',sizeId:'L'};
+const op=normalizeReservation({version:1,operationId:'ec151-hold',stock:'tshirt',sku,expectedQuantity:1,expectedRevision:0,quantity:1,kind:'ec',source:{namespace:'staging-classic-synthetic',documentId:'123',lineId:'151'},action:'hold'});
+const {kind,source,action,...counts}=op;
+const pos={...sku,designId:'POS151'};
+const ledger={schema:'inventory-reservations-v1',complete:true,entries:[{id:'test151',sku:pos,state:'confirmed',quantity:1,kind:'event'}]};
+assert.equal(reservationFloor(ledger,counts).total,0);
+assert.equal(reservationFloor(ledger,{...counts,sku:pos}).event,1);
+console.log('PASS isolated-only, missing proof denied, POS event hold separate from EC, no network');

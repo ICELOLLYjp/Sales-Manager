@@ -1,0 +1,72 @@
+{
+  "dateJST": "2026-12-11",
+  "repo": "Sales-Manager",
+  "baseHead": "084dbaead20765e5ecd68196cf0e77508fca4680",
+  "results": [
+    {
+      "test": "isolated/method-b/pos-commercial-reader.test.mjs",
+      "newPass": 5
+    },
+    {
+      "test": "isolated/method-b/pos-firestore-composition.test.mjs",
+      "affectedExistingPass": 4,
+      "reason": "Changed authenticated principal forwarding and receipt reader import/options"
+    }
+  ],
+  "totalsAcrossRepositories": {
+    "newPass": 12,
+    "affectedExistingPass": 4,
+    "previous32ReusedWithoutRerun": 28
+  },
+  "limits": [
+    "RSA signing and verification real; identity, WP/Gateway, SQL/Firestore/Auth are doubles",
+    "operations source exercised with dependency doubles for pre-write denial; no emulator started",
+    "No deployed private route, live HPOS, production writer, real payment or stock acceptance",
+    "No CI, deploy, IAM, resources, external tax, merge or Checkout enablement"
+  ],
+  "formalRemaining": [
+    "private ingress identity verifier and durable replay/signing bootstrap",
+    "installed HPOS/cache/schema/registration and actual stopped-writer boundary",
+    "POS authoritative payment/discount/permission adapters, server sale staging and native summary compatibility",
+    "executeOperation still explicitly emulator-only; do not remove guard or relabel isolated_pending"
+  ],
+  "costYen": 0,
+  "preservation": {
+    "reportedEditedCount": 27,
+    "reportedListIdentified": false,
+    "previousSavedChangedFiles": 22,
+    "continuationFiles": 55,
+    "byteDifferences": 14,
+    "substantiveDifferencesInComparedFiles": 0,
+    "note": "14 differences are CRLF/trailing whitespace only. This does NOT establish coverage of the unspecified 27-file list.",
+    "retainedOriginals": "gateway-completion-20261211",
+    "preservedCopy": "resume-20261211/preserved",
+    "auditSha256": "cbfb1c0aa57eef35a26c7c1df27a18e32677d915f6f9b7e76fb3b63bb9dcf924"
+  },
+  "source": [
+    {
+      "path": "isolated/method-b/pos-commercial-reader.mjs",
+      "sha256": "245c788a55aa355f83d5c61b44b5cfec61c1137d0267ba4002b9fa12f3dbd3ef"
+    },
+    {
+      "path": "isolated/method-b/pos-commercial-reader.test.mjs",
+      "sha256": "b40b15884727ce0ac10363ae25c3c6cae87f6eb032be5df11e0eb9cea6538178"
+    },
+    {
+      "path": "isolated/method-b/pos-commercial-api.mjs",
+      "sha256": "28dccc779c84b223a46ea2b16c7bc573cf58932a56fa7e6481f643541a3a8d8a"
+    },
+    {
+      "path": "isolated/method-b/operations.mjs",
+      "sha256": "40cafce662cf38ac6f0718870501e698e7d78f77e68f00436ac17ce3f10726f7"
+    },
+    {
+      "path": "isolated/method-b/pos-writer-endpoint.mjs",
+      "sha256": "a419720f6448a737fb9fcfaa3baadd1b374095394524b9785b41e133013f2a5c"
+    },
+    {
+      "path": "isolated/method-b/pos-receipt-sale-reader.mjs",
+      "sha256": "c70cc8695fcac6f7f3704979d39b08c2b63c9c06d7bb6b2e1a350c09519b191b"
+    }
+  ]
+}
