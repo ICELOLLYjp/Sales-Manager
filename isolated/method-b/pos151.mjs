@@ -16,7 +16,7 @@ const sale='salesTransactions/'+sourceId,session='salesSessions/'+sessionId;
 
 export async function run151({readVerified,ecToken,posToken,until}){
   assertIsolated();
-  check(PROJECT==='demo-icelolly-method-b'&&typeof readVerified==='function'&&Number.isSafeInteger(until)&&until<=1797492300);
+  check(PROJECT==='demo-icelolly-method-b'&&typeof readVerified==='function'&&Number.isSafeInteger(until)&&until<=1797525360);
   const fresh=()=>{assertIsolated();check(Math.floor(Date.now()/1000)<until)};
   fresh();
   const proof=await readVerified();
