@@ -1,3 +1,5 @@
+import { eventTimeZone } from "../utils/sessionEventPeriod.js?v=event-trends-1";
+
 const CATEGORY_LABELS = {
   tshirt: "Tシャツ",
   pierce: "ピアス",
@@ -205,8 +207,35 @@ function productValue(item, variant) {
   return { key: label || "", label: label || "未特定" };
 }
 
-export function buildSalesAggregation({ transactions, variantsById = new Map(), inventoryCount, currency = "JPY" }) {
+const accessoryTypes = new Map([
+  ["pierce", ["ピアス", "スタンダード"]],
+  ["earring", ["イヤリング", "スタンダード"]],
+  ["drop_pierce", ["ピアス", "ドロップ"]],
+  ["drop_earring", ["イヤリング", "ドロップ"]],
+  ["accessory", ["未特定", "未特定"]]
+]);
+
+function accessoryTrends(categories, products) {
+  const design = new Map(), fitting = new Map(), type = new Map();
+  const kinds = categories.filter(row => accessoryTypes.has(row.category));
+  for (const row of kinds) {
+    const [metal, shape] = accessoryTypes.get(row.category);
+    addDimension(fitting, { key: metal, label: metal }, row.quantity, row.sales);
+    addDimension(type, { key: shape, label: shape }, row.quantity, row.sales);
+    for (const product of products.get(row.category).values()) {
+      addDimension(design, product, product.quantity, product.sales);
+    }
+  }
+  return { design: sortedRows(design), fitting: sortedRows(fitting), type: sortedRows(type), kinds };
+}
+
+export function buildSalesAggregation({ country, transactions, variantsById = new Map(), inventoryCount, currency = "JPY" }) {
   const products = new Map();
+  const days = new Map(), hours = new Map(), baskets = new Map();
+  const timeZone = eventTimeZone({ country });
+  const clock = new Intl.DateTimeFormat("en-GB", {
+    timeZone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23"
+  });
   const opening = new Map((inventoryCount?.opening?.items || []).map(row => [row?.variantId, row]));
   const allocations = new Map((inventoryCount?.quickAllocations || []).map(row => [row?.allocationKey, row]));
   let scale = 100;
@@ -226,12 +255,16 @@ export function buildSalesAggregation({ transactions, variantsById = new Map(), 
   (Array.isArray(transactions) ? transactions : [])
     .filter(transaction => transaction?.status !== "voided")
     .forEach(transaction => {
-      (Array.isArray(transaction?.items) ? transaction.items : []).forEach((item, itemIndex) => {
+      if (!Array.isArray(transaction?.items) || !transaction.items.length) return;
+      let units = 0, amount = 0;
+      transaction.items.forEach((item, itemIndex) => {
         const variantId = text(item?.variantId);
         const variant = variantId && variantsById?.get ? (variantsById.get(variantId) || {}) : {};
         const category = normalizeSalesCategory(item, variant);
         const quantity = Math.max(0, number(item?.quantity));
         const sales = lineSales(item);
+        units += quantity;
+        amount += sales;
         const current = categoryMap.get(category) || {
           category,
           label: CATEGORY_LABELS[category] || CATEGORY_LABELS.other,
@@ -278,6 +311,16 @@ export function buildSalesAggregation({ transactions, variantsById = new Map(), 
         if (variantId) tshirtExactQuantity += quantity;
         else tshirtUnresolvedQuantity += quantity;
       });
+
+      const date = new Date(number(transaction.createdAtMs));
+      const parts = date.getTime() > 0
+        ? Object.fromEntries(clock.formatToParts(date).map(p => [p.type, p.value]))
+        : null;
+      const day = parts ? [parts.year, parts.month, parts.day].join("/") : "日時不明";
+      const hour = parts ? parts.hour + "時台" : "日時不明";
+      addDimension(days, { key: day, label: day }, units, amount);
+      addDimension(hours, { key: hour, label: hour }, units, amount);
+      addDimension(baskets, { key: units, label: units + "点購入" }, 1, amount);
     });
 
   const categories = Array.from(categoryMap.values()).sort((a, b) =>
@@ -286,6 +329,13 @@ export function buildSalesAggregation({ transactions, variantsById = new Map(), 
   const tshirtCategory = categoryMap.get("tshirt") || { quantity: 0, sales: 0 };
   return {
     categories,
+    trends: {
+      timeZone,
+      days: Array.from(days.values()).sort((a, b) => a.key.localeCompare(b.key)),
+      hours: Array.from(hours.values()).sort((a, b) => a.key.localeCompare(b.key)),
+      baskets: Array.from(baskets.values()).sort((a, b) => a.key - b.key)
+    },
+    accessories: accessoryTrends(categories, products),
     productsByCategory: new Map(Array.from(products, ([key, rows]) => [key, sortedRows(rows)])),
     tshirt: {
       quantity: tshirtCategory.quantity,

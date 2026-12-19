@@ -20,9 +20,13 @@ const EVENT_TIMEZONES = new Map([
   ["macau", "Asia/Macau"], ["macao", "Asia/Macau"], ["mo", "Asia/Macau"], ["澳門", "Asia/Macau"], ["マカオ", "Asia/Macau"]
 ]);
 
-export function sessionTodayKey(session, now = new Date()) {
+export function eventTimeZone(session) {
   const country = String(session?.country ?? "").trim().toLowerCase();
-  const zone = EVENT_TIMEZONES.get(country);
+  return EVENT_TIMEZONES.get(country);
+}
+
+export function sessionTodayKey(session, now = new Date()) {
+  const zone = eventTimeZone(session);
   if (zone) {
     const parts = new Intl.DateTimeFormat("en-US", {
       timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
