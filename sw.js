@@ -1,5 +1,5 @@
 const CACHE_NAME =
-  "icelolly-sales-shell-event-trends-1";
+  "icelolly-sales-shell-accessory-report-1";
 
 const CORE_ASSETS = [
   "./",

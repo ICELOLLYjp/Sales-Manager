@@ -1,4 +1,4 @@
-import { buildSalesAggregation } from "./services/salesAggregationService.js?v=event-trends-1";
+import { buildSalesAggregation } from "./services/salesAggregationService.js?v=accessory-report-1";
 
 const REPORT_ID = "normalizedTshirtSalesAggregation";
 
@@ -28,7 +28,17 @@ function money(value, currency) {
   }
 }
 
+const accessoryColumns = [
+  ["pierce", "ピアス"],
+  ["earring", "イヤリング"],
+  ["drop_pierce", "ドロップピアス"],
+  ["drop_earring", "ドロップイヤリング"]
+];
+
 function dimensionCard(title, rows, currency, unit = "点") {
+  if (!rows.length) {
+    return `<div class="tsa-dimension"><div class="tsa-dimension-title">${esc(title)}</div><div class="tsa-note">販売なし</div></div>`;
+  }
   const peak = rows.reduce((max, row) => Math.max(max, row.quantity), 1);
   return `<div class="tsa-dimension"><div class="tsa-dimension-title">${esc(title)}</div>${rows.map(row => `
     <div class="tsa-row" style="--bar:${100 * row.quantity / peak}%"><span>${esc(row.label)} <small>${row.quantity}${unit}</small></span><strong>${esc(money(row.sales, currency))}</strong></div>
@@ -46,7 +56,8 @@ export function salesReportHtml(options) {
     ...row, label: row.label + (total ? " " + (100 * row.quantity / total).toFixed(1) + "%" : "")
   }));
   const zone = trends.timeZone ? trends.timeZone.replace("Asia/", "").replaceAll("_", " ") : "端末の時刻";
-  const productCards = categories.filter(row => row.category !== "tshirt")
+  const accessoryKeys = new Set(accessories.kinds.map(row => row.category));
+  const productCards = categories.filter(row => row.category !== "tshirt" && !accessoryKeys.has(row.category))
     .map(row => dimensionCard(row.label, aggregation.productsByCategory.get(row.category), currency));
   return `
     <div id="${REPORT_ID}">
@@ -75,8 +86,17 @@ export function salesReportHtml(options) {
         </div>
       </details>` : ""}
     ${accessories.kinds.length ? `
-      <details open class="tsa-details">
-        <summary>アクセサリー内訳（デザイン / 金具 / タイプ / 種類）</summary>
+      <details open class="tsa-details" id="accessorySalesBreakdown">
+        <summary>アクセサリー内訳（${accessoryColumns.map(([, title]) => title).join(" / ")}）</summary>
+        <div class="tsa-note">種類ごとにデザインを売上順で表示します。デザインが分からない商品は「未特定」にまとめています。</div>
+        <div class="tsa-grid">
+          ${accessoryColumns.map(([key, title]) =>
+            dimensionCard(title, aggregation.productsByCategory.get(key) || [], currency)
+          ).join("")}
+        </div>
+        ${accessoryKeys.has("accessory") ? dimensionCard("種類未特定", aggregation.productsByCategory.get("accessory"), currency) : ""}
+        <details class="tsa-details">
+        <summary>アクセサリー全体の集計（デザイン / 金具 / タイプ / 種類）</summary>
         <div class="tsa-note">同じ名前のデザインは金具やタイプをまとめて集計します。記録のない項目は「未特定」と表示します。</div>
         <div class="tsa-grid">
           ${dimensionCard("デザイン", accessories.design, currency)}
@@ -84,6 +104,7 @@ export function salesReportHtml(options) {
           ${dimensionCard("タイプ", accessories.type, currency)}
           ${dimensionCard("種類", accessories.kinds, currency)}
         </div>
+        </details>
       </details>` : ""}
     ${productCards.length ? `
       <details open class="tsa-details">

@@ -47,7 +47,7 @@ test("render expandable trend and product grids and escape product labels", () =
   assert.match(html, /Tシャツ内訳（Design \/ Body \/ Color \/ Size）/);
   assert.match(html, /ステッカー<\/div>/);
   assert.match(html, /&lt;Sea&gt; <small>2点/);
-  assert.match(html, /ドロップタイプイヤリング[\s\S]*未特定/);
+  assert.match(html, /ドロップイヤリング[\s\S]*未特定/);
   assert.equal(salesReportHtml({ transactions: [] }), "");
 });
 
@@ -82,4 +82,23 @@ test("each accessory dimension reconciles without mixing in stationery", () => {
   assert.equal(accessories.design[0].quantity,5);
   assert.equal(accessories.fitting.find(r=>r.label==="ピアス").quantity,4);
   assert.equal(accessories.type.find(r=>r.label==="ドロップ").quantity,3);
+});
+
+test("accessory cards sit below T-shirts in a fixed order, with separate design rows and no duplicates", () => {
+  const html = salesReportHtml({currency:"HKD", transactions:[{items:[
+    {category:"tshirt", design:"Rays", quantity:1, unitPrice:415},
+    {category:"earring", design:"Moon", quantity:2, unitPrice:165},
+    {category:"pierce", design:"Moon", quantity:3, unitPrice:165},
+    {category:"drop_earring", label:"ドロップイヤリング", quantity:1, unitPrice:200},
+    {category:"accessory", label:"アクセサリー", quantity:2, unitPrice:150}
+  ]}]});
+  const panel = html.split('id="accessorySalesBreakdown"')[1].split('<details class="tsa-details">')[0];
+  assert.ok(html.indexOf("Tシャツ内訳") < html.indexOf("アクセサリー内訳"));
+  assert.match(panel, /アクセサリー内訳（ピアス \/ イヤリング \/ ドロップピアス \/ ドロップイヤリング）/);
+  assert.deepEqual([...panel.matchAll(/tsa-dimension-title">([^<]+)/g)].map(m=>m[1]),
+    ["ピアス","イヤリング","ドロップピアス","ドロップイヤリング","種類未特定"]);
+  assert.match(panel,/Moon <small>3点[\s\S]*495\.00[\s\S]*Moon <small>2点[\s\S]*330\.00/);
+  assert.match(panel,/販売なし[\s\S]*未特定 <small>1点[\s\S]*種類未特定[\s\S]*未特定 <small>2点/);
+  assert.doesNotMatch(html,/カテゴリごとの売れ筋/);
+  assert.doesNotMatch(salesReportHtml({transactions:[{items:[{category:"sticker",quantity:1}]}]}),/アクセサリー内訳/);
 });
