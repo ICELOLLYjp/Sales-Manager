@@ -1,3 +1,4 @@
+import { salesReportHtml } from "./tshirtSalesAggregationUi.js?v=sales-breakdown-1";
 import { initFirebase } from "./firebase.js";
 import { initAuth, loginWithGoogle, logout } from "./auth.js";
 import { renderDashboard } from "./views/dashboardView.js";
@@ -11,7 +12,7 @@ import { loadTshirtProductVariants, syncTshirtCurrentStockRows } from "./service
 import { listAllProductVariants, registerTshirtVariant, registerGeneralProduct, syncAccessoryCatalogRows } from "./services/productAdminService.js?v=20260911-cost-cache-import-fix-2";
 import { CATEGORY_TEMPLATES, getCategoryTemplate } from "./data/categoryTemplates.js";
 import { loadPosPriceConfig, savePosPriceConfig, QUICK_PRICE_CURRENCIES } from "./services/priceBookService.js?v=20260911-mixmatch-2";
-import { listSalesSessions, createEventSession, updateEventSession, updateEventExpenses, SESSION_CURRENCIES } from "./services/sessionService.js";
+import { listSalesSessions, createEventSession, updateEventSession, updateEventExpenses, SESSION_CURRENCIES } from "./services/sessionService.js?v=sales-breakdown-1";
 import { commitQuickSale, voidSaleTransaction } from "./services/transactionService.js?v=20260914-event-flow-pos-1";
 import { listSessionTransactions } from "./services/salesHistoryService.js?v=20260910-setdiscount-2";
 import { saveCategoryCost, loadAllCategoryCostHistories, resolveCategoryUnitCost, saveTshirtBodyCost, loadTshirtBodyCostHistories, loadTshirtCostCache, resolveBodyUnitCost, saveVariantCost, loadVariantCostHistories, calculateResolvedCogs } from "./services/costHistoryService.js?v=20260911-cost-cache-server-sync-1";
@@ -4681,85 +4682,6 @@ function transactionTimeText(
   } catch (error) {
     return "";
   }
-}
-
-function categorySalesSummary(
-  transactions
-) {
-  const map =
-    new Map();
-
-  transactions.forEach(
-    transaction => {
-      (
-        transaction.items ||
-        []
-      ).forEach(
-        item => {
-          const category =
-            item.category ||
-            "other";
-
-          const label =
-            item.label ||
-            POS_CATEGORY_LABELS[
-              category
-            ] ||
-            category;
-
-          const quantity =
-            Number(
-              item.quantity || 0
-            );
-
-          const sales =
-            Number(
-              item.netLineTotal ??
-              item.grossLineTotal ??
-              (
-                Number(
-                  item.unitPrice || 0
-                ) *
-                quantity
-              )
-            );
-
-          const current =
-            map.get(
-              category
-            ) || {
-              category,
-              label,
-              quantity:
-                0,
-              sales:
-                0
-            };
-
-          current.quantity +=
-            quantity;
-
-          current.sales +=
-            sales;
-
-          map.set(
-            category,
-            current
-          );
-        }
-      );
-    }
-  );
-
-  return Array
-    .from(
-      map.values()
-    )
-    .sort(
-      (a, b) =>
-        b.sales -
-        a.sales
-    );
 }
 
 const EVENT_EXPENSE_LABELS = {
@@ -10528,10 +10450,12 @@ async function renderSessions(
                     100
                   : null;
 
-              const categories =
-                categorySalesSummary(
-                  activeSessionTransactions
-                );
+              const salesReport = salesReportHtml({
+                transactions: activeSessionTransactions,
+                variantsById: detailVariantsById,
+                inventoryCount: selectedDetailSession.salesInventory,
+                currency: selectedDetailSession.currency
+              });
 
               return `
                 <section
@@ -11237,7 +11161,7 @@ async function renderSessions(
 
 
                   ${
-                    categories.length
+                    salesReport
                       ? `
                         <div
                           style="
@@ -11255,28 +11179,7 @@ async function renderSessions(
                             カテゴリ別
                           </div>
 
-                          ${categories.map(
-                            item => `
-                              <div class="list-row">
-                                <span>
-                                  ${escapeHtml(
-                                    item.label
-                                  )}
-
-                                  <span class="muted">
-                                    ${item.quantity}点
-                                  </span>
-                                </span>
-
-                                <strong>
-                                  ${formatMoney(
-                                    item.sales,
-                                    selectedDetailSession.currency
-                                  )}
-                                </strong>
-                              </div>
-                            `
-                          ).join("")}
+                          ${salesReport}
                         </div>
                       `
                       : ""

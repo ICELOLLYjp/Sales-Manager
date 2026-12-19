@@ -198,7 +198,21 @@ function sortedRows(map) {
   );
 }
 
-export function buildSalesAggregation({ transactions, variantsById = new Map() }) {
+function productValue(item, variant) {
+  const label = [item?.design, variant?.design, item?.label, variant?.label, variant?.displayName, item?.sku]
+    .map(text)
+    .find(value => value && !canonicalCategory(value) && !["ドロップピアス", "ドロップイヤリング", "未特定"].includes(value));
+  return { key: label || "", label: label || "未特定" };
+}
+
+export function buildSalesAggregation({ transactions, variantsById = new Map(), inventoryCount, currency = "JPY" }) {
+  const products = new Map();
+  const opening = new Map((inventoryCount?.opening?.items || []).map(row => [row?.variantId, row]));
+  const allocations = new Map((inventoryCount?.quickAllocations || []).map(row => [row?.allocationKey, row]));
+  let scale = 100;
+  try {
+    scale = 10 ** new Intl.NumberFormat("ja-JP", { style: "currency", currency }).resolvedOptions().maximumFractionDigits;
+  } catch { /* Use cents for non-standard currency codes. */ }
   const categoryMap = new Map();
   const dimensionMaps = {
     design: new Map(),
@@ -212,7 +226,7 @@ export function buildSalesAggregation({ transactions, variantsById = new Map() }
   (Array.isArray(transactions) ? transactions : [])
     .filter(transaction => transaction?.status !== "voided")
     .forEach(transaction => {
-      (Array.isArray(transaction?.items) ? transaction.items : []).forEach(item => {
+      (Array.isArray(transaction?.items) ? transaction.items : []).forEach((item, itemIndex) => {
         const variantId = text(item?.variantId);
         const variant = variantId && variantsById?.get ? (variantsById.get(variantId) || {}) : {};
         const category = normalizeSalesCategory(item, variant);
@@ -228,7 +242,30 @@ export function buildSalesAggregation({ transactions, variantsById = new Map() }
         current.sales += sales;
         categoryMap.set(category, current);
 
-        if (category !== "tshirt") return;
+        if (category !== "tshirt") {
+          if (!products.has(category)) products.set(category, new Map());
+          const rows = products.get(category);
+          if (variantId || !allocations.size || !Number.isSafeInteger(quantity) || quantity <= 0) {
+            addDimension(rows, productValue(item, { ...variant, ...opening.get(variantId) }), quantity, sales);
+            return;
+          }
+
+          // Quick assignments identify individual units. Split the discounted line
+          // total at currency precision, leaving the final remainder on the last unit.
+          let previous = 0;
+          for (let unit = 0; unit < quantity; unit++) {
+            const key = [transaction.transactionId, itemIndex, unit].join(":");
+            const match = allocations.get(key);
+            const assigned = match?.variantId && (!match.category || match.category === category)
+              ? match.variantSnapshot || opening.get(match.variantId) || variantsById.get(match.variantId)
+              : null;
+            const cumulative = unit + 1 === quantity ? sales : Math.round(sales * scale * (unit + 1) / quantity) / scale;
+            const product = assigned && (!assigned.category || canonicalCategory(assigned.category) === category) ? assigned : item;
+            addDimension(rows, productValue(product, {}), 1, cumulative - previous);
+            previous = cumulative;
+          }
+          return;
+        }
         const ids = tshirtIds(item, variant);
         ["design", "body", "color", "size"].forEach(dimension => {
           addDimension(
@@ -249,6 +286,7 @@ export function buildSalesAggregation({ transactions, variantsById = new Map() }
   const tshirtCategory = categoryMap.get("tshirt") || { quantity: 0, sales: 0 };
   return {
     categories,
+    productsByCategory: new Map(Array.from(products, ([key, rows]) => [key, sortedRows(rows)])),
     tshirt: {
       quantity: tshirtCategory.quantity,
       sales: tshirtCategory.sales,

@@ -1,5 +1,4 @@
-import { getFirebaseState } from "./firebase.js";
-import { buildSalesAggregation } from "./services/salesAggregationService.js?v=20260926-category-fix-1";
+import { buildSalesAggregation } from "./services/salesAggregationService.js?v=sales-breakdown-1";
 
 const REPORT_ID = "normalizedTshirtSalesAggregation";
 
@@ -29,65 +28,18 @@ function money(value, currency) {
   }
 }
 
-async function firestoreModule() {
-  return await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
-}
-
-function findCategorySection() {
-  const title = Array.from(document.querySelectorAll("#sessionSalesDetail .card-title"))
-    .find(element => text(element.textContent) === "カテゴリ別");
-  return title?.parentElement || null;
-}
-
-function activeTransactionIds() {
-  return Array.from(document.querySelectorAll("#sessionSalesDetail .voidSaleTransactionButton[data-transaction-id]"))
-    .map(button => text(button.dataset.transactionId))
-    .filter(Boolean);
-}
-
-async function loadAggregation() {
-  const { db, enabled } = getFirebaseState();
-  if (!enabled || !db) throw new Error("Firebase is not connected.");
-  const { doc, getDocFromServer } = await firestoreModule();
-  const ids = activeTransactionIds();
-  const snapshots = await Promise.all(ids.map(id => getDocFromServer(doc(db, "salesTransactions", id))));
-  const transactions = snapshots
-    .filter(snapshot => snapshot.exists())
-    .map(snapshot => ({ transactionId: snapshot.id, ...snapshot.data() }))
-    .filter(transaction => transaction.status !== "voided");
-  const variantIds = Array.from(new Set(
-    transactions.flatMap(transaction => Array.isArray(transaction.items) ? transaction.items : [])
-      .map(item => text(item?.variantId))
-      .filter(Boolean)
-  ));
-  const variantSnapshots = await Promise.all(
-    variantIds.map(id => getDocFromServer(doc(db, "productVariants", id)).catch(() => null))
-  );
-  const variantsById = new Map();
-  variantSnapshots.forEach((snapshot, index) => {
-    if (snapshot?.exists()) variantsById.set(variantIds[index], { id: snapshot.id, ...snapshot.data() });
-  });
-  return {
-    aggregation: buildSalesAggregation({ transactions, variantsById }),
-    currency: text(transactions[0]?.currency || "JPY")
-  };
-}
-
 function dimensionCard(title, rows, currency) {
   return `<div class="tsa-dimension"><div class="tsa-dimension-title">${esc(title)}</div>${rows.map(row => `
     <div class="tsa-row"><span>${esc(row.label)} <small>${row.quantity}点</small></span><strong>${esc(money(row.sales, currency))}</strong></div>
   `).join("")}</div>`;
 }
 
-function renderReport(section, aggregation, currency) {
-  const legacyRows = Array.from(section.children)
-    .filter(element => element.classList?.contains("list-row"));
-
-  section.querySelector(`#${REPORT_ID}`)?.remove();
-
-  const report = document.createElement("div");
-  report.id = REPORT_ID;
-  report.innerHTML = `
+export function salesReportHtml(options) {
+  const aggregation = buildSalesAggregation(options);
+  const { currency } = options;
+  if (!aggregation.categories.length) return "";
+  return `
+    <div id="${REPORT_ID}">
     <div class="tsa-category-list">${aggregation.categories.map(item => `
       <div class="tsa-category-row"><span>${esc(item.label)} <small>${item.quantity}点</small></span><strong>${esc(money(item.sales, currency))}</strong></div>
     `).join("")}</div>
@@ -102,17 +54,13 @@ function renderReport(section, aggregation, currency) {
           ${dimensionCard("Size", aggregation.tshirt.dimensions.size, currency)}
         </div>
       </details>` : ""}
+    ${aggregation.categories.filter(item => item.category !== "tshirt").map(item => `
+      <details open class="tsa-details">
+        <summary>${esc(item.label)}内訳</summary>
+        ${dimensionCard("デザイン・商品別", aggregation.productsByCategory.get(item.category), currency)}
+      </details>`).join("")}
+    </div>
   `;
-
-  section.appendChild(report);
-
-  // The original sales detail already renders a legacy category list.
-  // Once the normalized report is ready, remove those rows instead of only
-  // setting the hidden attribute. Some existing list-row CSS can make hidden
-  // rows visible again, which looks like every category is counted twice.
-  legacyRows.forEach(row => row.remove());
-
-  section.dataset.tshirtAggregationReady = "1";
 }
 
 function installStyles() {
@@ -125,34 +73,4 @@ function installStyles() {
   document.head.appendChild(style);
 }
 
-let scheduled = false;
-async function enhance() {
-  const section = findCategorySection();
-  if (!section || section.dataset.tshirtAggregationReady === "1" || section.dataset.tshirtAggregationLoading === "1") return;
-  const ids = activeTransactionIds();
-  if (!ids.length) return;
-  section.dataset.tshirtAggregationLoading = "1";
-  try {
-    const { aggregation, currency } = await loadAggregation();
-    if (!section.isConnected || findCategorySection() !== section) return;
-    renderReport(section, aggregation, currency);
-  } catch (error) {
-    console.warn("T-shirt sales aggregation failed", error);
-  } finally {
-    delete section.dataset.tshirtAggregationLoading;
-  }
-}
-
-function scheduleEnhance() {
-  if (scheduled) return;
-  scheduled = true;
-  requestAnimationFrame(() => {
-    scheduled = false;
-    enhance();
-  });
-}
-
-installStyles();
-const view = document.querySelector("#view");
-if (view) new MutationObserver(scheduleEnhance).observe(view, { childList: true, subtree: true });
-scheduleEnhance();
+if (typeof document !== "undefined") installStyles();
