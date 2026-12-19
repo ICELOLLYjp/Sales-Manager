@@ -209,8 +209,13 @@ function expenseSummary(
 }
 
 function normalizeSession(id, data) {
+  const count = data?.inventoryCount;
   return {
     id,
+    salesInventory: {
+      opening: { items: Array.isArray(count?.opening?.items) ? count.opening.items : [] },
+      quickAllocations: Array.isArray(count?.quickAllocations) ? count.quickAllocations : []
+    },
     sessionId:
       data?.sessionId || id,
     type:

@@ -1,5 +1,5 @@
 const CACHE_NAME =
-  "icelolly-sales-shell-20261121-fast-pos-exit-1";
+  "icelolly-sales-shell-accessory-report-1";
 
 const CORE_ASSETS = [
   "./",

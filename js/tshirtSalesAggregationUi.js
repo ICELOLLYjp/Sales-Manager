@@ -1,5 +1,4 @@
-import { getFirebaseState } from "./firebase.js";
-import { buildSalesAggregation } from "./services/salesAggregationService.js?v=20260926-category-fix-1";
+import { buildSalesAggregation } from "./services/salesAggregationService.js?v=accessory-report-1";
 
 const REPORT_ID = "normalizedTshirtSalesAggregation";
 
@@ -29,68 +28,52 @@ function money(value, currency) {
   }
 }
 
-async function firestoreModule() {
-  return await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js");
-}
+const accessoryColumns = [
+  ["pierce", "ピアス"],
+  ["earring", "イヤリング"],
+  ["drop_pierce", "ドロップピアス"],
+  ["drop_earring", "ドロップイヤリング"]
+];
 
-function findCategorySection() {
-  const title = Array.from(document.querySelectorAll("#sessionSalesDetail .card-title"))
-    .find(element => text(element.textContent) === "カテゴリ別");
-  return title?.parentElement || null;
-}
-
-function activeTransactionIds() {
-  return Array.from(document.querySelectorAll("#sessionSalesDetail .voidSaleTransactionButton[data-transaction-id]"))
-    .map(button => text(button.dataset.transactionId))
-    .filter(Boolean);
-}
-
-async function loadAggregation() {
-  const { db, enabled } = getFirebaseState();
-  if (!enabled || !db) throw new Error("Firebase is not connected.");
-  const { doc, getDocFromServer } = await firestoreModule();
-  const ids = activeTransactionIds();
-  const snapshots = await Promise.all(ids.map(id => getDocFromServer(doc(db, "salesTransactions", id))));
-  const transactions = snapshots
-    .filter(snapshot => snapshot.exists())
-    .map(snapshot => ({ transactionId: snapshot.id, ...snapshot.data() }))
-    .filter(transaction => transaction.status !== "voided");
-  const variantIds = Array.from(new Set(
-    transactions.flatMap(transaction => Array.isArray(transaction.items) ? transaction.items : [])
-      .map(item => text(item?.variantId))
-      .filter(Boolean)
-  ));
-  const variantSnapshots = await Promise.all(
-    variantIds.map(id => getDocFromServer(doc(db, "productVariants", id)).catch(() => null))
-  );
-  const variantsById = new Map();
-  variantSnapshots.forEach((snapshot, index) => {
-    if (snapshot?.exists()) variantsById.set(variantIds[index], { id: snapshot.id, ...snapshot.data() });
-  });
-  return {
-    aggregation: buildSalesAggregation({ transactions, variantsById }),
-    currency: text(transactions[0]?.currency || "JPY")
-  };
-}
-
-function dimensionCard(title, rows, currency) {
+function dimensionCard(title, rows, currency, unit = "点") {
+  if (!rows.length) {
+    return `<div class="tsa-dimension"><div class="tsa-dimension-title">${esc(title)}</div><div class="tsa-note">販売なし</div></div>`;
+  }
+  const peak = rows.reduce((max, row) => Math.max(max, row.quantity), 1);
   return `<div class="tsa-dimension"><div class="tsa-dimension-title">${esc(title)}</div>${rows.map(row => `
-    <div class="tsa-row"><span>${esc(row.label)} <small>${row.quantity}点</small></span><strong>${esc(money(row.sales, currency))}</strong></div>
+    <div class="tsa-row" style="--bar:${100 * row.quantity / peak}%"><span>${esc(row.label)} <small>${row.quantity}${unit}</small></span><strong>${esc(money(row.sales, currency))}</strong></div>
   `).join("")}</div>`;
 }
 
-function renderReport(section, aggregation, currency) {
-  const legacyRows = Array.from(section.children)
-    .filter(element => element.classList?.contains("list-row"));
-
-  section.querySelector(`#${REPORT_ID}`)?.remove();
-
-  const report = document.createElement("div");
-  report.id = REPORT_ID;
-  report.innerHTML = `
+export function salesReportHtml(options) {
+  const aggregation = buildSalesAggregation(options);
+  const { currency } = options;
+  if (!aggregation.categories.length) return "";
+  const { trends, categories, accessories } = aggregation;
+  const byQuantity = [...categories].sort((a, b) => b.quantity - a.quantity);
+  const total = categories.reduce((sum, row) => sum + row.quantity, 0);
+  const shares = byQuantity.map(row => ({
+    ...row, label: row.label + (total ? " " + (100 * row.quantity / total).toFixed(1) + "%" : "")
+  }));
+  const zone = trends.timeZone ? trends.timeZone.replace("Asia/", "").replaceAll("_", " ") : "端末の時刻";
+  const accessoryKeys = new Set(accessories.kinds.map(row => row.category));
+  const productCards = categories.filter(row => row.category !== "tshirt" && !accessoryKeys.has(row.category))
+    .map(row => dimensionCard(row.label, aggregation.productsByCategory.get(row.category), currency));
+  return `
+    <div id="${REPORT_ID}">
     <div class="tsa-category-list">${aggregation.categories.map(item => `
       <div class="tsa-category-row"><span>${esc(item.label)} <small>${item.quantity}点</small></span><strong>${esc(money(item.sales, currency))}</strong></div>
     `).join("")}</div>
+    <details open class="tsa-details">
+      <summary>イベントの販売傾向</summary>
+      <div class="tsa-note">日付・時間帯は${esc(zone)}基準です。棒の長さは各欄の最多点数に対する割合です。購入点数別のみ会計件数で比較します。</div>
+      <div class="tsa-grid">
+        ${dimensionCard("カテゴリ別の点数構成比", shares, currency)}
+        ${dimensionCard("日別", trends.days, currency)}
+        ${dimensionCard("時間帯別（全日合計）", trends.hours, currency)}
+        ${dimensionCard("1会計の購入点数別", trends.baskets, currency, "件")}
+      </div>
+    </details>
     ${aggregation.tshirt.sales > 0 || aggregation.tshirt.quantity > 0 ? `
       <details open class="tsa-details">
         <summary>Tシャツ内訳（Design / Body / Color / Size）</summary>
@@ -102,17 +85,34 @@ function renderReport(section, aggregation, currency) {
           ${dimensionCard("Size", aggregation.tshirt.dimensions.size, currency)}
         </div>
       </details>` : ""}
+    ${accessories.kinds.length ? `
+      <details open class="tsa-details" id="accessorySalesBreakdown">
+        <summary>アクセサリー内訳（${accessoryColumns.map(([, title]) => title).join(" / ")}）</summary>
+        <div class="tsa-note">種類ごとにデザインを売上順で表示します。デザインが分からない商品は「未特定」にまとめています。</div>
+        <div class="tsa-grid">
+          ${accessoryColumns.map(([key, title]) =>
+            dimensionCard(title, aggregation.productsByCategory.get(key) || [], currency)
+          ).join("")}
+        </div>
+        ${accessoryKeys.has("accessory") ? dimensionCard("種類未特定", aggregation.productsByCategory.get("accessory"), currency) : ""}
+        <details class="tsa-details">
+        <summary>アクセサリー全体の集計（デザイン / 金具 / タイプ / 種類）</summary>
+        <div class="tsa-note">同じ名前のデザインは金具やタイプをまとめて集計します。記録のない項目は「未特定」と表示します。</div>
+        <div class="tsa-grid">
+          ${dimensionCard("デザイン", accessories.design, currency)}
+          ${dimensionCard("金具", accessories.fitting, currency)}
+          ${dimensionCard("タイプ", accessories.type, currency)}
+          ${dimensionCard("種類", accessories.kinds, currency)}
+        </div>
+        </details>
+      </details>` : ""}
+    ${productCards.length ? `
+      <details open class="tsa-details">
+        <summary>カテゴリごとの売れ筋（デザイン・商品別）</summary>
+        <div class="tsa-grid">${productCards.join("")}</div>
+      </details>` : ""}
+    </div>
   `;
-
-  section.appendChild(report);
-
-  // The original sales detail already renders a legacy category list.
-  // Once the normalized report is ready, remove those rows instead of only
-  // setting the hidden attribute. Some existing list-row CSS can make hidden
-  // rows visible again, which looks like every category is counted twice.
-  legacyRows.forEach(row => row.remove());
-
-  section.dataset.tshirtAggregationReady = "1";
 }
 
 function installStyles() {
@@ -120,39 +120,11 @@ function installStyles() {
   const style = document.createElement("style");
   style.id = "tshirtSalesAggregationStyles";
   style.textContent = `
-    .tsa-category-list{display:grid}.tsa-category-row,.tsa-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ecece7}.tsa-category-row small,.tsa-row small{color:#777;font-weight:400}.tsa-details{margin-top:10px}.tsa-details>summary{cursor:pointer;padding:9px 0;font-size:13px;font-weight:900}.tsa-note{margin-bottom:8px;color:#777;font-size:10px;line-height:1.5}.tsa-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.tsa-dimension{min-width:0;padding:10px;border:1px solid #ecece7;border-radius:12px;background:#fafaf8}.tsa-dimension-title{margin-bottom:5px;font-size:12px;font-weight:900}.tsa-row{padding:5px 0;font-size:11px}.tsa-row span{min-width:0;overflow-wrap:anywhere}.tsa-row strong{white-space:nowrap}
+    .tsa-category-list{display:grid}.tsa-category-row,.tsa-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #ecece7}.tsa-category-row small,.tsa-row small{color:#777;font-weight:400}.tsa-details{margin-top:10px}.tsa-details>summary{cursor:pointer;padding:9px 0;font-size:13px;font-weight:900}.tsa-note{margin-bottom:8px;color:#777;font-size:10px;line-height:1.5}.tsa-grid{display:grid;gap:8px}.tsa-dimension{min-width:0;padding:10px;border:1px solid #ecece7;border-radius:12px;background:#fafaf8}.tsa-dimension-title{margin-bottom:5px;font-size:12px;font-weight:900}.tsa-row{padding:6px 0;font-size:11px;font-variant-numeric:tabular-nums;background:linear-gradient(#719e94,#719e94) left bottom/var(--bar) 2px no-repeat}
+    .tsa-row small{white-space:nowrap}.tsa-dimension-title{font-weight:700}
+    .tsa-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(196px,calc((100% - 24px)/4))),1fr))}.tsa-row span{min-width:0;overflow-wrap:anywhere}.tsa-row strong{white-space:nowrap}
   `;
   document.head.appendChild(style);
 }
 
-let scheduled = false;
-async function enhance() {
-  const section = findCategorySection();
-  if (!section || section.dataset.tshirtAggregationReady === "1" || section.dataset.tshirtAggregationLoading === "1") return;
-  const ids = activeTransactionIds();
-  if (!ids.length) return;
-  section.dataset.tshirtAggregationLoading = "1";
-  try {
-    const { aggregation, currency } = await loadAggregation();
-    if (!section.isConnected || findCategorySection() !== section) return;
-    renderReport(section, aggregation, currency);
-  } catch (error) {
-    console.warn("T-shirt sales aggregation failed", error);
-  } finally {
-    delete section.dataset.tshirtAggregationLoading;
-  }
-}
-
-function scheduleEnhance() {
-  if (scheduled) return;
-  scheduled = true;
-  requestAnimationFrame(() => {
-    scheduled = false;
-    enhance();
-  });
-}
-
-installStyles();
-const view = document.querySelector("#view");
-if (view) new MutationObserver(scheduleEnhance).observe(view, { childList: true, subtree: true });
-scheduleEnhance();
+if (typeof document !== "undefined") installStyles();
