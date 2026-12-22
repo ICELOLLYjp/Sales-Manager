@@ -10,7 +10,8 @@ const CATEGORY_LABELS = {
   drop_earring: "ドロップタイプイヤリング",
   sticker: "ステッカー",
   postcard: "ポストカード",
-  art_print: "アートプリント"
+  art_print: "アートプリント",
+  sweatshirt: "スウェット"
 };
 
 const transactionCache = new Map();

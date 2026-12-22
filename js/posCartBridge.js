@@ -11,7 +11,8 @@
     "drop_earring",
     "sticker",
     "postcard",
-    "art_print"
+    "art_print",
+    "sweatshirt"
   ]);
 
   const nativeGet = Map.prototype.get;

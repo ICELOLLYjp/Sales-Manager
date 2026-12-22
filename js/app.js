@@ -1,4 +1,5 @@
-import { salesReportHtml } from "./tshirtSalesAggregationUi.js?v=accessory-report-1";
+import { salesReportHtml } from "./tshirtSalesAggregationUi.js?v=sweatshirt-quick-1";
+import { SWEATSHIRT_QUICK, sweatshirtQuickPrice } from "./data/sweatshirtQuick.js?v=sweatshirt-quick-1";
 import { initFirebase } from "./firebase.js";
 import { initAuth, loginWithGoogle, logout } from "./auth.js";
 import { renderDashboard } from "./views/dashboardView.js";
@@ -242,7 +243,8 @@ const POS_CATEGORY_LABELS = {
   drop_earring: "ドロップタイプイヤリング",
   sticker: "ステッカー",
   postcard: "ポストカード",
-  art_print: "アートプリント"
+  art_print: "アートプリント",
+  [SWEATSHIRT_QUICK.category]: SWEATSHIRT_QUICK.label
 };
 
 
@@ -16117,6 +16119,7 @@ async function openStripePaymentOverlay({
 function posPrice(
   category
 ) {
+  if (category === SWEATSHIRT_QUICK.category) return sweatshirtQuickPrice(posCurrency);
   return Number(
     posPriceBook
       ?.[category]
@@ -16427,6 +16430,8 @@ function quickPosItems() {
     }
   );
 
+  // POS-only fixed price, independent of shared product settings.
+  if (sweatshirtQuickPrice(posCurrency) > 0) items.push(SWEATSHIRT_QUICK);
   return items;
 }
 
@@ -16508,6 +16513,7 @@ function posSetOfferRows(
 function posSetOffers(
   category
 ) {
+  if (category === SWEATSHIRT_QUICK.category) return [];
   return posSetOfferRows(
     category
   )
@@ -19550,6 +19556,10 @@ async function renderPos(
           <div class="card-title">
             ${posCurrency} 価格・セット設定
           </div>
+          ${sweatshirtQuickPrice(posCurrency) > 0
+            ? `<div class="muted" style="margin-bottom:12px;">Organic Cotton Sweatshirt：${formatMoney(sweatshirtQuickPrice(posCurrency))}（Quick専用・セット割引対象外・在庫別管理）</div>`
+            : ""}
+
 
           <div
             class="muted"

@@ -10,7 +10,9 @@ const KNOWN_CATEGORY_LABELS = new Set([
   "ドロップタイプイヤリング",
   "ステッカー",
   "ポストカード",
-  "アートプリント"
+  "アートプリント",
+  "スウェット",
+  "Organic Cotton Sweatshirt"
 ]);
 
 function installStyles() {

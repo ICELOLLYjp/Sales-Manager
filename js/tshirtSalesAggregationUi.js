@@ -1,4 +1,4 @@
-import { buildSalesAggregation } from "./services/salesAggregationService.js?v=accessory-report-1";
+import { buildSalesAggregation } from "./services/salesAggregationService.js?v=sweatshirt-quick-1";
 
 const REPORT_ID = "normalizedTshirtSalesAggregation";
 

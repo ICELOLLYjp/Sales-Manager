@@ -9,6 +9,7 @@ const CATEGORY_LABELS = {
   sticker: "ステッカー",
   postcard: "ポストカード",
   art_print: "アートプリント",
+  sweatshirt: "スウェット",
   accessory: "アクセサリー",
   other: "その他"
 };
