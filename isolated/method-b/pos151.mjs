@@ -98,7 +98,7 @@ export async function runSG151({seed,expectedSeedHash,inputHash,until,ecToken,po
   const fresh=()=>{
     assertIsolated();
     check(PROJECT==='demo-icelolly-method-b'&&Number.isSafeInteger(until)&&
-      until<=1797817680&&Math.floor(Date.now()/1000)<until);
+      until<=1798149600&&Math.floor(Date.now()/1000)<until);
   };
   fresh();
   const v=structuredClone(seed);
@@ -122,18 +122,20 @@ export async function runSG151({seed,expectedSeedHash,inputHash,until,ecToken,po
       const c=await rt.auth.verifyIdToken(token,true);
       check(c.uid===uid&&c.email_verified===true&&c.inventoryProducer===kind);
     }
-    check((await db.listCollections()).length===0);
+    const collections=(await db.listCollections()).map(c=>c.id).sort();
     const data=async name=>{const s=await db.doc(name).get();check(s.exists);return s.data()};
     const local={auth:rt.auth,db:{projectId:PROJECT,doc:p=>db.doc(p),runTransaction:fn=>db.runTransaction(fn,{maxAttempts:1})}};
     ledger.entries.push({id:commitmentId(event),kind:'event',state:'confirmed',quantity:1,sku:pos});
     master.inventory_v2.TEST.POS151={NATURAL:{L:{qty:1}}};
     master.inventoryReservationAuthority=1;
     a.ledgerHash=hash(ledger);a.reconciledAt=Timestamp.now();
-    const batch=db.batch();
-    batch.create(db.doc(path),master);batch.create(db.doc(authority),a);
-    batch.create(db.doc(session),{status:'open'});
-    batch.create(db.doc(sale),{status:'isolated_pending',sessionId,inventoryLines:[line],netAmount:6380,currency:'JPY'});
-    fresh();await batch.commit();created=true;
+    const expected=[master,a,{status:'open'},{status:'isolated_pending',sessionId,inventoryLines:[line],netAmount:6380,currency:'JPY'}];
+    const refs=[path,authority,session,sale].map(name=>db.doc(name));
+    if(!collections.length){
+      const batch=db.batch();
+      refs.forEach((ref,i)=>batch.create(ref,expected[i]));
+      fresh();await batch.commit();
+    }else check(hash(collections)===hash(refs.map(ref=>ref.parent.id).sort()));
     const verify=async(rev,qty)=>{
       fresh();
       const m=await data(path),snap=await db.doc(authority).get();
@@ -150,6 +152,14 @@ export async function runSG151({seed,expectedSeedHash,inputHash,until,ecToken,po
       fresh();const ref=db.doc(authority),snap=await tx.get(ref);
       const x=assertReservationAuthority(snap,ledger,path);
       check(hash(x.production)===hash(p)&&x.reconciliationId===a.reconciliationId);
+      const rows=await tx.getAll(...refs);
+      for(const [i,row] of rows.entries()){
+        check(row.exists);
+        const value=row.data();
+        if(i===1){check(value.reconciledAt instanceof Timestamp);value.reconciledAt=a.reconciledAt}
+        check(hash(value)===hash(expected[i]));
+      }
+      created=true;
       tx.update(ref,{'production.active':true});
     },{maxAttempts:1});
     await verify(1,1);
