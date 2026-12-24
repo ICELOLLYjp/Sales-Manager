@@ -1,5 +1,6 @@
 // Local operator only. No CLI, HTTP handler or production fallback. Requires
 // authenticated HPOS/TEST payment readback; never accepts browser payloads.
+import * as inventory from './inventory.mjs';
 import {Timestamp} from 'firebase-admin/firestore';
 import {assertIsolated,runtime,PROJECT} from './runtime.mjs';
 import {hash,target,reservationFloor,assertReservationAuthority} from './inventory.mjs';
@@ -70,9 +71,14 @@ export async function run151({readVerified,ecToken,posToken,until}){
         receipt.result.ledger.entries.find(x=>x.id===commitmentId(input))?.state===['held','confirmed','released'][index]);
       await verify(index+1,1,index===2?0:1);
     }
+    return await verifyPos151({local,posToken,data,fresh,verify,initial:3});
+  }finally{await rt.close()}
+}
+
+async function verifyPos151({local,posToken,data,fresh,verify,initial}){
     for(const [index,action] of ['pos','cancel'].entries()){
       const operationId='pos151-'+action;
-      const op={version:1,operationId,action,sourceId,expected:{tshirt:3+index},lines:index?[]:[line]};
+      const op={version:1,operationId,action,sourceId,expected:{tshirt:initial+index},lines:index?[]:[line]};
       fresh();const r=await executeOperation(local,posToken,op);
       check(!r.replayed&&r.status==='committed'&&r.operationId===operationId);
       const [row,lock,receipt,run]=await Promise.all([sale,'transactionLocks/operations-'+action+'-'+sourceId,
@@ -81,8 +87,103 @@ export async function run151({readVerified,ecToken,posToken,until}){
         (!index||row.inventoryCancelOperationId===operationId)&&row.netAmount===6380&&row.currency==='JPY'&&
         run.inventoryLastOperationId===operationId&&lock.operationId===operationId&&lock.intent===receipt.intent&&
         receipt.intent===hash(op)&&receipt.resultHash===hash(receipt.result)&&receipt.result.operationId===operationId);
-      await verify(index+4,index,0);
+      await verify(initial+index+1,index,0);
     }
     return {status:'voided',quantityDelta:0,eventDelta:0,ecDelta:0,activeSalesDelta:0};
-  }finally{await rt.close()}
+}
+
+// Same Method B emulator and POS writer. SG uses its real isolated EC
+// transitions, never the domestic fixture's second reservation sequence.
+export async function runSG151({seed,expectedSeedHash,inputHash,until,ecToken,posToken,runStaging}){
+  const fresh=()=>{
+    assertIsolated();
+    check(PROJECT==='demo-icelolly-method-b'&&Number.isSafeInteger(until)&&
+      until<=1797817680&&Math.floor(Date.now()/1000)<until);
+  };
+  fresh();
+  const v=structuredClone(seed);
+  check(typeof runStaging==='function'&&hash(v)===expectedSeedHash&&/^[a-f0-9]{64}$/.test(inputHash)&&
+    v.inputHash===inputHash&&v.host==='127.0.0.1:8087'&&v.database==='(default)'&&v.project===PROJECT&&
+    v.createOnly===true&&v.requiresReconciledAt===true&&Object.keys(v.documents).length===2);
+  const master=v.documents[path],a=v.documents[authority],p=a.production,ledger=master.inventoryReservations;
+  const empty=b=>b.limit===1&&b.held===0&&b.confirmed===0;
+  check(master.inventoryRevision===1&&hash(master.inventory_v2)===hash({TEST:{SQUIDS:{NATURAL:{L:{qty:0}}}}})&&
+    ledger.complete===true&&ledger.entries.length===0&&hash(ledger)===a.ledgerHash&&
+    a.reconciliationId==='sg151-'+inputHash.slice(0,16)&&p.reconciliationId===a.reconciliationId&&
+    p.active===false&&p.revision===1&&p.validUntil===until&&Object.keys(p.products).length===1&&
+    Object.keys(p.materials).length===1&&Object.keys(p.days).length===1&&
+    empty(p.materials[p.products[hash(ec)].materialHash])&&empty(p.days['2027-01-11'])&&
+    p.days['2027-01-11'].shipDate==='2027-01-12');
+  const rt=runtime(),db=rt.db;
+  let created=false;
+  try{
+    check(db.projectId===PROJECT&&db.databaseId==='(default)');
+    for(const [token,uid,kind] of [[ecToken,PRODUCERS.ec,'ec'],[posToken,OPERATIONS_ACTOR,'operations']]){
+      const c=await rt.auth.verifyIdToken(token,true);
+      check(c.uid===uid&&c.email_verified===true&&c.inventoryProducer===kind);
+    }
+    check((await db.listCollections()).length===0);
+    const data=async name=>{const s=await db.doc(name).get();check(s.exists);return s.data()};
+    const local={auth:rt.auth,db:{projectId:PROJECT,doc:p=>db.doc(p),runTransaction:fn=>db.runTransaction(fn,{maxAttempts:1})}};
+    ledger.entries.push({id:commitmentId(event),kind:'event',state:'confirmed',quantity:1,sku:pos});
+    master.inventory_v2.TEST.POS151={NATURAL:{L:{qty:1}}};
+    master.inventoryReservationAuthority=1;
+    a.ledgerHash=hash(ledger);a.reconciledAt=Timestamp.now();
+    const batch=db.batch();
+    batch.create(db.doc(path),master);batch.create(db.doc(authority),a);
+    batch.create(db.doc(session),{status:'open'});
+    batch.create(db.doc(sale),{status:'isolated_pending',sessionId,inventoryLines:[line],netAmount:6380,currency:'JPY'});
+    fresh();await batch.commit();created=true;
+    const verify=async(rev,qty)=>{
+      fresh();
+      const m=await data(path),snap=await db.doc(authority).get();
+      const x=assertReservationAuthority(snap,m.inventoryReservations,path);
+      check(m.inventoryRevision===rev&&x.reconciliationId===a.reconciliationId&&
+        hash(x.production)===hash({...p,revision:rev===1?1:4,active:rev===1}));
+      for(const [sku,physical,held] of [[ec,0,0],[pos,qty,qty]]){
+        const op={version:1,operationId:'verify151',stock,sku,expectedRevision:rev,expectedQuantity:physical,quantity:1};
+        const {cell,field}=target(m,op),floor=reservationFloor(m.inventoryReservations,op);
+        check(cell[field]===physical&&floor.ec===0&&floor.event===held&&floor.total===held);
+      }
+    };
+    await db.runTransaction(async tx=>{
+      fresh();const ref=db.doc(authority),snap=await tx.get(ref);
+      const x=assertReservationAuthority(snap,ledger,path);
+      check(hash(x.production)===hash(p)&&x.reconciliationId===a.reconciliationId);
+      tx.update(ref,{'production.active':true});
+    },{maxAttempts:1});
+    await verify(1,1);
+    const result=await runStaging({db,inventory,assertIsolated});
+    fresh();const o=result.pending;
+    check(result.status==='refunded'&&result.inventory==='restored'&&o.orderId===result.orderId&&
+      Number.isSafeInteger(o.orderId)&&o.orderId>0&&o.siteId==='staging-classic-synthetic'&&
+      o.country==='SG'&&o.service==='EMS'&&o.currency==='JPY'&&o.total===8280&&o.goods===6380&&
+      o.shipping===1900&&o.tax===0&&o.paid===false&&o.status==='pending'&&o.bridge===false&&
+      o.parentId===150&&o.variationId===151&&o.quantity===1&&
+      result.receiptKey==='purchaseReceipts/hold_'+hash({site:o.siteId,operation:'SG151',orderId:o.orderId}));
+    await db.runTransaction(async tx=>{
+      fresh();const ref=db.doc(authority);
+      const [snap,r]=await tx.getAll(ref,db.doc(result.receiptKey));
+      const x=assertReservationAuthority(snap,ledger,path),row=r.data();
+      check(row.state==='restored'&&row.revision===4&&row.binding===result.binding&&row.authority===a.reconciliationId&&
+        row.ackHash===result.refund&&row.previous===result.confirmed&&row.confirmation===result.confirmed&&
+        row.confirmation!==row.ackHash&&row.ledgerHash===a.ledgerHash&&/^pi_[a-zA-Z0-9]+$/.test(row.pi)&&
+        hash(row.pi)===result.piHash&&hash(x.production)===row.after&&row.after===hash({...p,active:true,revision:4}));
+      tx.update(ref,{'production.active':false});
+    },{maxAttempts:1});
+    await verify(4,1);
+    const posResult=await verifyPos151({local,posToken,data,fresh,verify,initial:4});
+    return {orderId:o.orderId,refund:result.status,inventory:result.inventory,pos:posResult};
+  }finally{
+    try{
+      if(created){
+        assertIsolated();
+        const ref=db.doc(authority),snap=await ref.get();
+        check(snap.data().reconciliationId===a.reconciliationId);
+        if(snap.data().production.active===true)
+          await ref.update({'production.active':false},{lastUpdateTime:snap.updateTime});
+        check((await ref.get()).data().production.active===false);
+      }
+    }finally{await rt.close()}
+  }
 }
