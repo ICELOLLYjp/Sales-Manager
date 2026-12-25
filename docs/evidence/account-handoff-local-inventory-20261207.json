@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-07",
+  "scope": "Workspace Git repositories found within depth 3; non-Git working material separately described in handoff. Paths and hashes only; no credentials. Different does not mean missing from PR history.",
+  "references": {
+    "Website": "deca1560a246a34c34220d1b0060b6c8436ded69",
+    "Sales-Manager": "aacf01aa5153167dd84063aba03ceff4db92fed0"
+  },
+  "repositories": [
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\draft-save-20261207-sales",
+      "head": "c70ce3e758900954cf8041c18da0a4c1784d8913",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\draft-save-20261207-website",
+      "head": "945c050c69860f1a24bf309544cfc73f25521eff",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\inventory-work-20261202\\Accessories",
+      "head": "37e7331e53aa1a893b244aff450185e8d4c16e94",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\inventory-work-20261202\\Sales-Manager",
+      "head": "98f9ace57b5f0a7d833887c5fae9ea29e8e88281",
+      "changes": [
+        " M isolated/method-b/operation-client.mjs",
+        "?? docs/EC_POS_PENDING_REGRESSION_20261206.md",
+        "?? isolated/method-b/operation-client.test.mjs"
+      ],
+      "files": [
+        {
+          "path": "isolated/method-b/operation-client.mjs",
+          "status": " M",
+          "blob": "edf586a77c994829046d3e41d90c687da686321f",
+          "lfBlob": "edf586a77c994829046d3e41d90c687da686321f",
+          "sha256": "3ba88ac06c8c0cc2c83b7c7a0984b03773b6e473e1b144aa21090725a7103098",
+          "remoteBlob": "0b15d84aa05311939790668fbbd01e88b2aa785f",
+          "comparison": "different"
+        },
+        {
+          "path": "docs/EC_POS_PENDING_REGRESSION_20261206.md",
+          "status": "??",
+          "blob": "42e76f8867624a08ef39d8095c095287a878c9b2",
+          "lfBlob": "42e76f8867624a08ef39d8095c095287a878c9b2",
+          "sha256": "be5241e70d4018819701b9b23a519c131025e8b4deb08c3dfbcacd62578a1841",
+          "remoteBlob": "42e76f8867624a08ef39d8095c095287a878c9b2",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "isolated/method-b/operation-client.test.mjs",
+          "status": "??",
+          "blob": "1f890f3721ea57bb95f27088e206b35cc8ee6b55",
+          "lfBlob": "1f890f3721ea57bb95f27088e206b35cc8ee6b55",
+          "sha256": "1195195fda51172cb8f26e2cb545b95277ddd43069c25aa5eace8965ca238c6a",
+          "remoteBlob": "1f890f3721ea57bb95f27088e206b35cc8ee6b55",
+          "comparison": "equal (LF normalized)"
+        }
+      ]
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\inventory-work-20261202\\T-shirts-Stock",
+      "head": "6ab2df631b27424144b071f6918237ad63f05283",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\latest-source",
+      "head": "c2a669a124550f83f6654ca473ee9914be709b61",
+      "changes": [
+        " M PROJECT_HANDOFF.md",
+        " M docs/EC_RUNTIME_WORK_PACKET_20261126.md"
+      ],
+      "files": [
+        {
+          "path": "PROJECT_HANDOFF.md",
+          "status": " M",
+          "blob": "02802f0046b5b5df0c8203ccae9d47f2c3ce3641",
+          "lfBlob": "ac8a182f35f1c2875cf014cec66e82d0af859eba",
+          "sha256": "9fe22d8e01f55c466e338fc673818bb81a7eb07e0c03311cad49653325e12023",
+          "remoteBlob": "50883ae1215346b969beaf771bdc813ed1952144",
+          "comparison": "different"
+        },
+        {
+          "path": "docs/EC_RUNTIME_WORK_PACKET_20261126.md",
+          "status": " M",
+          "blob": "b876b2c5d12e1f6650b6d00ca6cb28e4a658543f",
+          "lfBlob": "a630b080186bd906ea9089adff9c7693e2baa378",
+          "sha256": "25c8066d0ce4e37ca677265e0bb60aefcd81961ee5a8ad08960bce8db2a645d3",
+          "remoteBlob": "1b247b40502cbe681488f03083cfad273dffacf2",
+          "comparison": "different"
+        }
+      ]
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\session-revocation-20261202",
+      "head": "c2990e676b5e0648bf0648b7f02e62706d417e0f",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\Website",
+      "head": "31e98a422f6512d0cf7ef793c1638f4bed2f7540",
+      "changes": [
+        " M docs/EC_CLASSIC_SESSION_IMPLEMENTATION_20261201.md",
+        " M integration/purchase/php/caller.php",
+        " M integration/purchase/php/classic-woo-session.php",
+        " M tests/purchase-classic-session-composition.test.mjs",
+        " M tests/purchase-classic-woo-session.test.php",
+        "?? docs/EC_CLASSIC_AUTHENTICATED_EXCHANGE_20261202.md",
+        "?? integration/purchase/php/classic-cloud-exchange.php",
+        "?? tests/helpers/php-classic-exchange-fixture.php"
+      ],
+      "files": [
+        {
+          "path": "docs/EC_CLASSIC_SESSION_IMPLEMENTATION_20261201.md",
+          "status": " M",
+          "blob": "4fabcd26c5f273f2f61f0cbc059559fe8eecdf81",
+          "lfBlob": "4fabcd26c5f273f2f61f0cbc059559fe8eecdf81",
+          "sha256": "28c5fd2c8ea59e9ea2dbe4b974276b55cc70b0d2f6ef9565d2e9d024848d6f03",
+          "remoteBlob": "4fabcd26c5f273f2f61f0cbc059559fe8eecdf81",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "integration/purchase/php/caller.php",
+          "status": " M",
+          "blob": "77e16197ac01801cde36ea2c7350b084f03a35ad",
+          "lfBlob": "77e16197ac01801cde36ea2c7350b084f03a35ad",
+          "sha256": "db10916ed75ee7b05cb0f5125a3fe070b72abca0ec2217213bc19e1f28c81b93",
+          "remoteBlob": "77e16197ac01801cde36ea2c7350b084f03a35ad",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "integration/purchase/php/classic-woo-session.php",
+          "status": " M",
+          "blob": "f732ab723b0f3cd5e3123b1513e1d848336b6588",
+          "lfBlob": "f732ab723b0f3cd5e3123b1513e1d848336b6588",
+          "sha256": "4f728928bf22efb7c10a6b16c6329fc6aaab59a80f34d8373ce73dc1755aaab4",
+          "remoteBlob": "873d5766eb8a4321f7521570f5fee26d18fd543a",
+          "comparison": "different"
+        },
+        {
+          "path": "tests/purchase-classic-session-composition.test.mjs",
+          "status": " M",
+          "blob": "84c4ac35ebd98de0b857b89c2b1ddd5d5080e09d",
+          "lfBlob": "84c4ac35ebd98de0b857b89c2b1ddd5d5080e09d",
+          "sha256": "ee53a144efbafabc68630abb4b5d14f69de651125df0deba0be5f8e00391d8ca",
+          "remoteBlob": "849f45d8000f74e3f3e532cfab01155698226ede",
+          "comparison": "different"
+        },
+        {
+          "path": "tests/purchase-classic-woo-session.test.php",
+          "status": " M",
+          "blob": "b77c7666c1ae934a976cbfe339930a0e661c6067",
+          "lfBlob": "b77c7666c1ae934a976cbfe339930a0e661c6067",
+          "sha256": "31308485bb96b9d499bbdabafffa481ff3489cecd4c59e2a9e5d1b1aa5573e7c",
+          "remoteBlob": "f67422f2ad638667e2711de3bdb6208d20cb25e9",
+          "comparison": "different"
+        },
+        {
+          "path": "docs/EC_CLASSIC_AUTHENTICATED_EXCHANGE_20261202.md",
+          "status": "??",
+          "blob": "31ad74605dbbba13d830f9ece3ff2d35c3c63c8e",
+          "lfBlob": "31ad74605dbbba13d830f9ece3ff2d35c3c63c8e",
+          "sha256": "610e1d183c05dfdf9479e794513bfbd8d4a1748573458c33f0a45ec065236e5e",
+          "remoteBlob": "31ad74605dbbba13d830f9ece3ff2d35c3c63c8e",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "integration/purchase/php/classic-cloud-exchange.php",
+          "status": "??",
+          "blob": "197a6957d4eb312d54df65b189007a50f3a4aad9",
+          "lfBlob": "197a6957d4eb312d54df65b189007a50f3a4aad9",
+          "sha256": "f58ce0488f372607cd5c559cf666f74701fdce74210b14a010e7b2a985888617",
+          "remoteBlob": "2115cc0ea2a75a6798141869dfa28570c834517d",
+          "comparison": "different"
+        },
+        {
+          "path": "tests/helpers/php-classic-exchange-fixture.php",
+          "status": "??",
+          "blob": "52315f6d2b923a4f6d23607e74ccbd01206afc90",
+          "lfBlob": "52315f6d2b923a4f6d23607e74ccbd01206afc90",
+          "sha256": "eeaae21545193361e6ed1cd0a5a1365ab706bac23300abff3213cd2eaf0dc824",
+          "remoteBlob": "9a6de37341edca43b7852c762380a991af1891e3",
+          "comparison": "different"
+        }
+      ]
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\website-five-services-20261203",
+      "head": "acf5ca7595a1d303f7dd3efe93f73e6167fef414",
+      "changes": [
+        " M tests/classic-innodb/HANDOFF_ACCEPTANCE.md",
+        " M tests/classic-innodb/commit-proxy.mjs",
+        " M tests/classic-innodb/handoff-run.mjs",
+        " M tests/classic-innodb/handoff-worker.php",
+        "?? docs/EC_CLASSIC_L5_HARNESS_20261204.md",
+        "?? docs/evidence/classic-l5-20261204/historical-17-pass.json",
+        "?? docs/evidence/classic-l5-20261204/historical-measurement-failure.json",
+        "?? docs/evidence/classic-l5-20261204/source-evidence-hashes.json",
+        "?? tests/classic-innodb/handoff-controls.mjs",
+        "?? tests/classic-innodb/worker-client.mjs",
+        "?? tests/purchase-classic-worker-client.test.mjs"
+      ],
+      "files": [
+        {
+          "path": "tests/classic-innodb/HANDOFF_ACCEPTANCE.md",
+          "status": " M",
+          "blob": "ce8137ebb44ef6d7caac2aaca0500fbb69373220",
+          "lfBlob": "c1edc94a73f29345680be5fffc709316cb17d25a",
+          "sha256": "6588e40bc8d2de7cb951f5a287e8490c3730191ea4eff878481d57efd6c6041f",
+          "remoteBlob": "c1edc94a73f29345680be5fffc709316cb17d25a",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/classic-innodb/commit-proxy.mjs",
+          "status": " M",
+          "blob": "cc5335beec250f3f9d323c1e5df53f6cd0d04e5f",
+          "lfBlob": "cc5335beec250f3f9d323c1e5df53f6cd0d04e5f",
+          "sha256": "818fe23ea5888e2e176a054538ca175e9c9d38d80d3c5bbfa5e02d551bc3c972",
+          "remoteBlob": "cc5335beec250f3f9d323c1e5df53f6cd0d04e5f",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/classic-innodb/handoff-run.mjs",
+          "status": " M",
+          "blob": "7109231e6a3699cbd0cfb6a3ac8f2c04da4aedf6",
+          "lfBlob": "7109231e6a3699cbd0cfb6a3ac8f2c04da4aedf6",
+          "sha256": "b254642002500c313bafb10aa2a53fd5deca0aa5af1641727a7de71b32d75cdc",
+          "remoteBlob": "7109231e6a3699cbd0cfb6a3ac8f2c04da4aedf6",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/classic-innodb/handoff-worker.php",
+          "status": " M",
+          "blob": "5e9e52dfa3820ede79a3adc585b3cc094caa8db8",
+          "lfBlob": "5e9e52dfa3820ede79a3adc585b3cc094caa8db8",
+          "sha256": "25e70e0f6fc92ac1519bd1bac349e6c4d06be1d3017b9c8cfd18fb205a37ba0f",
+          "remoteBlob": "5e9e52dfa3820ede79a3adc585b3cc094caa8db8",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "docs/EC_CLASSIC_L5_HARNESS_20261204.md",
+          "status": "??",
+          "blob": "592c5bed895e0117fa560090874e947dd1435eb2",
+          "lfBlob": "b9920dbf476e3c2f8f37e5b6154e5633c4c75ba6",
+          "sha256": "b942aedf4b5e02f6dd2d61f40c75d32372c6a50b8660be943b8b4aed2aef4f28",
+          "remoteBlob": "43006e0b53fb0763cbc1b42103197bf67d5c09ce",
+          "comparison": "different"
+        },
+        {
+          "path": "docs/evidence/classic-l5-20261204/historical-17-pass.json",
+          "status": "??",
+          "blob": "f45be7910c7dc1bc2d534ea1f620f26c8d11cf6f",
+          "lfBlob": "f45be7910c7dc1bc2d534ea1f620f26c8d11cf6f",
+          "sha256": "e3948ba7540f6cee72d8a228c855a673a5e1ac0bcaed08c82e267da4d50600c5",
+          "remoteBlob": "f45be7910c7dc1bc2d534ea1f620f26c8d11cf6f",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "docs/evidence/classic-l5-20261204/historical-measurement-failure.json",
+          "status": "??",
+          "blob": "5074cb8fb7dd06dbfa92907d3e54580b488f8237",
+          "lfBlob": "5074cb8fb7dd06dbfa92907d3e54580b488f8237",
+          "sha256": "4de6326171914a631a2f04373bc7698313a86ac28c493f3204d9125320631fa4",
+          "remoteBlob": "5074cb8fb7dd06dbfa92907d3e54580b488f8237",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "docs/evidence/classic-l5-20261204/source-evidence-hashes.json",
+          "status": "??",
+          "blob": "32a44ebb10618dccadfe8c595a0c28024c8e35dd",
+          "lfBlob": "32a44ebb10618dccadfe8c595a0c28024c8e35dd",
+          "sha256": "6ef170d9788d757972adb0b13b3421c0363ed42c6976c48613998c23534fdfba",
+          "remoteBlob": "32a44ebb10618dccadfe8c595a0c28024c8e35dd",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/classic-innodb/handoff-controls.mjs",
+          "status": "??",
+          "blob": "fc874c4ff7523f50b1692afe8bcc72873b615464",
+          "lfBlob": "fc874c4ff7523f50b1692afe8bcc72873b615464",
+          "sha256": "020f0b394adec8667f37f604faa1a00f461e150409bbe2df9cb55fe9404c670d",
+          "remoteBlob": "fc874c4ff7523f50b1692afe8bcc72873b615464",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/classic-innodb/worker-client.mjs",
+          "status": "??",
+          "blob": "1c2e9f9b6726d2fc88741a80b44c305fc0b406e6",
+          "lfBlob": "1c2e9f9b6726d2fc88741a80b44c305fc0b406e6",
+          "sha256": "a8374a758a32c055450aa2fa61b6de80094387c598a7ffb2a5c2bd3eb58656bb",
+          "remoteBlob": "1c2e9f9b6726d2fc88741a80b44c305fc0b406e6",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/purchase-classic-worker-client.test.mjs",
+          "status": "??",
+          "blob": "14be20ab783d3919eba7ca98ad1e3b1ed0426b4b",
+          "lfBlob": "14be20ab783d3919eba7ca98ad1e3b1ed0426b4b",
+          "sha256": "f8fb70a3d2ea850d4295ae56ff17961598b3c90fd2bb2dc3e18584651ace5703",
+          "remoteBlob": "14be20ab783d3919eba7ca98ad1e3b1ed0426b4b",
+          "comparison": "equal (LF normalized)"
+        }
+      ]
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\website-l5-reviewed-20261205",
+      "head": "2bc909c3fa2ae8cc446b132ca58e5cdf3aee19f0",
+      "changes": [
+        " M integration/purchase/h2-state.mjs",
+        " M tests/purchase-h2-h3-state.test.mjs",
+        "?? docs/EC_CORESERVER_GCP_TAX_RESULT_20261206.md",
+        "?? docs/EC_PAYMENT_IMPLEMENTATION_20261206.md",
+        "?? docs/evidence/ec-launch-local-20261206.json"
+      ],
+      "files": [
+        {
+          "path": "integration/purchase/h2-state.mjs",
+          "status": " M",
+          "blob": "d48ff76a535412e35d724177cb91a9258f9f86d9",
+          "lfBlob": "7f8e7b7385055a0a797d9279d3906e3d38210aff",
+          "sha256": "a95d0cebd7393a72938af28c56d7f1ff79f06111b1bca7dfa0d90056590cca2a",
+          "remoteBlob": "7f8e7b7385055a0a797d9279d3906e3d38210aff",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "tests/purchase-h2-h3-state.test.mjs",
+          "status": " M",
+          "blob": "b5326f4aed361b4f504b69e06fb8377d220a0acf",
+          "lfBlob": "32dc8626c75853906387b72315dc8204d78e0755",
+          "sha256": "9967d284423cb8511ae2eefed8636ddf66d9b38e0bb108f3ac0fdf6f16657060",
+          "remoteBlob": "32dc8626c75853906387b72315dc8204d78e0755",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "docs/EC_CORESERVER_GCP_TAX_RESULT_20261206.md",
+          "status": "??",
+          "blob": "ad6458230a2e857731216007fa9145bc9d11728e",
+          "lfBlob": "ad6458230a2e857731216007fa9145bc9d11728e",
+          "sha256": "9e6a9cb37e40a341d649f7b5db4bbd202a31630c4c1c008bb2d1e4fbdf4cba17",
+          "remoteBlob": "ad6458230a2e857731216007fa9145bc9d11728e",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "docs/EC_PAYMENT_IMPLEMENTATION_20261206.md",
+          "status": "??",
+          "blob": "2b015c89661e0c0474753f7463e08f19e0b42b6c",
+          "lfBlob": "2b015c89661e0c0474753f7463e08f19e0b42b6c",
+          "sha256": "029c696dd39f94d821f30c2bd77477059b5a58e842e82fba68608cbb41ab7fba",
+          "remoteBlob": "2b015c89661e0c0474753f7463e08f19e0b42b6c",
+          "comparison": "equal (LF normalized)"
+        },
+        {
+          "path": "docs/evidence/ec-launch-local-20261206.json",
+          "status": "??",
+          "blob": "764c32e9910e0070368e92ae8a462dcdeab72495",
+          "lfBlob": "764c32e9910e0070368e92ae8a462dcdeab72495",
+          "sha256": "8f79c71017fb44b5fc7d3589ffff143d19839b9902ce4fab3d99d47e0a8a30ae",
+          "remoteBlob": "764c32e9910e0070368e92ae8a462dcdeab72495",
+          "comparison": "equal (LF normalized)"
+        }
+      ]
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\website-l5-tax-20261204",
+      "head": "5ee07eceae71fed02093c2c00ba828dfbf9c840a",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\website-synthetic-20261203",
+      "head": "3080e7a61767d6e6f7596883993a8b27efe779f9",
+      "changes": [],
+      "files": []
+    },
+    {
+      "directory": "C:\\Users\\hirop\\OneDrive\\ドキュメント\\ChatGPT\\ICELOLLY _ アプリ・EC開発管理\\website-tax-review-2177",
+      "head": "2177dcae573a68448040b4f3806c293a40b598de",
+      "changes": [],
+      "files": []
+    }
+  ]
+}

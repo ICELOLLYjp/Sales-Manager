@@ -1,5 +1,15 @@
 // Inventory write protocol A1. Keep this file byte-identical in the three apps.
 export const PROTOCOL = 1;
+// A1 cannot validate server reservation authority, generations or receipts.
+// Presence (even malformed/null) requires the shared server writer; never
+// interpret a missing/invalid ledger as permission to fall back to A1.
+export function assertLegacyInventory(data) {
+  if (Object.hasOwn(data, 'inventoryReservationAuthority') || Object.hasOwn(data, 'inventoryReservations')) {
+    const error = new Error('予約管理中の在庫は共通在庫APIで更新してください。未確定の操作は再送せず確認してください。');
+    error.code = 'reservation-writer-required';
+    throw error;
+  }
+}
 export function revision(data) {
   const value = data?.inventoryRevision ?? 0;
   if (!Number.isSafeInteger(value) || value < 0 || value >= Number.MAX_SAFE_INTEGER) throw new Error('Invalid inventory revision');
@@ -64,6 +74,7 @@ export async function saveInventoryEdit(api, db, ref, base, fields, operationId,
   return api.runTransaction(db, async tx => {
     const snap = await tx.get(ref), done = await tx.get(receipt);
     if (!snap.exists()) throw new Error('Inventory document missing; explicit migration required');
+    assertLegacyInventory(snap.data());
     if (done.exists()) {
       if (done.data().intent !== intent) throw new Error('Inventory operation ID reused');
       return snap.data();
@@ -87,6 +98,7 @@ export function guardedTransaction(tx) {
   const canonical = ref => ['tshirtStock/master', 'accessoryStock/shared'].includes(ref.path);
   function stamp(ref) {
     if (!reads.has(ref.path)) throw new Error('Read canonical inventory before writing');
+    assertLegacyInventory(reads.get(ref.path));
     return { inventoryRevision: revision(reads.get(ref.path)) + 1, inventoryWriteProtocol: PROTOCOL };
   }
   const proxy = {

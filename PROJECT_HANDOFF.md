@@ -1,3 +1,23 @@
+## 2026-12-11 正式価格/SKU reader・commit内照合候補（未配備）
+
+既存products/productVariants/アクセサリー在庫を読む商業証拠reader、同transaction内のcommit検査、元商業証拠での取消、receipt読戻しへのhash照合を追加。新規5＋変更影響既存4 PASS。[現在の残条件](docs/EC_POS_RUNTIME_WIRING_20261207.md)、[証拠](docs/evidence/resume-connection-20261211.json)。支払証拠/割引/権限adapter、正式売上stage・集計互換性、実運用writer接続は未完。emulator制約・legacy設定を維持。M1完了、追加固定費原則0円・早期公開・Shopify方針を継続。
+
+## 2026-12-11 POS準備読取の接続候補（未配備）
+
+既存APIへ保存済み売上/session/全SKU/在庫authorityのread-only prepareを追加。新規3＋影響既存4 PASS。[実装範囲・未接続事項](docs/EC_POS_RUNTIME_WIRING_20261207.md)を参照。正式商業証拠・権限readerとcommit時照合・実接続は未完。legacyと実在庫を変更せず、M1を再承認待ちに戻さない。配備等は個別承認。
+
+## 2026-12-11 全4リポジトリ共通の開発管理基準
+
+[EC共通開発管理基準・事業方針引継ぎ再監査](https://github.com/ICELOLLYjp/Website/blob/e5c40fd065e39b4c799414f1c9beaee1ffabe92f/docs/EC_DEVELOPMENT_BASELINE_20261210.md)を最初に参照する。上位方針は追加固定費原則0円、既存環境で12月15〜18日の早期公開、事業性検証の暫定WooCommerce、売上安定後Shopify移行。Firestore/POS/商品・在庫・制作の継続利用を優先する。専用VM等の保留案を必須に戻さず、安全条件は無断変更しない。
+
+方針本文はWebsiteに一元化し、更新時は[Website #34](https://github.com/ICELOLLYjp/Website/pull/34)の実HEADと同名文書を確認する。本リンクは今回保存版。以下の旧工程記録は当時の状態であり、最新の実装/試験/正式接続は当該PRの実HEADと証拠で確認する。今回の変更は入口参照のみ、実装・試験・配備・mergeなし。
+
+---
+
+# EC共通数量writer — 2026-10-27 JST
+
+方式B #123 `6eda78b` の既存手動APIを再利用し、T-shirt/Accessoriesの絶対数量変更にEC＋イベント確保下限とv2 operation receiptを接続。Firestore/Auth Emulator **37 PASS / 0 FAIL / 0 SKIP**。専用Draftの隔離サーバー実装で、実アプリUI・確保producer・POS全writerは未接続。配備・購入解禁不可。実装契約、証拠、次工程は [EC_SHARED_WRITER_20261027.md](docs/EC_SHARED_WRITER_20261027.md)。下記の過去状態よりこの追補と対象PRの最新HEADを優先。
+
 # 工程A原因切分け — 2026-10-12 JST
 
 最新再開指示により原因究明・隔離検証・設計比較だけを実施。製品コード/Rulesは未修正。32件を再実行し安全合格26・競合失敗3・危険許可再現3で不変。11条件の最小実験でrevision制約によるRules拒否がSDKの再試行可能な版不一致より先に表面化することを確認。追加3プローブで差分制約の限界・receipt偽装の影響・架空3 UID認可案を検証。[診断報告と証拠](docs/EC_STAGE_A_DIAGNOSIS_2026-10-12.md)。Website #22に方式比較を記録。**サーバーAPI案は推奨のみ、採用未承認。工程A配備不可・工程B着手不可で停止。**
@@ -755,3 +775,8 @@ Approved 2026-10-11: Activate the event reservation when the operator confirms a
 Approved 2026-10-11: At event end, final physical counting and operator confirmation of the remaining stock for each identified SKU releases that SKU's unsold event hold into ecommerce saleable finished stock. Do not wait for physical return to Japan. A Session close action alone, or an unresolved/partial count, must not automatically release an unconfirmed SKU hold. Preserve existing partial close and pending allocation rules: release identified and confirmed SKU holds independently; hold unknown/Quick related quantities conservatively until they are resolved. Reuse the existing final count workflow; do not create duplicate data entry.
 
 The website shipping schedule separately excludes travel departure through final return date and other nonbusiness days, so saleability after event close does not imply shipment while overseas. If confirmed counts later prove wrong and an online buyer has paid, the ecommerce side flags the issue and prepares an individually reviewed message offering waiting, substitution or refund. Do not infer an exact SKU or silently alter the online order. Confirmed rule 2026-10-11: Partial final inventory confirmation must release the event EC hold per verified SKU even if other SKUs, unidentified Quick sales, or the overall event close remain unresolved. Do not block all SKU releases behind a full Session reconciliation. Retain holds for only the unconfirmed or unresolved quantities; display the unresolved cases for later follow-up. Do not fabricate SKU allocations or perform a second canonical stock decrement when reconciling a hold. The precise hold persistence contract and the representation of unidentified SKUs still need implementation verification. Documentation change only.
+
+
+## 2026-10-27 Codex: reservation producer and T-shirt API connection
+
+Server producer, source/SKU binding, reconciliation checkpoint and read-only result lookup implemented. Final affected suites: manual API 38, producer 20, T-shirt client+A1 23, actual client to HTTP/Auth/Firestore 3 PASS, all 0 FAIL / 0 SKIP. SQLite 158 reused after 50 source hash matches. See [implementation, evidence and remaining gates](docs/EC_RESERVATION_PRODUCER_20261027.md). Disabled/unreleased; real Woo/Session adapters, all old writers, production identities/Rules and Staging acceptance remain incomplete. No deploy, purchase enablement, real stock write or merge.

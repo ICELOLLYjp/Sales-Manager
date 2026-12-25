@@ -194,3 +194,29 @@ test('all canonical service writers import the revision adapter; rules exclude b
   assert(rules.includes("collection == 'accessoryStock' && document == 'shared'"));
   assert(rules.includes('request.resource.data.inventoryRevision == before + 1'));
 });
+
+test('reservation-managed stock rejects legacy edits, including old receipt replay',async()=>{
+  for(const evidence of [{inventoryReservationAuthority:1},{inventoryReservationAuthority:null},{inventoryReservations:{schema:'inventory-reservations-v1',complete:true,entries:[]}},{inventoryReservations:null}]) {
+    const b=base(),db=mock({[stockPath]:b});
+    await save(db,b,edit(b,'s',4),'old');
+    Object.assign(db.docs.get(stockPath),evidence);
+    const before=clone([...db.docs]);
+    await assert.rejects(save(db,b,edit(b,'s',4),'old'),{code:'reservation-writer-required'});
+    await assert.rejects(save(db,db.docs.get(stockPath),edit(db.docs.get(stockPath),'s',3),'new'),{code:'reservation-writer-required'});
+    assert.deepEqual([...db.docs],before);
+  }
+});
+
+test('legacy POS update/set rolls back all effects for either protected canonical stock',async()=>{
+  for(const path of [stockPath,accessoryPath]) for(const write of ['update','set']) {
+    const data={...base(),inventoryReservationAuthority:1};
+    const db=mock({[path]:data}),ref=db.api.doc(null,...path.split('/'));
+    const before=clone([...db.docs]);
+    await assert.rejects(db.api.runTransaction(null,async raw=>{
+      const tx=guardedTransaction(raw);await tx.get(ref);
+      tx.set(db.api.doc(null,'salesTransactions','synthetic-sale'),{quantity:2});
+      tx[write](ref,{inventory_v2:{}});
+    }),{code:'reservation-writer-required'});
+    assert.deepEqual([...db.docs],before);
+  }
+});

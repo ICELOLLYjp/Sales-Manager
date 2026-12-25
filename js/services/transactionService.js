@@ -1,4 +1,34 @@
 import { getFirebaseState } from "../firebase.js";
+import { createPosWriterRuntime } from "./posWriterRuntime.mjs";
+export { createStockWriterTransactionService } from "./stockWriterTransactionService.mjs";
+
+// Change only in a coordinated release with the authenticated POS backend
+// and server-side denial of all replaced direct writers.
+const posWriterMode = "legacy";
+let sharedPosWriter;
+
+function sharedWriter() {
+  sharedPosWriter ??= createPosWriterRuntime({
+    getUser: () => getFirebaseState().auth?.currentUser,
+    locks: globalThis.navigator?.locks,
+    storage: globalThis.localStorage,
+    request: (path, options) => globalThis.fetch(path, options),
+    newId: () => globalThis.crypto.randomUUID()
+  });
+  return sharedPosWriter;
+}
+
+export async function commitQuickSale(input) {
+  if (posWriterMode === "shared") return sharedWriter().commitQuickSale(input);
+  if (posWriterMode === "legacy") return commitLegacyQuickSale(input);
+  throw new Error("POS writer mode unavailable.");
+}
+
+export async function voidSaleTransaction(input) {
+  if (posWriterMode === "shared") return sharedWriter().voidSaleTransaction(input);
+  if (posWriterMode === "legacy") return voidLegacySaleTransaction(input);
+  throw new Error("POS writer mode unavailable.");
+}
 
 async function firestoreModule() {
   return await import(
@@ -1051,7 +1081,7 @@ function resolveItemCostSnapshot({
 }
 
 
-export async function commitQuickSale({
+async function commitLegacyQuickSale({
   transactionId = null,
   sessionId,
   items,
@@ -2577,7 +2607,7 @@ export async function commitQuickSale({
 }
 
 
-export async function voidSaleTransaction({
+async function voidLegacySaleTransaction({
   transactionId,
   voidedByEmail = "",
   reason = "manual_void"

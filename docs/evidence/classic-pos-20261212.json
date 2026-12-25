@@ -1,0 +1,21 @@
+{
+  "base": "be3ec880b72131fd49f43461ebdee04b1dda1325",
+  "scope": "Local node --test isolated/method-b, simulated Auth/Firestore/Stripe. Commercial reader split, runtime and prepare affected.",
+  "passed": {
+    "pos-received.test.mjs": 5,
+    "pos-commercial-reader.test.mjs": 5,
+    "pos-firestore-composition.test.mjs": 4
+  },
+  "failed": 0,
+  "live": false,
+  "previous": "interrupted-20261212.json",
+  "blobs": {
+    "isolated/method-b/pos-commercial-api.mjs": "4dd6081d454aab7a12a5d856b4f57ae6e3d67ff2",
+    "isolated/method-b/pos-commercial-reader.mjs": "dc306f8069e0ceb3155e709d7a09904a47fbbf18",
+    "isolated/method-b/pos-native-stage.mjs": "db38bbed8767135f72506073cbffaa3d144dfb92",
+    "isolated/method-b/pos-received.mjs": "21e353d405b40b45470bba92ddb472a3ebeda0c5",
+    "isolated/method-b/pos-received.test.mjs": "03946a7e64c33f8065292cd2122595367e30cf68",
+    "isolated/method-b/pos-writer-api.mjs": "b919b99a592631bdf2fe2d17d670146b04320063",
+    "js/services/posWriterRuntime.mjs": "b9e61e7c4e9423cf431961ac8e79fbc03ae8fafb"
+  }
+}

@@ -1095,55 +1095,10 @@ exports.stripeMarkSaleCommitted =
         );
       }
 
-      const db =
-        getFirestore();
-
-      const saleSnapshot =
-        await db.collection(
-          "salesTransactions"
-        )
-          .doc(
-            transactionId
-          )
-          .get();
-
-      if (
-        !saleSnapshot.exists
-      ) {
-        throw new HttpsError(
-          "failed-precondition",
-          "Sales Manager側の売上保存が確認できません。"
-        );
-      }
-
-      const ref =
-        await paymentDoc(
-          transactionId
-        );
-
-      await ref.set(
-        {
-          committed:
-            true,
-
-          committedAt:
-            FieldValue
-              .serverTimestamp(),
-
-          updatedAt:
-            FieldValue
-              .serverTimestamp()
-        },
-        {
-          merge:
-            true
-        }
-      );
-
-      return {
-        committed:
-          true
-      };
+      return await require('./pos-commit-readback.cjs').markPosSaleCommitted({
+        db: getFirestore(), transactionId,
+        timestamp: () => FieldValue.serverTimestamp()
+      });
     }
   );
 
