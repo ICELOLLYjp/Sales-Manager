@@ -98,7 +98,7 @@ export async function runSG151({seed,expectedSeedHash,inputHash,until,ecToken,po
   const fresh=()=>{
     assertIsolated();
     check(PROJECT==='demo-icelolly-method-b'&&Number.isSafeInteger(until)&&
-      until<=1798165235&&Math.floor(Date.now()/1000)<until);
+      until<=1798246686&&Math.floor(Date.now()/1000)<until);
   };
   fresh();
   const v=structuredClone(seed);
